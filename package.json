@@ -1,18 +1,43 @@
 {
   "description": "ESLint at full strictness: every rule on at its strictest options, each relaxation a recorded decision.",
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3"
+  },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "keywords": [
     "eslint",
     "eslint-config",
     "typescript"
   ],
   "name": "@fibber/eslint-config-taut",
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
+  "peerDependencies": {
+    "eslint": "^10.15.0"
+  },
   "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caaat1/eslint--config--taut.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test --test-timeout=60000 \"src/**/*.test.ts\"",
+    "type-check": "tsc -p tsconfig.json"
   },
   "type": "module",
   "version": "0.0.0"
