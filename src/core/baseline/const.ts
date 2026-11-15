@@ -1,5 +1,7 @@
 import type { Linter } from 'eslint'
 
+import { patternNever } from '../../(pattern)/never/const.ts'
+
 const withoutOption = [
   'block-scoped-var',
   'constructor-super',
@@ -96,8 +98,6 @@ const withoutOption = [
   'vars-on-top',
 ]
 
-const neverMatching = '(?!)'
-
 const atStrictest: Linter.RulesRecord = {
   'accessor-pairs': [
     'error',
@@ -132,7 +132,7 @@ const atStrictest: Linter.RulesRecord = {
   ],
   'consistent-return': ['error', { treatUndefinedAsUnspecified: false }],
   curly: ['error', 'all'],
-  'default-case': ['error', { commentPattern: neverMatching }],
+  'default-case': ['error', { commentPattern: patternNever }],
   eqeqeq: ['error', 'always', { null: 'always' }],
   'func-name-matching': [
     'error',
@@ -174,7 +174,7 @@ const atStrictest: Linter.RulesRecord = {
     'error',
     {
       allowEmptyCase: false,
-      commentPattern: neverMatching,
+      commentPattern: patternNever,
       reportUnusedFallthroughComment: true,
     },
   ],

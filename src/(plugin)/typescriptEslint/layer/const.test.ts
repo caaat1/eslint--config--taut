@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { test } from 'node:test'
+
+import plugin from '@typescript-eslint/eslint-plugin'
+import { ESLint, type Linter } from 'eslint'
+
+import { coreLayer } from '../../../core/layer/const.ts'
+import { checkDecision } from '../../../decision/check/function.ts'
+import { listLayerRule } from '../../../layer/rule/list/function.ts'
+import { buildProjectConfig } from '../../../project/config/build/function.ts'
+import { readRules } from '../../../rules/read/function.ts'
+import { pluginTypescriptEslintHandover } from '../handover/const.ts'
+import { pluginTypescriptEslintReplacement } from '../replacement/const.ts'
+
+import { pluginTypescriptEslintLayer } from './const.ts'
+
+const prefix = '@typescript-eslint/'
+const layer = [coreLayer, pluginTypescriptEslintLayer]
+const config = buildProjectConfig({ decision: [], layer })
+
+function split(entry: Linter.RuleEntry | undefined): readonly unknown[] {
+  if (entry === undefined) {
+    return [0]
+  }
+  return Array.isArray(entry) ? entry : [entry]
+}
+
+function contains(outer: unknown, inner: unknown): boolean {
+  if (
+    typeof outer === 'object' &&
+    outer !== null &&
+    typeof inner === 'object' &&
+    inner !== null &&
+    !Array.isArray(inner)
+  ) {
+    return Object.entries(inner).every(([key, value]) =>
+      isDeepStrictEqual(Reflect.get(outer, key), value)
+    )
+  }
+  return isDeepStrictEqual(outer, inner)
+}
+
+async function rulesFor(file: string): Promise<Linter.RulesRecord> {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  return readRules(eslint, file)
+}
+
+test('the layer holds every live typescript-eslint rule, and no other', () => {
+  const live = Object.entries(plugin.rules)
+    .filter(
+      ([, rule]) =>
+        rule.meta.deprecated === undefined || rule.meta.deprecated === false
+    )
+    .map(([name]) => `${prefix}${name}`)
+    .toSorted((left, right) => left.localeCompare(right))
+  assert.deepEqual(
+    listLayerRule(pluginTypescriptEslintLayer).filter((rule) =>
+      rule.startsWith(prefix)
+    ),
+    live
+  )
+})
+
+test('for TS files each replaced core rule is off, its replacement on', async () => {
+  const rules = await rulesFor('a.ts')
+  const handedOver = [
+    ...Object.entries(pluginTypescriptEslintReplacement).map(
+      ([name, { base }]) => [base, `${prefix}${name}`]
+    ),
+    ...Object.entries(pluginTypescriptEslintHandover),
+  ]
+  for (const [from, to] of handedOver) {
+    assert.equal(split(rules[from ?? ''])[0], 0, `${String(from)} still on`)
+    assert.equal(split(rules[to ?? ''])[0], 2, `${String(to)} not on`)
+  }
+})
+
+test('each replacement carries at least its core rule’s options', async () => {
+  const [forJs, forTs] = await Promise.all([rulesFor('a.js'), rulesFor('a.ts')])
+  for (const [name, { base }] of Object.entries(
+    pluginTypescriptEslintReplacement
+  )) {
+    const core = split(forJs[base]).slice(1)
+    const replaced = split(forTs[`${prefix}${name}`]).slice(1)
+    assert.ok(
+      core.every((option, index) => contains(replaced[index], option)),
+      `${name}: ${JSON.stringify(replaced)} lacks ${JSON.stringify(core)}`
+    )
+  }
+})
+
+test('the layers pass the check, no record stale', async () => {
+  assert.deepEqual(
+    await checkDecision({
+      actual: { overrideConfig: config, overrideConfigFile: true },
+      cwd: process.cwd(),
+      decision: [],
+      files: ['a.js', 'a.ts'],
+      layer,
+    }),
+    { stale: [], undecided: [] }
+  )
+})
+
+const tsconfig = {
+  compilerOptions: {
+    module: 'nodenext',
+    noEmit: true,
+    noPropertyAccessFromIndexSignature: true,
+    noUncheckedIndexedAccess: true,
+    strict: true,
+    target: 'es2024',
+  },
+  include: ['*.ts'],
+}
+
+const sources = {
+  'clean.ts': "export const answer = 'yes'\n",
+  'index.ts':
+    "const label: Record<string, string> = { key: 'value' }\n" +
+    "export const found = label['key']\n",
+  'plain.ts':
+    'export function size(value: string): string {\n' +
+    '  switch (value) {\n' +
+    "    case 'small':\n" +
+    "      return 'small'\n" +
+    '  }\n' +
+    "  return 'large'\n" +
+    '}\n',
+  'promise.ts':
+    'export async function settle(): Promise<void> {\n' +
+    '  void Promise.resolve()\n' +
+    '}\n',
+  'switch.ts':
+    "export function name(value: 'a' | 'b'): string {\n" +
+    '  switch (value) {\n' +
+    "    case 'a':\n" +
+    "      return 'first'\n" +
+    "    case 'b':\n" +
+    "      return 'second'\n" +
+    '    default:\n' +
+    "      return 'none'\n" +
+    '  }\n' +
+    '}\n',
+}
+
+async function lintTyped(): Promise<Map<string, string[]>> {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-typed-'))
+  await Promise.all([
+    writeFile(path.join(cwd, 'tsconfig.json'), JSON.stringify(tsconfig)),
+    ...Object.entries(sources).map(async ([file, code]) =>
+      writeFile(path.join(cwd, file), code)
+    ),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(Object.keys(sources))
+  return new Map(
+    results.map(({ filePath, messages }) => [
+      path.basename(filePath),
+      messages.map(({ message, ruleId }) => ruleId ?? message),
+    ])
+  )
+}
+
+test('typed linting runs, every option valid, each hand-over holds', async () => {
+  const found = await lintTyped()
+  assert.deepEqual(found.get('clean.ts'), [])
+  assert.ok(
+    !(found.get('index.ts') ?? []).includes(`${prefix}dot-notation`),
+    'bracket access on an index signature is reported'
+  )
+  assert.ok(
+    (found.get('promise.ts') ?? []).includes(`${prefix}no-floating-promises`),
+    'a voided promise passes'
+  )
+  const inSwitch = found.get('switch.ts') ?? []
+  assert.ok(
+    inSwitch.includes(`${prefix}switch-exhaustiveness-check`),
+    'a default in an exhaustive switch passes'
+  )
+  const inPlain = found.get('plain.ts') ?? []
+  assert.ok(
+    inPlain.includes(`${prefix}switch-exhaustiveness-check`),
+    'a switch over a string without a default passes'
+  )
+  assert.ok(!inPlain.includes('default-case'), 'default-case still runs')
+})

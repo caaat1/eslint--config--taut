@@ -1,3 +1,4 @@
+import { patternNever } from "../../(pattern)/never/const.js";
 const withoutOption = [
     'block-scoped-var',
     'constructor-super',
@@ -93,7 +94,6 @@ const withoutOption = [
     'symbol-description',
     'vars-on-top',
 ];
-const neverMatching = '(?!)';
 const atStrictest = {
     'accessor-pairs': [
         'error',
@@ -128,7 +128,7 @@ const atStrictest = {
     ],
     'consistent-return': ['error', { treatUndefinedAsUnspecified: false }],
     curly: ['error', 'all'],
-    'default-case': ['error', { commentPattern: neverMatching }],
+    'default-case': ['error', { commentPattern: patternNever }],
     eqeqeq: ['error', 'always', { null: 'always' }],
     'func-name-matching': [
         'error',
@@ -170,7 +170,7 @@ const atStrictest = {
         'error',
         {
             allowEmptyCase: false,
-            commentPattern: neverMatching,
+            commentPattern: patternNever,
             reportUnusedFallthroughComment: true,
         },
     ],

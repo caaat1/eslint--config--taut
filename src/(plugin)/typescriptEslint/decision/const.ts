@@ -1,0 +1,125 @@
+import type { Linter } from 'eslint'
+
+import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
+import type { Decision } from '../../../decision/type.ts'
+import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
+import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
+import { pluginTypescriptEslintFile } from '../file/const.ts'
+import { pluginTypescriptEslintMemberOrder } from '../member/order/const.ts'
+
+const decided = '2026-11-15'
+const prefix = '@typescript-eslint/'
+
+function convention(
+  rule: string,
+  ...options: readonly unknown[]
+): DecisionConvention {
+  return { kind: 'convention', options, rule: `${prefix}${rule}` }
+}
+
+function readBaselineEntry(rule: string): Linter.RuleEntry {
+  const entry = pluginTypescriptEslintBaseline.rules?.[`${prefix}${rule}`]
+  if (entry === undefined) {
+    throw new Error(`${rule}: not in the baseline`)
+  }
+  return entry
+}
+
+const byKind: Readonly<Record<string, readonly Decision[]>> = {
+  convention: [
+    convention('array-type', { default: 'array', readonly: 'array' }),
+    convention('class-literal-property-style', 'fields'),
+    convention('consistent-generic-constructors', 'constructor'),
+    convention('consistent-indexed-object-style', 'record'),
+    convention('consistent-type-definitions', 'type'),
+    convention('consistent-type-exports', {
+      fixMixedExportsWithInlineTypeSpecifier: true,
+    }),
+    convention('consistent-type-imports', {
+      disallowTypeAnnotations: true,
+      fixStyle: 'inline-type-imports',
+      prefer: 'type-imports',
+    }),
+    convention('member-ordering', {
+      default: { memberTypes: [...pluginTypescriptEslintMemberOrder] },
+    }),
+    convention(
+      'naming-convention',
+      {
+        format: ['camelCase'],
+        leadingUnderscore: 'forbid',
+        selector: 'default',
+        trailingUnderscore: 'forbid',
+      },
+      { format: ['camelCase', 'PascalCase'], selector: 'import' },
+      {
+        format: ['camelCase', 'UPPER_CASE'],
+        leadingUnderscore: 'forbid',
+        selector: 'variable',
+        trailingUnderscore: 'forbid',
+      },
+      { format: ['PascalCase'], selector: 'typeLike' },
+      { format: ['PascalCase'], prefix: ['T_'], selector: 'typeParameter' },
+      {
+        format: ['camelCase', 'PascalCase'],
+        selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+      },
+      {
+        format: null,
+        modifiers: ['requiresQuotes'],
+        selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+      }
+    ),
+    convention('parameter-properties', { allow: [], prefer: 'class-property' }),
+    convention('return-await', 'always'),
+  ],
+  policy: [
+    {
+      decided,
+      kind: 'policy',
+      options: [],
+      reason: 'a project lists its own',
+      rule: `${prefix}no-restricted-types`,
+    },
+  ],
+  relaxation: [
+    {
+      decided,
+      entry: 'off',
+      files: [...pluginTypescriptEslintFile],
+      kind: 'relaxation',
+      lesson:
+        'a check written for one language’s scopes misjudges another’s; ' +
+        'where the compiler guarantees the same check, it is the better ' +
+        'checker',
+      reason:
+        'no-undef knows neither TypeScript’s types nor its declared ' +
+        'globals, so it reports names that exist; the compiler reports ' +
+        'every undefined name itself',
+      rule: 'no-undef',
+    },
+    {
+      decided,
+      entry: extendRuleEntry(readBaselineEntry('dot-notation'), {
+        allowIndexSignaturePropertyAccess: true,
+      }),
+      kind: 'relaxation',
+      lesson:
+        'the bracket form marks a key that may be missing, and with ' +
+        'noUncheckedIndexedAccess the compiler then checks it',
+      reason:
+        'the tsconfig’s noPropertyAccessFromIndexSignature demands ' +
+        'bracket access on an index signature, which this option would ' +
+        'forbid',
+      rule: `${prefix}dot-notation`,
+    },
+  ],
+}
+
+export const pluginTypescriptEslintDecision: readonly Decision[] =
+  Object.values(byKind)
+    .flat()
+    .map((decision) => ({
+      ...decision,
+      files: decision.files ?? [...pluginTypescriptEslintFile],
+    }))
