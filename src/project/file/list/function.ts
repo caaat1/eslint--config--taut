@@ -1,0 +1,34 @@
+import { readdir } from 'node:fs/promises'
+import path from 'node:path'
+
+import type { ESLint } from 'eslint'
+
+const skipped = new Set(['.git', 'node_modules'])
+
+async function walk(root: string, directory: string): Promise<string[]> {
+  const entries = await readdir(path.join(root, directory), {
+    withFileTypes: true,
+  })
+  const nested = await Promise.all(
+    entries
+      .filter((entry) => !skipped.has(entry.name))
+      .map(async (entry) => {
+        const relative = path.posix.join(directory, entry.name)
+        return entry.isDirectory() ? walk(root, relative) : [relative]
+      })
+  )
+  return nested.flat()
+}
+
+export async function listProjectFile(
+  eslint: ESLint,
+  root: string
+): Promise<string[]> {
+  const files = await walk(root, '')
+  const ignored = await Promise.all(
+    files.map(async (file) => eslint.isPathIgnored(path.join(root, file)))
+  )
+  return files
+    .filter((_file, index) => ignored[index] === false)
+    .toSorted((left, right) => left.localeCompare(right))
+}

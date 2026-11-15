@@ -5,12 +5,14 @@ import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 import { ESLint } from 'eslint'
 
 import { checkDecision } from '../../../decision/check/function.ts'
+import { buildLayer } from '../../../layer/build/function.ts'
 import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
 import { pluginEslintCommentsDecision } from '../decision/const.ts'
 
 import { pluginEslintCommentsLayer } from './const.ts'
 
 const prefix = '@eslint-community/eslint-comments/'
+const config = buildLayer(pluginEslintCommentsLayer)
 
 test('the baseline holds every rule the plugin has, and no other', () => {
   const live = Object.entries(plugin.rules)
@@ -26,10 +28,7 @@ test('the baseline holds every rule the plugin has, and no other', () => {
 test('the layer is the baseline plus its records, none stale', async () => {
   assert.deepEqual(
     await checkDecision({
-      actual: {
-        overrideConfig: pluginEslintCommentsLayer,
-        overrideConfigFile: true,
-      },
+      actual: { overrideConfig: config, overrideConfigFile: true },
       baseline: [pluginEslintCommentsBaseline],
       cwd: process.cwd(),
       decisions: pluginEslintCommentsDecision,
@@ -41,10 +40,7 @@ test('the layer is the baseline plus its records, none stale', async () => {
 
 async function lint(code: string): Promise<string[]> {
   const eslint = new ESLint({
-    overrideConfig: [
-      ...pluginEslintCommentsLayer,
-      { rules: { 'no-console': 'error' } },
-    ],
+    overrideConfig: [...config, { rules: { 'no-console': 'error' } }],
     overrideConfigFile: true,
   })
   const [result] = await eslint.lintText(code, { filePath: 'a.js' })

@@ -1,4 +1,7 @@
 {
+  "bin": {
+    "taut-check": "./dist/project/check/cli.js"
+  },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1"
   },

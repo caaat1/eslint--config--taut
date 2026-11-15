@@ -1,10 +1,8 @@
-import type { Linter } from 'eslint'
-
-import { buildLayer } from '../../../layer/build/function.ts'
+import type { Layer } from '../../../layer/type.ts'
 import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
 import { pluginEslintCommentsDecision } from '../decision/const.ts'
 
-export const pluginEslintCommentsLayer: Linter.Config[] = buildLayer(
-  [pluginEslintCommentsBaseline],
-  pluginEslintCommentsDecision
-)
+export const pluginEslintCommentsLayer: Layer = {
+  baseline: [pluginEslintCommentsBaseline],
+  decision: pluginEslintCommentsDecision,
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+import process from 'node:process'
+
+import { formatProjectCheck } from './format/function.ts'
+import { checkProject } from './function.ts'
+
+const result = await checkProject(process.cwd())
+process.stdout.write(formatProjectCheck(result))
+const { stale, undecided } = result.check
+process.exitCode = stale.length + undecided.length === 0 ? 0 : 1

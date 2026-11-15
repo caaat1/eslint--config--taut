@@ -6,7 +6,7 @@
     "erasableSyntaxOnly": true,
     "exactOptionalPropertyTypes": true,
     "isolatedDeclarations": true,
-    "lib": ["ES2023"],
+    "lib": ["ES2024"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "noEmit": true,
@@ -20,7 +20,7 @@
     "noUnusedParameters": true,
     "rewriteRelativeImportExtensions": true,
     "strict": true,
-    "target": "ES2023",
+    "target": "ES2024",
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
