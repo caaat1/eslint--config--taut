@@ -1,4 +1,7 @@
 {
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1"
+  },
   "description": "ESLint at full strictness: every rule on at its strictest options, each relaxation a recorded decision.",
   "devDependencies": {
     "@types/node": "24.19.2",

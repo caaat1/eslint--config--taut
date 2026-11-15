@@ -1,0 +1,12 @@
+export const pluginEslintCommentsDecision = [
+    {
+        decided: '2026-11-15',
+        entry: ['error', { allow: ['eslint-disable-next-line'] }],
+        kind: 'relaxation',
+        lesson: 'every directive is a hidden config change: allowing exactly one ' +
+            'kind, each with its reason, keeps them few and visible',
+        reason: 'a single line sometimes needs an exception that a file-scoped ' +
+            'record would overreach',
+        rule: '@eslint-community/eslint-comments/no-use',
+    },
+];
