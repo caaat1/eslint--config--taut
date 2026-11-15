@@ -1,0 +1,19 @@
+{
+  "description": "ESLint at full strictness: every rule on at its strictest options, each relaxation a recorded decision.",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "typescript"
+  ],
+  "name": "@fibber/eslint-config-taut",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caaat1/eslint--config--taut.git"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
