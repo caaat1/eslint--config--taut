@@ -1,0 +1,119 @@
+import type { DecisionConvention } from '../../(decision)/convention/type.ts'
+import type { DecisionMeasure } from '../../(decision)/measure/type.ts'
+import type { DecisionPolicy } from '../../(decision)/policy/type.ts'
+import type { Decision } from '../../decision/type.ts'
+
+const decided = '2026-11-15'
+
+function convention(
+  rule: string,
+  ...options: readonly unknown[]
+): DecisionConvention {
+  return { kind: 'convention', options, rule }
+}
+
+function measure(
+  rule: string,
+  ...options: readonly unknown[]
+): DecisionMeasure {
+  return {
+    decided,
+    kind: 'measure',
+    options,
+    reason: "ESLint's default, to revisit on the fresh codebase",
+    rule,
+  }
+}
+
+function policy(rule: string, ...options: readonly unknown[]): DecisionPolicy {
+  return {
+    decided,
+    kind: 'policy',
+    options,
+    reason: 'a project lists its own',
+    rule,
+  }
+}
+
+const byKind = {
+  convention: [
+    convention('arrow-body-style', 'as-needed'),
+    convention('capitalized-comments', 'always', {
+      ignoreConsecutiveComments: false,
+      ignoreInlineComments: false,
+    }),
+    convention('consistent-this', 'that'),
+    convention('dot-notation', { allowKeywords: true }),
+    convention('func-style', 'declaration', {
+      allowArrowFunctions: true,
+      allowTypeAnnotation: false,
+    }),
+    convention('grouped-accessor-pairs', 'getBeforeSet', {
+      enforceForTSTypes: true,
+    }),
+    convention('init-declarations', 'always'),
+    convention('logical-assignment-operators', 'always', {
+      enforceForIfStatements: true,
+    }),
+    convention('object-shorthand', 'always', {
+      avoidExplicitReturnArrows: true,
+      avoidQuotes: false,
+      ignoreConstructors: false,
+    }),
+    convention('one-var', 'never'),
+    convention('operator-assignment', 'always'),
+    convention('require-unicode-regexp', { requireFlag: 'v' }),
+    convention('sort-imports', {
+      allowSeparatedGroups: false,
+      ignoreCase: false,
+      ignoreDeclarationSort: false,
+      ignoreMemberSort: false,
+      memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
+    }),
+    convention('sort-keys', 'asc', {
+      allowLineSeparatedGroups: false,
+      caseSensitive: true,
+      ignoreComputedKeys: false,
+      minKeys: 2,
+      natural: false,
+    }),
+    convention('strict', 'safe'),
+    convention('unicode-bom', 'never'),
+    convention('yoda', 'never', { exceptRange: false, onlyEquality: false }),
+  ],
+  measure: [
+    measure('complexity', { max: 20 }),
+    measure('id-length', {
+      exceptionPatterns: [],
+      exceptions: [],
+      min: 2,
+      properties: 'always',
+    }),
+    measure('max-classes-per-file', { ignoreExpressions: false, max: 1 }),
+    measure('max-depth', { max: 4 }),
+    measure('max-lines', { max: 300 }),
+    measure('max-lines-per-function', { max: 50 }),
+    measure('max-nested-callbacks', { max: 10 }),
+    measure('max-params', { max: 3 }),
+    measure('max-statements', { max: 10 }),
+  ],
+  policy: [
+    policy('id-denylist'),
+    policy('id-match'),
+    policy('no-restricted-exports'),
+    policy('no-restricted-globals'),
+    policy('no-restricted-imports'),
+    policy('no-restricted-properties'),
+    policy('no-restricted-syntax'),
+    policy('no-warning-comments', {
+      location: 'anywhere',
+      terms: ['todo', 'fixme', 'xxx'],
+    }),
+    policy('preserve-caught-error', {
+      errorClassNames: [],
+      requireCatchParameter: true,
+    }),
+  ],
+}
+
+export const coreDecision: readonly Decision[] = Object.values(byKind).flat()

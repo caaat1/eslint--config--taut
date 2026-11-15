@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { listLayerRule } from './function.ts'
+
+test('a layer’s rules are its baseline’s plus those its settings bring', () => {
+  assert.deepEqual(
+    listLayerRule({
+      baseline: [{ rules: { b: 'error' } }, { rules: { a: 'error' } }],
+      decision: [
+        { kind: 'convention', options: ['never'], rule: 'c' },
+        {
+          decided: '2026-11-15',
+          entry: 'off',
+          kind: 'relaxation',
+          lesson: 'x',
+          reason: 'y',
+          rule: 'a',
+        },
+        {
+          decided: '2026-11-15',
+          entry: 'error',
+          kind: 'tightening',
+          lesson: 'x',
+          reason: 'y',
+          rule: 'old',
+        },
+      ],
+    }),
+    ['a', 'b', 'c']
+  )
+})

@@ -9,4 +9,11 @@ export const pluginEslintCommentsDecision = [
             'record would overreach',
         rule: '@eslint-community/eslint-comments/no-use',
     },
+    {
+        decided: '2026-11-15',
+        kind: 'policy',
+        options: [],
+        reason: 'a project lists its own',
+        rule: '@eslint-community/eslint-comments/no-restricted-disable',
+    },
 ];

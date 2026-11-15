@@ -6,6 +6,7 @@ import { ESLint } from 'eslint'
 
 import { checkDecision } from '../../../decision/check/function.ts'
 import { buildLayer } from '../../../layer/build/function.ts'
+import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
 import { pluginEslintCommentsDecision } from '../decision/const.ts'
 
@@ -14,15 +15,12 @@ import { pluginEslintCommentsLayer } from './const.ts'
 const prefix = '@eslint-community/eslint-comments/'
 const config = buildLayer(pluginEslintCommentsLayer)
 
-test('the baseline holds every rule the plugin has, and no other', () => {
+test('the layer holds every rule the plugin has, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(([, rule]) => rule.meta?.deprecated !== true)
     .map(([name]) => `${prefix}${name}`)
-    .toSorted()
-  assert.deepEqual(
-    Object.keys(pluginEslintCommentsBaseline.rules ?? {}).toSorted(),
-    live
-  )
+    .toSorted((left, right) => left.localeCompare(right))
+  assert.deepEqual(listLayerRule(pluginEslintCommentsLayer), live)
 })
 
 test('the layer is the baseline plus its records, none stale', async () => {
