@@ -1,11 +1,12 @@
-import type { ESLint, Linter } from 'eslint'
+import type { ESLint } from 'eslint'
 
-import type { Decision } from '../../type.ts'
+import type { Decision } from '../../../decision/type.ts'
+import type { Layer } from '../../../layer/type.ts'
 
 export type DecisionCheckSubject = {
   readonly actual: ESLint.Options
-  readonly baseline: readonly Linter.Config[]
   readonly cwd: string
-  readonly decisions: readonly Decision[]
+  readonly decision: readonly Decision[]
   readonly files: readonly string[]
+  readonly layer: readonly Layer[]
 }

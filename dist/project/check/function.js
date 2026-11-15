@@ -12,10 +12,10 @@ export async function checkProject(root) {
     const files = await listProjectFile(eslint, root);
     const check = await checkDecision({
         actual: { cwd: root },
-        baseline: project.baseline,
         cwd: root,
-        decisions: project.decision,
+        decision: project.decision,
         files,
+        layer: project.layer,
     });
     return { check, configFile, files };
 }

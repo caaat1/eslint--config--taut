@@ -1,11 +1,11 @@
 import { isDeepStrictEqual } from 'node:util'
 
-import { ESLint } from 'eslint'
-import type { Linter } from 'eslint'
+import { ESLint, type Linter } from 'eslint'
 
+import type { ProjectBuildSubject } from '../../project/build/subject/type.ts'
+import { buildProjectConfig } from '../../project/config/build/function.ts'
 import { compareRules } from '../../rules/compare/function.ts'
 import { readRules } from '../../rules/read/function.ts'
-import { buildDecisionConfig } from '../config/build/function.ts'
 import type { Decision } from '../type.ts'
 
 import type { DecisionCheckSubject } from './subject/type.ts'
@@ -20,33 +20,45 @@ async function readEach(
   return Promise.all(files.map(async (file) => readRules(eslint, file)))
 }
 
-function expect(
-  { baseline, cwd }: DecisionCheckSubject,
-  decisions: readonly Decision[]
-): ESLint.Options {
+function expect(cwd: string, declared: ProjectBuildSubject): ESLint.Options {
   return {
     cwd,
-    overrideConfig: [...baseline, ...decisions.map(buildDecisionConfig)],
+    overrideConfig: buildProjectConfig(declared),
     overrideConfigFile: true,
+  }
+}
+
+function without(
+  { decision, layer }: DecisionCheckSubject,
+  removed: Decision
+): ProjectBuildSubject {
+  return {
+    decision: decision.filter((each) => each !== removed),
+    layer: layer.map((each) => ({
+      ...each,
+      decision: each.decision.filter((one) => one !== removed),
+    })),
   }
 }
 
 async function isStale(
   subject: DecisionCheckSubject,
-  decision: Decision,
+  removed: Decision,
   expected: readonly Linter.RulesRecord[]
 ): Promise<boolean> {
-  const others = subject.decisions.filter((each) => each !== decision)
-  const without = await readEach(expect(subject, others), subject.files)
-  return isDeepStrictEqual(without, expected)
+  const rest = await readEach(
+    expect(subject.cwd, without(subject, removed)),
+    subject.files
+  )
+  return isDeepStrictEqual(rest, expected)
 }
 
 export async function checkDecision(
   subject: DecisionCheckSubject
 ): Promise<DecisionCheck> {
-  const { actual, decisions, files } = subject
+  const { actual, cwd, files } = subject
   const [expected, found] = await Promise.all([
-    readEach(expect(subject, decisions), files),
+    readEach(expect(cwd, subject), files),
     readEach(actual, files),
   ])
   const undecided: DecisionCheckUndecided[] = files.flatMap((file, index) =>
@@ -54,11 +66,15 @@ export async function checkDecision(
       (difference) => ({ difference, file })
     )
   )
+  const every = [
+    ...subject.layer.flatMap((each) => each.decision),
+    ...subject.decision,
+  ]
   const staleness = await Promise.all(
-    decisions.map(async (decision) => isStale(subject, decision, expected))
+    every.map(async (decision) => isStale(subject, decision, expected))
   )
   return {
-    stale: decisions.filter((_decision, index) => staleness[index] === true),
+    stale: every.filter((_decision, index) => staleness[index] === true),
     undecided,
   }
 }

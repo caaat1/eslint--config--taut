@@ -7,12 +7,12 @@ function isProject(value: unknown): value is Project {
   return (
     typeof value === 'object' &&
     value !== null &&
-    'baseline' in value &&
-    Array.isArray(value.baseline) &&
     'config' in value &&
     Array.isArray(value.config) &&
     'decision' in value &&
-    Array.isArray(value.decision)
+    Array.isArray(value.decision) &&
+    'layer' in value &&
+    Array.isArray(value.layer)
   )
 }
 

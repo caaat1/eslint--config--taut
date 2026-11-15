@@ -7,8 +7,6 @@ import { ESLint } from 'eslint'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { buildLayer } from '../../../layer/build/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
-import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
-import { pluginEslintCommentsDecision } from '../decision/const.ts'
 
 import { pluginEslintCommentsLayer } from './const.ts'
 
@@ -27,10 +25,10 @@ test('the layer is the baseline plus its records, none stale', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
-      baseline: [pluginEslintCommentsBaseline],
       cwd: process.cwd(),
-      decisions: pluginEslintCommentsDecision,
+      decision: [],
       files: ['a.js'],
+      layer: [pluginEslintCommentsLayer],
     }),
     { stale: [], undecided: [] }
   )

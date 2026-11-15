@@ -4,15 +4,19 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import type { Linter } from 'eslint'
+import type { ESLint, Linter } from 'eslint'
 
 import type { DecisionRelaxation } from '../../(decision)/relaxation/type.ts'
+import type { Layer } from '../../layer/type.ts'
 
 import { checkDecision } from './function.ts'
 
-const baseline: Linter.Config[] = [
-  { rules: { 'max-params': ['error', { max: 1 }], 'no-console': 'error' } },
-]
+const layer: Layer = {
+  baseline: [
+    { rules: { 'max-params': ['error', { max: 1 }], 'no-console': 'error' } },
+  ],
+  decision: [],
+}
 const files = ['src/a.js', 'tool/b.js']
 
 const toolConsole: DecisionRelaxation = {
@@ -29,23 +33,44 @@ async function makeCwd(): Promise<string> {
   return mkdtemp(path.join(tmpdir(), 'taut-check-'))
 }
 
-function configured(configs: Linter.Config[], cwd: string) {
-  return { cwd, overrideConfig: configs, overrideConfigFile: true } as const
+function configured(
+  configs: readonly Linter.Config[],
+  cwd: string
+): ESLint.Options {
+  return { cwd, overrideConfig: [...configs], overrideConfigFile: true }
 }
 
-test('a config built from the baseline and its records passes', async () => {
+test('a config built from the layers and the records passes', async () => {
   const cwd = await makeCwd()
   const actual = configured(
-    [...baseline, { files: ['tool/**'], rules: { 'no-console': 'off' } }],
+    [...layer.baseline, { files: ['tool/**'], rules: { 'no-console': 'off' } }],
     cwd
   )
   assert.deepEqual(
     await checkDecision({
       actual,
-      baseline,
       cwd,
-      decisions: [toolConsole],
+      decision: [toolConsole],
       files,
+      layer: [layer],
+    }),
+    { stale: [], undecided: [] }
+  )
+})
+
+test('a layer’s own records are checked like the project’s', async () => {
+  const cwd = await makeCwd()
+  const actual = configured(
+    [...layer.baseline, { files: ['tool/**'], rules: { 'no-console': 'off' } }],
+    cwd
+  )
+  assert.deepEqual(
+    await checkDecision({
+      actual,
+      cwd,
+      decision: [],
+      files,
+      layer: [{ ...layer, decision: [toolConsole] }],
     }),
     { stale: [], undecided: [] }
   )
@@ -54,15 +79,15 @@ test('a config built from the baseline and its records passes', async () => {
 test('a rule changed without a record is undecided, per file', async () => {
   const cwd = await makeCwd()
   const actual = configured(
-    [...baseline, { rules: { 'max-params': ['error', { max: 4 }] } }],
+    [...layer.baseline, { rules: { 'max-params': ['error', { max: 4 }] } }],
     cwd
   )
   const { undecided } = await checkDecision({
     actual,
-    baseline,
     cwd,
-    decisions: [],
+    decision: [],
     files,
+    layer: [layer],
   })
   assert.deepEqual(
     undecided.map(({ difference, file }) => [file, difference.rule]),
@@ -75,17 +100,26 @@ test('a rule changed without a record is undecided, per file', async () => {
 
 test('a record that changes nothing is stale', async () => {
   const cwd = await makeCwd()
-  const idle: DecisionRelaxation = {
-    ...toolConsole,
-    entry: 'error',
-    files: ['tool/**'],
-  }
+  const idle: DecisionRelaxation = { ...toolConsole, entry: 'error' }
   const { stale } = await checkDecision({
-    actual: configured(baseline, cwd),
-    baseline,
+    actual: configured(layer.baseline, cwd),
     cwd,
-    decisions: [idle],
+    decision: [idle],
     files,
+    layer: [layer],
+  })
+  assert.deepEqual(stale, [idle])
+})
+
+test('a layer’s record that changes nothing is stale too', async () => {
+  const cwd = await makeCwd()
+  const idle: DecisionRelaxation = { ...toolConsole, entry: 'error' }
+  const { stale } = await checkDecision({
+    actual: configured(layer.baseline, cwd),
+    cwd,
+    decision: [],
+    files,
+    layer: [{ ...layer, decision: [idle] }],
   })
   assert.deepEqual(stale, [idle])
 })
@@ -94,11 +128,11 @@ test('a record whose files match none checked is stale', async () => {
   const cwd = await makeCwd()
   const elsewhere: DecisionRelaxation = { ...toolConsole, files: ['bin/**'] }
   const { stale } = await checkDecision({
-    actual: configured(baseline, cwd),
-    baseline,
+    actual: configured(layer.baseline, cwd),
     cwd,
-    decisions: [elsewhere],
+    decision: [elsewhere],
     files,
+    layer: [layer],
   })
   assert.deepEqual(stale, [elsewhere])
 })

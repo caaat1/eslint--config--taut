@@ -15,7 +15,7 @@ function measure(rule: string): DecisionMeasure {
   }
 }
 
-test('every baseline first, then the layers’ records, then the project’s', () => {
+test('layer by layer, each baseline then its records, the project’s last', () => {
   const first = { name: 'first', rules: { 'max-params': 'error' } } as const
   const second = { name: 'second', rules: { 'max-depth': 'error' } } as const
   const layered = measure('max-params')
@@ -27,10 +27,9 @@ test('every baseline first, then the layers’ records, then the project’s', (
       { baseline: [second], decision: [] },
     ],
   })
-  assert.deepEqual(project.baseline, [first, second])
-  assert.deepEqual(project.decision, [layered, own])
+  assert.deepEqual(project.decision, [own])
   assert.deepEqual(
     project.config.map(({ name }) => name),
-    ['first', 'second', 'taut/measure/max-params', 'taut/measure/max-depth']
+    ['first', 'taut/measure/max-params', 'second', 'taut/measure/max-depth']
   )
 })

@@ -35,10 +35,10 @@ test('the layer is the baseline plus its records, none stale', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
-      baseline: coreLayer.baseline,
       cwd: process.cwd(),
-      decisions: coreLayer.decision,
+      decision: [],
       files: ['a.js'],
+      layer: [coreLayer],
     }),
     { stale: [], undecided: [] }
   )
