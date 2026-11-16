@@ -30,7 +30,7 @@ test('the layer is the baseline plus its records, none stale', async () => {
       files: ['a.js'],
       layer: [pluginEslintCommentsLayer],
     }),
-    { stale: [], undecided: [] }
+    { stale: [], undecided: [], unowned: [] }
   )
 })
 

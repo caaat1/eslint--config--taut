@@ -13,7 +13,6 @@ import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { readRules } from '../../../rules/read/function.ts'
-import { pluginTypescriptEslintHandover } from '../handover/const.ts'
 import { pluginTypescriptEslintReplacement } from '../replacement/const.ts'
 
 import { pluginTypescriptEslintLayer } from './const.ts'
@@ -74,7 +73,9 @@ test('for TS files each replaced core rule is off, its replacement on', async ()
     ...Object.entries(pluginTypescriptEslintReplacement).map(
       ([name, { base }]) => [base, `${prefix}${name}`]
     ),
-    ...Object.entries(pluginTypescriptEslintHandover),
+    ...pluginTypescriptEslintLayer.decision.flatMap((decision) =>
+      decision.kind === 'handover' ? [[decision.rule, decision.by]] : []
+    ),
   ]
   for (const [from, to] of handedOver) {
     assert.equal(split(rules[from ?? ''])[0], 0, `${String(from)} still on`)
@@ -105,7 +106,7 @@ test('the layers pass the check, no record stale', async () => {
       files: ['a.js', 'a.ts'],
       layer,
     }),
-    { stale: [], undecided: [] }
+    { stale: [], undecided: [], unowned: [] }
   )
 })
 

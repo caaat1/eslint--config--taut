@@ -6,8 +6,10 @@ import { test } from 'node:test'
 
 import type { ESLint, Linter } from 'eslint'
 
+import type { DecisionHandover } from '../../(decision)/handover/type.ts'
 import type { DecisionRelaxation } from '../../(decision)/relaxation/type.ts'
 import type { Layer } from '../../layer/type.ts'
+import { buildDecisionConfig } from '../config/build/function.ts'
 
 import { checkDecision } from './function.ts'
 
@@ -54,7 +56,7 @@ test('a config built from the layers and the records passes', async () => {
       files,
       layer: [layer],
     }),
-    { stale: [], undecided: [] }
+    { stale: [], undecided: [], unowned: [] }
   )
 })
 
@@ -72,7 +74,7 @@ test('a layer’s own records are checked like the project’s', async () => {
       files,
       layer: [{ ...layer, decision: [toolConsole] }],
     }),
-    { stale: [], undecided: [] }
+    { stale: [], undecided: [], unowned: [] }
   )
 })
 
@@ -135,4 +137,51 @@ test('a record whose files match none checked is stale', async () => {
     layer: [layer],
   })
   assert.deepEqual(stale, [elsewhere])
+})
+
+function handOver(by: string): DecisionHandover {
+  return {
+    by,
+    decided: '2026-11-16',
+    kind: 'handover',
+    reason: 'one owner per concern',
+    rule: 'no-console',
+  }
+}
+
+test('a hand-over to a rule that is on is owned', async () => {
+  const cwd = await makeCwd()
+  const handover = handOver('max-params')
+  assert.deepEqual(
+    await checkDecision({
+      actual: configured(
+        [...layer.baseline, buildDecisionConfig(handover)],
+        cwd
+      ),
+      cwd,
+      decision: [handover],
+      files,
+      layer: [layer],
+    }),
+    { stale: [], undecided: [], unowned: [] }
+  )
+})
+
+test('a hand-over to a rule that is off is unowned, per file', async () => {
+  const cwd = await makeCwd()
+  const handover = handOver('no-alert')
+  const { unowned } = await checkDecision({
+    actual: configured([...layer.baseline, buildDecisionConfig(handover)], cwd),
+    cwd,
+    decision: [handover],
+    files,
+    layer: [layer],
+  })
+  assert.deepEqual(
+    unowned.map(({ decision, file }) => [file, decision.by]),
+    [
+      ['src/a.js', 'no-alert'],
+      ['tool/b.js', 'no-alert'],
+    ]
+  )
 })

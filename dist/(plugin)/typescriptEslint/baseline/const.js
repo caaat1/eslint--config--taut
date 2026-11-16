@@ -4,7 +4,6 @@ import { patternNever } from "../../../(pattern)/never/const.js";
 import { coreLayer } from "../../../core/layer/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
-import { pluginTypescriptEslintHandover } from "../handover/const.js";
 import { buildPluginTypescriptEslintReplacement } from "../replacement/build/function.js";
 const prefix = '@typescript-eslint/';
 const withoutOption = [
@@ -300,6 +299,5 @@ export const pluginTypescriptEslintBaseline = {
             entry,
         ])),
         ...buildPluginTypescriptEslintReplacement(coreLayer),
-        ...Object.fromEntries(Object.keys(pluginTypescriptEslintHandover).map((rule) => [rule, 'off'])),
     },
 };

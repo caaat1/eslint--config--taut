@@ -40,7 +40,7 @@ test('the layer is the baseline plus its records, none stale', async () => {
       files: ['a.js'],
       layer: [coreLayer],
     }),
-    { stale: [], undecided: [] }
+    { stale: [], undecided: [], unowned: [] }
   )
 })
 

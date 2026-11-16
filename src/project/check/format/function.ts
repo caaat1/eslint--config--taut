@@ -26,6 +26,17 @@ function describeUndecided({ check }: ProjectCheck): string[] {
   })
 }
 
+function describeUnowned({ check }: ProjectCheck): string[] {
+  const byHandover = Map.groupBy(check.unowned, ({ decision }) => decision)
+  return [...byHandover].map(([decision, group]) => {
+    const files = group.map(({ file }) => file).join(', ')
+    return (
+      `  ${decision.rule} is handed over to ${decision.by}, which is off ` +
+      `in ${String(group.length)} file(s): ${files}`
+    )
+  })
+}
+
 export function formatProjectCheck(result: ProjectCheck): string {
   const { check, configFile, files } = result
   const lines = [
@@ -37,7 +48,12 @@ export function formatProjectCheck(result: ProjectCheck): string {
   if (check.stale.length > 0) {
     lines.push('stale:', ...check.stale.map(describeStale))
   }
-  if (check.undecided.length === 0 && check.stale.length === 0) {
+  if (check.unowned.length > 0) {
+    lines.push('unowned:', ...describeUnowned(result))
+  }
+  const failures =
+    check.undecided.length + check.stale.length + check.unowned.length
+  if (failures === 0) {
     lines.push('every change is decided, no record is stale')
   }
   return `${lines.join('\n')}\n`

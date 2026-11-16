@@ -53,3 +53,21 @@ test('a convention is the rule on, with its options', () => {
     }
   )
 })
+
+test('a hand-over turns its rule off, within its scope', () => {
+  assert.deepEqual(
+    buildDecisionConfig({
+      by: '@typescript-eslint/switch-exhaustiveness-check',
+      decided: '2026-11-15',
+      files: ['**/*.ts'],
+      kind: 'handover',
+      reason: 'the TypeScript rule owns the default case',
+      rule: 'default-case',
+    }),
+    {
+      files: ['**/*.ts'],
+      name: 'taut/handover/default-case',
+      rules: { 'default-case': 'off' },
+    }
+  )
+})

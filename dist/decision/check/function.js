@@ -23,9 +23,20 @@ function without({ decision, layer }, removed) {
         })),
     };
 }
-async function isStale(subject, removed, expected) {
-    const rest = await readEach(expect(subject.cwd, without(subject, removed)), subject.files);
-    return isDeepStrictEqual(rest, expected);
+function isOn(entry) {
+    const [severity] = Array.isArray(entry) ? entry : [entry];
+    return severity !== undefined && severity !== 0 && severity !== 'off';
+}
+function findUnowned(decision, files, withIt, withoutIt) {
+    if (decision.kind !== 'handover') {
+        return [];
+    }
+    return files.flatMap((file, index) => {
+        const handedOver = isOn(withoutIt[index]?.[decision.rule]) &&
+            !isOn(withIt[index]?.[decision.rule]);
+        const owned = isOn(withIt[index]?.[decision.by]);
+        return handedOver && !owned ? [{ decision, file }] : [];
+    });
 }
 export async function checkDecision(subject) {
     const { actual, cwd, files } = subject;
@@ -38,9 +49,10 @@ export async function checkDecision(subject) {
         ...subject.layer.flatMap((each) => each.decision),
         ...subject.decision,
     ];
-    const staleness = await Promise.all(every.map(async (decision) => isStale(subject, decision, expected)));
+    const rest = await Promise.all(every.map(async (decision) => readEach(expect(cwd, without(subject, decision)), files)));
     return {
-        stale: every.filter((_decision, index) => staleness[index] === true),
+        stale: every.filter((_decision, index) => isDeepStrictEqual(rest[index], expected)),
         undecided,
+        unowned: every.flatMap((decision, index) => findUnowned(decision, files, expected, rest[index] ?? [])),
     };
 }

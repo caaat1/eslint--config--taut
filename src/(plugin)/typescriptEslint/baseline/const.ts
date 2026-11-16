@@ -6,7 +6,6 @@ import { patternNever } from '../../../(pattern)/never/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
-import { pluginTypescriptEslintHandover } from '../handover/const.ts'
 import { buildPluginTypescriptEslintReplacement } from '../replacement/build/function.ts'
 
 const prefix = '@typescript-eslint/'
@@ -310,8 +309,5 @@ export const pluginTypescriptEslintBaseline: Linter.Config = {
       ])
     ),
     ...buildPluginTypescriptEslintReplacement(coreLayer),
-    ...Object.fromEntries(
-      Object.keys(pluginTypescriptEslintHandover).map((rule) => [rule, 'off'])
-    ),
   },
 }

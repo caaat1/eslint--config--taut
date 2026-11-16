@@ -53,6 +53,17 @@ const byKind = {
         convention('parameter-properties', { allow: [], prefer: 'class-property' }),
         convention('return-await', 'always'),
     ],
+    handover: [
+        {
+            by: `${prefix}switch-exhaustiveness-check`,
+            decided,
+            kind: 'handover',
+            reason: 'switch-exhaustiveness-check owns the default case in TypeScript: ' +
+                'it demands a default outside unions and forbids a needless one ' +
+                'inside them, where default-case would demand one',
+            rule: 'default-case',
+        },
+    ],
     policy: [
         {
             decided,

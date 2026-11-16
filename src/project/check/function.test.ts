@@ -43,7 +43,7 @@ async function makeProject(config: string): Promise<string> {
 test('a project exporting its built config passes', async () => {
   const root = await makeProject(`${head}export default taut.config\n`)
   const { check, files } = await checkProject(root)
-  assert.deepEqual(check, { stale: [], undecided: [] })
+  assert.deepEqual(check, { stale: [], undecided: [], unowned: [] })
   assert.deepEqual(files, ['eslint.config.mjs', 'src/a.js', 'tool/b.js'])
 })
 
