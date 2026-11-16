@@ -45,8 +45,8 @@ const byKind = {
     convention('consistent-this', 'that'),
     convention('dot-notation', { allowKeywords: true }),
     convention('func-style', 'declaration', {
-      allowArrowFunctions: true,
-      allowTypeAnnotation: false,
+      allowArrowFunctions: false,
+      allowTypeAnnotation: true,
     }),
     convention('grouped-accessor-pairs', 'getBeforeSet', {
       enforceForTSTypes: true,
