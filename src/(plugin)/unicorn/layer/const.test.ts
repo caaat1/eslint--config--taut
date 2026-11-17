@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+
+import { ESLint, type Linter } from 'eslint'
+import plugin from 'eslint-plugin-unicorn'
+
+import { coreLayer } from '../../../core/layer/const.ts'
+import { checkDecision } from '../../../decision/check/function.ts'
+import { listLayerRule } from '../../../layer/rule/list/function.ts'
+import { buildProjectConfig } from '../../../project/config/build/function.ts'
+import { readRules } from '../../../rules/read/function.ts'
+import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
+
+import { pluginUnicornLayer } from './const.ts'
+
+const prefix = 'unicorn/'
+const layer = [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer]
+const config = buildProjectConfig({ decision: [], layer })
+
+function forCode(languages: readonly string[] | undefined): boolean {
+  return (
+    languages === undefined ||
+    languages.includes('js/js') ||
+    languages.includes('*')
+  )
+}
+
+function severity(entry: Linter.RuleEntry | undefined): unknown {
+  return Array.isArray(entry) ? entry[0] : entry
+}
+
+test('the layer holds every live unicorn rule for code, and no other', () => {
+  const live = Object.entries(plugin.rules ?? {})
+    .filter(
+      ([, rule]) =>
+        (rule.meta?.deprecated === undefined ||
+          rule.meta.deprecated === false) &&
+        forCode(rule.meta?.languages)
+    )
+    .map(([name]) => `${prefix}${name}`)
+    .toSorted((left, right) => left.localeCompare(right))
+  assert.deepEqual(
+    listLayerRule(pluginUnicornLayer).filter((rule) => rule.startsWith(prefix)),
+    live
+  )
+})
+
+test('the layers pass the check, no record stale or unowned', async () => {
+  assert.deepEqual(
+    await checkDecision({
+      actual: { overrideConfig: config, overrideConfigFile: true },
+      cwd: process.cwd(),
+      decision: [],
+      files: ['a.js', 'a.ts'],
+      layer,
+    }),
+    { stale: [], undecided: [], unowned: [] }
+  )
+})
+
+test('member order: unicorn’s for JS, handed over in TypeScript', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [forJs, forTs] = await Promise.all([
+    readRules(eslint, 'a.js'),
+    readRules(eslint, 'a.ts'),
+  ])
+  const rule = `${prefix}consistent-class-member-order`
+  assert.equal(severity(forJs[rule]), 2)
+  assert.equal(severity(forTs[rule]), 0)
+  assert.equal(severity(forTs['@typescript-eslint/member-ordering']), 2)
+})
+
+test('typed linting runs with every option valid', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unicorn-'))
+  await Promise.all([
+    writeFile(
+      path.join(cwd, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: { module: 'nodenext', noEmit: true, strict: true },
+        include: ['*.ts'],
+      })
+    ),
+    writeFile(path.join(cwd, 'clean.ts'), "export const answer = 'yes'\n"),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintFiles(['clean.ts'])
+  assert.deepEqual(
+    (result?.messages ?? []).map(({ message, ruleId }) => ruleId ?? message),
+    []
+  )
+})

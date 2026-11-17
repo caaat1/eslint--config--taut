@@ -1,0 +1,190 @@
+import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
+import { pluginUnicornFile } from "../file/const.js";
+const decided = '2026-11-16';
+const prefix = 'unicorn/';
+function convention(rule, ...options) {
+    return { kind: 'convention', options, rule: `${prefix}${rule}` };
+}
+function measure(rule, ...options) {
+    return {
+        decided,
+        kind: 'measure',
+        options,
+        reason: "the rule's default, to revisit on the fresh codebase",
+        rule: `${prefix}${rule}`,
+    };
+}
+function policy(rule, ...options) {
+    return {
+        decided,
+        kind: 'policy',
+        options,
+        reason: 'the rule’s own list; a project extends it',
+        rule: `${prefix}${rule}`,
+    };
+}
+const byKind = {
+    convention: [
+        convention('catch-error-name', { ignore: [], name: 'error' }),
+        convention('class-reference-in-static-methods', {
+            preferSuper: true,
+            preferThis: true,
+        }),
+        convention('consistent-boolean-name', {
+            checkArguments: 'always',
+            checkFields: 'always',
+            checkFunctions: 'always',
+            checkMethods: 'always',
+            checkVariables: 'always',
+            ignore: [],
+            prefixes: { had: true },
+            wrappers: {},
+        }),
+        convention('consistent-conditional-object-spread', 'logical'),
+        convention('consistent-export-decorator-position', 'above'),
+        convention('consistent-function-style', {
+            callbacks: 'arrow-function',
+            default: 'declaration',
+            defaultExport: 'declaration',
+            namedExports: 'declaration',
+            namedFunctions: 'declaration',
+            objectProperties: 'method',
+            reassignedVariables: 'arrow-function',
+            typedVariables: 'arrow-function',
+        }),
+        convention('consistent-json-file-read', 'string'),
+        convention('default-export-style', {
+            classes: 'inline',
+            functions: 'inline',
+        }),
+        convention('dom-node-dataset', { preferAttributes: false }),
+        convention('escape-case', 'uppercase'),
+        convention('explicit-length-check', { 'non-zero': 'greater-than' }),
+        convention('explicit-timer-delay', 'always'),
+        convention('filename-case', {
+            case: 'camelCase',
+            checkDirectories: true,
+            ignore: [],
+        }),
+        convention('iteration-fallback-style', 'guard'),
+        convention('logical-assignment-operators', 'always', {
+            enforceForIfStatements: true,
+        }),
+        convention('no-unnecessary-polyfills'),
+        convention('number-literal-case', { hexadecimalValue: 'uppercase' }),
+        convention('numeric-separators-style', {
+            binary: { groupLength: 4, minimumDigits: 0 },
+            hexadecimal: { groupLength: 2, minimumDigits: 0 },
+            number: { groupLength: 3, minimumDigits: 5 },
+            octal: { groupLength: 4, minimumDigits: 0 },
+            onlyIfContainsSeparator: false,
+        }),
+        convention('operator-assignment', 'always'),
+        convention('prefer-short-arrow-method', 'always'),
+        convention('prefer-simplified-conditions', {
+            negatedConditions: 'simplify',
+        }),
+        convention('prefer-switch', {
+            emptyDefaultCase: 'do-nothing-comment',
+            minimumCases: 3,
+        }),
+        convention('relative-url-style', 'never'),
+        convention('single-line-block-comment-style', 'multiline', { ignore: [] }),
+        convention('switch-case-braces', 'always'),
+        convention('text-encoding-identifier-case', { withDash: false }),
+    ],
+    measure: [
+        measure('max-nested-calls', { max: 3 }),
+        measure('no-unnecessary-parameters', { minimumCallCount: 2 }),
+        measure('no-unreadable-array-destructuring', {
+            maximumIgnoredElements: 1,
+        }),
+        measure('prefer-continue', {
+            checkShortBodies: true,
+            maximumStatements: 1,
+        }),
+        measure('prefer-early-return', {
+            checkShortBodies: true,
+            maximumStatements: 1,
+        }),
+        measure('prefer-includes-over-repeated-comparisons', {
+            minimumComparisons: 3,
+        }),
+        measure('prefer-set-has', { minimumItems: 0 }),
+        measure('prefer-string-repeat', { minimumRepetitions: 3 }),
+        measure('try-complexity', { max: 1 }),
+    ],
+    policy: [
+        policy('comment-content', {
+            checkUniformCase: true,
+            extendDefaultReplacements: true,
+            ignore: [],
+            replacements: {},
+        }),
+        policy('consistent-compound-words'),
+        policy('expiring-todo-comments', {
+            allowWarningComments: false,
+            checkDates: true,
+            checkDatesOnPullRequests: true,
+            ignore: [],
+            terms: ['todo', 'fixme', 'xxx'],
+        }),
+        policy('id-match'),
+        policy('import-style', {
+            checkDynamicImport: true,
+            checkExportFrom: true,
+            checkImport: true,
+            checkRequire: true,
+        }),
+        policy('isolated-functions'),
+        policy('name-replacements'),
+        policy('no-invalid-argument-count'),
+        policy('no-keyword-prefix'),
+        policy('no-non-function-verb-prefix'),
+        policy('prefer-array-flat', { functions: [] }),
+        policy('prefer-object-from-entries', { functions: [] }),
+        policy('prefer-structured-clone', { functions: [] }),
+        policy('string-content', { patterns: {}, selectors: [] }),
+        policy('template-indent'),
+    ],
+    relaxation: [
+        {
+            decided,
+            entry: 'off',
+            kind: 'relaxation',
+            lesson: 'a rule can outlive its reason: no-undefined guards against an ES3 ' +
+                'danger that ES5 and two other rules have since removed',
+            reason: 'testing for undefined has three forms, each forbidden by one ' +
+                'rule; this one guards a danger no-global-assign and ' +
+                'no-shadow-restricted-names already close',
+            rule: 'no-undefined',
+        },
+        {
+            decided,
+            entry: 'off',
+            kind: 'relaxation',
+            lesson: 'two rules can encode opposite styles; when they meet, the ' +
+                'codebase’s convention decides, not strictness',
+            reason: 'no-ternary and prefer-ternary together forbid every way to write ' +
+                'a two-way choice; the house writes choices as explicit ifs',
+            rule: `${prefix}prefer-ternary`,
+        },
+    ],
+    handover: [
+        {
+            by: '@typescript-eslint/member-ordering',
+            decided,
+            files: [...pluginTypescriptEslintFile],
+            kind: 'handover',
+            reason: 'member order has one owner in TypeScript: member-ordering holds ' +
+                'the house order, finer-grained, for interfaces and type literals too',
+            rule: `${prefix}consistent-class-member-order`,
+        },
+    ],
+};
+export const pluginUnicornDecision = Object.values(byKind)
+    .flat()
+    .map((decision) => ({
+    ...decision,
+    files: decision.files ?? [...pluginUnicornFile],
+}));
