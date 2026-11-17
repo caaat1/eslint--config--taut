@@ -76,6 +76,31 @@ test('member order: unicorn’s for JS, handed over in TypeScript', async () => 
   assert.equal(severity(forTs['@typescript-eslint/member-ordering']), 2)
 })
 
+test('the two relaxations take effect in code', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const code =
+    'export function name(value, wide) {\n' +
+    '  if (value === undefined) {\n' +
+    "    return 'none'\n" +
+    '  }\n' +
+    "  let size = 'small'\n" +
+    '  if (wide) {\n' +
+    "    size = 'large'\n" +
+    '  }\n' +
+    '  return size\n' +
+    '}\n'
+  const [result] = await eslint.lintText(code, { filePath: 'a.js' })
+  const found = (result?.messages ?? []).map(({ ruleId }) => ruleId)
+  assert.ok(!found.includes('no-undefined'), 'no-undefined still on')
+  assert.ok(
+    !found.includes(`${prefix}prefer-ternary`),
+    'prefer-ternary still on'
+  )
+})
+
 test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unicorn-'))
   await Promise.all([
