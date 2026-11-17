@@ -1,0 +1,27 @@
+import { fileCode } from "../../../(file)/code/const.js";
+const prefix = 'promise/';
+const byKind = {
+    convention: [
+        {
+            kind: 'convention',
+            options: [{ rejectPattern: '^reject$', resolvePattern: '^resolve$' }],
+            rule: `${prefix}param-names`,
+        },
+    ],
+    relaxation: [
+        {
+            decided: '2026-11-17',
+            entry: 'off',
+            kind: 'relaxation',
+            lesson: 'check what era a rule was written for; a guard against a missing ' +
+                'built-in turns into a ban on using it',
+            reason: 'a rule for ES5 environments, which lacked Promise; the house ' +
+                'targets ES2024, where it is built in, and unicorn’s rules prefer ' +
+                'its newer static methods',
+            rule: `${prefix}no-native`,
+        },
+    ],
+};
+export const pluginPromiseDecision = Object.values(byKind)
+    .flat()
+    .map((decision) => ({ ...decision, files: decision.files ?? [...fileCode] }));
