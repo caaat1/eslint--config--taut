@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+
+import { ESLint, type Linter } from 'eslint'
+import plugin from 'eslint-plugin-import-x'
+
+import { coreLayer } from '../../../core/layer/const.ts'
+import { checkDecision } from '../../../decision/check/function.ts'
+import type { Layer } from '../../../layer/type.ts'
+import { listLayerRule } from '../../../layer/rule/list/function.ts'
+import { buildProjectConfig } from '../../../project/config/build/function.ts'
+import { readRules } from '../../../rules/read/function.ts'
+import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
+import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+
+import { buildPluginImportXLayer } from './build/function.ts'
+import { pluginImportXLayer } from './const.ts'
+
+const prefix = 'import-x/'
+
+function layersWith(importX: Layer): Layer[] {
+  return [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer, importX]
+}
+
+function severity(entry: Linter.RuleEntry | undefined): unknown {
+  return Array.isArray(entry) ? entry[0] : entry
+}
+
+test('the layer holds every live import-x rule, and no other', () => {
+  const live = Object.entries(plugin.rules)
+    .filter(
+      ([, rule]) =>
+        rule.meta?.deprecated === undefined || rule.meta.deprecated === false
+    )
+    .map(([name]) => `${prefix}${name}`)
+    .toSorted((left, right) => left.localeCompare(right))
+  assert.deepEqual(
+    listLayerRule(pluginImportXLayer).filter((rule) => rule.startsWith(prefix)),
+    live
+  )
+})
+
+for (const importOrder of ['groups', 'byName'] as const) {
+  test(`with import order ${importOrder}, the layers pass the check`, async () => {
+    const layer = layersWith(buildPluginImportXLayer({ importOrder }))
+    assert.deepEqual(
+      await checkDecision({
+        actual: {
+          overrideConfig: buildProjectConfig({ decision: [], layer }),
+          overrideConfigFile: true,
+        },
+        cwd: process.cwd(),
+        decision: [],
+        files: ['a.js', 'a.ts'],
+        layer,
+      }),
+      { stale: [], undecided: [], unowned: [] }
+    )
+  })
+}
+
+test('type-import style: import-x’s for JS, handed over in TypeScript', async () => {
+  const config = buildProjectConfig({
+    decision: [],
+    layer: layersWith(pluginImportXLayer),
+  })
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [forJs, forTs] = await Promise.all([
+    readRules(eslint, 'a.js'),
+    readRules(eslint, 'a.ts'),
+  ])
+  const rule = `${prefix}consistent-type-specifier-style`
+  assert.equal(severity(forJs[rule]), 2)
+  assert.equal(severity(forTs[rule]), 0)
+  assert.equal(severity(forTs['@typescript-eslint/consistent-type-imports']), 2)
+})
+
+test('the three relaxations take effect in code', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-relax-'))
+  await mkdir(path.join(cwd, 'src/decision/check'), { recursive: true })
+  await mkdir(path.join(cwd, 'src/project'), { recursive: true })
+  await Promise.all([
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    writeFile(
+      path.join(cwd, 'src/decision/check/function.js'),
+      'export function check() {\n  return 1\n}\n'
+    ),
+    writeFile(
+      path.join(cwd, 'src/project/use.js'),
+      "import { check } from '../decision/check/function.js'\n\n" +
+        'export const used = check\n'
+    ),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersWith(pluginImportXLayer),
+    }),
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(['src/**/*.js'])
+  const found = results.flatMap(({ messages }) =>
+    messages.map(({ ruleId }) => ruleId)
+  )
+  for (const rule of [
+    'no-internal-modules',
+    'no-named-export',
+    'prefer-default-export',
+  ]) {
+    assert.ok(!found.includes(`${prefix}${rule}`), `${rule} still on`)
+  }
+})
+
+test('typed linting runs with every option valid', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-'))
+  await Promise.all([
+    writeFile(
+      path.join(cwd, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: { module: 'nodenext', noEmit: true, strict: true },
+        include: ['*.ts'],
+      })
+    ),
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    writeFile(path.join(cwd, 'clean.ts'), "export const answer = 'yes'\n"),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersWith(pluginImportXLayer),
+    }),
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintFiles(['clean.ts'])
+  assert.deepEqual(
+    (result?.messages ?? []).map(({ message, ruleId }) => ruleId ?? message),
+    []
+  )
+})
