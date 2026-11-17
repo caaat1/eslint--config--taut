@@ -9,6 +9,7 @@ import plugin from 'eslint-plugin-import-x'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
+import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import type { Layer } from '../../../layer/type.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
@@ -78,6 +79,7 @@ test('type-import style: import-x’s for JS, handed over in TypeScript', async 
   const rule = `${prefix}consistent-type-specifier-style`
   assert.equal(severity(forJs[rule]), 2)
   assert.equal(severity(forTs[rule]), 0)
+  assert.equal(severity(forJs[`${prefix}no-unused-modules`]), 0)
   assert.equal(severity(forTs['@typescript-eslint/consistent-type-imports']), 2)
 })
 
@@ -116,6 +118,35 @@ test('the three relaxations take effect in code', async () => {
   ]) {
     assert.ok(!found.includes(`${prefix}${rule}`), `${rule} still on`)
   }
+})
+
+test('tripwire: no-unused-modules is still inert, so its relaxation stands', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unused-modules-'))
+  await Promise.all([
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    writeFile(path.join(cwd, 'unused.js'), 'export const unused = 1\n'),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: [
+      {
+        plugins: { 'import-x': ensureEslintPlugin(plugin) },
+        rules: {
+          [`${prefix}no-unused-modules`]: [
+            'error',
+            { missingExports: true, unusedExports: true },
+          ],
+        },
+      },
+    ],
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintFiles(['unused.js'])
+  assert.deepEqual(
+    result?.messages ?? [],
+    [],
+    'no-unused-modules reports again: remove its relaxation and let it check'
+  )
 })
 
 test('typed linting runs with every option valid', async () => {

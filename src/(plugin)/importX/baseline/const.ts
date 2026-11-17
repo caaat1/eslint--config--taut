@@ -98,6 +98,7 @@ const atStrictest: Linter.RulesRecord = {
       caseSensitiveStrict: true,
     },
   ],
+  'no-unused-modules': ['error', { missingExports: true, unusedExports: true }],
   'no-useless-path-segments': [
     'error',
     { commonjs: true, noUselessIndex: true },

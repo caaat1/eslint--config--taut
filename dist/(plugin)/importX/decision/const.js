@@ -66,10 +66,19 @@ const byKind = {
     ],
     policy: [
         policy('no-restricted-paths'),
-        policy('no-unused-modules'),
         policy('prefer-namespace-import', { patterns: [] }),
     ],
     relaxation: [
+        {
+            decided,
+            entry: 'off',
+            kind: 'relaxation',
+            lesson: 'a rule that is on but cannot check is a ticked box guarding ' +
+                'nothing; record it off, and let a test say when it works again',
+            reason: 'inert under ESLint 10: it relies on the FileEnumerator API that ' +
+                'ESLint removed, checks nothing and warns on every run',
+            rule: `${prefix}no-unused-modules`,
+        },
         {
             decided,
             entry: 'off',
