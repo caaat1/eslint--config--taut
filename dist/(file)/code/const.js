@@ -1,4 +1,4 @@
-export const pluginUnicornFile = [
+export const fileCode = [
     '**/*.js',
     '**/*.mjs',
     '**/*.cjs',

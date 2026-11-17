@@ -2,7 +2,7 @@ import plugin from 'eslint-plugin-unicorn'
 import type { Linter } from 'eslint'
 
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
-import { pluginUnicornFile } from '../file/const.ts'
+import { fileCode } from '../../../(file)/code/const.ts'
 
 const prefix = 'unicorn/'
 
@@ -379,7 +379,7 @@ const atStrictest: Linter.RulesRecord = {
 }
 
 export const pluginUnicornBaseline: Linter.Config = {
-  files: [...pluginUnicornFile],
+  files: [...fileCode],
   name: 'taut/baseline/unicorn',
   plugins: { unicorn: ensureEslintPlugin(plugin) },
   rules: {

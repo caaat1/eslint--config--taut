@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import * as parser from '@typescript-eslint/parser'
+import { ESLint, type Linter } from 'eslint'
+import importX from 'eslint-plugin-import-x'
+
+import { fileCode } from '../../../../../(file)/code/const.ts'
+import { coreLayer } from '../../../../../core/layer/const.ts'
+import { checkDecision } from '../../../../../decision/check/function.ts'
+import { ensureEslintPlugin } from '../../../../../eslint/plugin/ensure/function.ts'
+import type { Layer } from '../../../../../layer/type.ts'
+import { buildProjectConfig } from '../../../../../project/config/build/function.ts'
+import type { PluginImportXOrderVariant } from '../../variant/type.ts'
+
+import { buildPluginImportXOrderDecision } from './function.ts'
+
+const registration: Linter.Config = {
+  files: [...fileCode],
+  languageOptions: { parser },
+  plugins: { 'import-x': ensureEslintPlugin(importX) },
+}
+
+function layersFor(variant: PluginImportXOrderVariant): Layer[] {
+  return [
+    coreLayer,
+    {
+      baseline: [registration],
+      decision: buildPluginImportXOrderDecision(variant),
+    },
+  ]
+}
+
+const head =
+  "import { isDeepStrictEqual } from 'node:util'\n\n" +
+  "import { ESLint } from 'eslint'\n\n"
+
+const samples: Readonly<
+  Record<
+    PluginImportXOrderVariant,
+    { readonly bad: string; readonly good: string }
+  >
+> = {
+  byName: {
+    bad:
+      head +
+      "import { readRules } from '../rules.js'\n" +
+      "import { buildConfig } from '../config.js'\n",
+    good:
+      head +
+      "import { buildConfig } from '../config.js'\n" +
+      "import { readRules } from '../rules.js'\n",
+  },
+  groups: {
+    bad:
+      "import { readRules } from '../rules.js'\n" +
+      head +
+      "import { local } from './local.js'\n",
+    good:
+      head +
+      "import { readRules } from '../rules.js'\n" +
+      "import { buildConfig } from '../config.js'\n\n" +
+      "import { local } from './local.js'\n",
+  },
+  none: {
+    bad: '',
+    good:
+      "import { local } from './local.js'\n" +
+      "import { ESLint } from 'eslint'\n" +
+      "import { isDeepStrictEqual } from 'node:util'\n",
+  },
+  typesApart: {
+    bad:
+      head +
+      "import type { Decision } from '../type.js'\n" +
+      "import { buildConfig } from '../config.js'\n",
+    good:
+      head +
+      "import { buildConfig } from '../config.js'\n\n" +
+      "import type { Decision } from '../type.js'\n" +
+      "import type { Local } from './local.js'\n",
+  },
+}
+
+const sorting = new Set(['import-x/order', 'sort-imports'])
+
+async function lintOrder(
+  variant: PluginImportXOrderVariant,
+  code: string
+): Promise<string[]> {
+  const eslint = new ESLint({
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersFor(variant),
+    }),
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintText(`${code}export {}\n`, {
+    filePath: 'probe.ts',
+  })
+  return (result?.messages ?? [])
+    .map(({ message, ruleId }) => ruleId ?? message)
+    .filter((rule) => sorting.has(rule) || rule.startsWith('Parsing'))
+}
+
+const variants: readonly PluginImportXOrderVariant[] = [
+  'byName',
+  'groups',
+  'none',
+  'typesApart',
+]
+
+for (const variant of variants) {
+  test(`${variant}: its order passes, and the check is clean`, async () => {
+    assert.deepEqual(await lintOrder(variant, samples[variant].good), [])
+    assert.deepEqual(
+      await checkDecision({
+        actual: {
+          overrideConfig: buildProjectConfig({
+            decision: [],
+            layer: layersFor(variant),
+          }),
+          overrideConfigFile: true,
+        },
+        cwd: process.cwd(),
+        decision: [],
+        files: ['a.js', 'a.ts'],
+        layer: layersFor(variant),
+      }),
+      { stale: [], undecided: [], unowned: [] }
+    )
+  })
+}
+
+for (const variant of ['byName', 'groups', 'typesApart'] as const) {
+  test(`${variant}: an import out of its order is reported`, async () => {
+    assert.notDeepEqual(await lintOrder(variant, samples[variant].bad), [])
+  })
+}

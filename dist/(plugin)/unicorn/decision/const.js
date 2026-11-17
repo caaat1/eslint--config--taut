@@ -1,5 +1,5 @@
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
-import { pluginUnicornFile } from "../file/const.js";
+import { fileCode } from "../../../(file)/code/const.js";
 const decided = '2026-11-16';
 const prefix = 'unicorn/';
 function convention(rule, ...options) {
@@ -186,5 +186,5 @@ export const pluginUnicornDecision = Object.values(byKind)
     .flat()
     .map((decision) => ({
     ...decision,
-    files: decision.files ?? [...pluginUnicornFile],
+    files: decision.files ?? [...fileCode],
 }));

@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import type { ESLint, Linter } from 'eslint'
 
 import type { DecisionHandover } from '../../(decision)/handover/type.ts'
+import type { DecisionMeasure } from '../../(decision)/measure/type.ts'
 import type { DecisionRelaxation } from '../../(decision)/relaxation/type.ts'
 import type { Layer } from '../../layer/type.ts'
 import { buildDecisionConfig } from '../config/build/function.ts'
@@ -137,6 +138,64 @@ test('a record whose files match none checked is stale', async () => {
     layer: [layer],
   })
   assert.deepEqual(stale, [elsewhere])
+})
+
+function maxParams(max: number): DecisionMeasure {
+  return {
+    decided: '2026-11-17',
+    kind: 'measure',
+    options: [{ max }],
+    reason: 'a chosen measure',
+    rule: 'max-params',
+  }
+}
+
+test('a record a later layer decides again is superseded, not stale', async () => {
+  const cwd = await makeCwd()
+  const first = maxParams(2)
+  const second = maxParams(3)
+  const layers = [
+    { ...layer, decision: [first] },
+    { baseline: [], decision: [second] },
+  ]
+  assert.deepEqual(
+    await checkDecision({
+      actual: configured(
+        [
+          ...layer.baseline,
+          buildDecisionConfig(first),
+          buildDecisionConfig(second),
+        ],
+        cwd
+      ),
+      cwd,
+      decision: [],
+      files,
+      layer: layers,
+    }),
+    { stale: [], undecided: [], unowned: [] }
+  )
+})
+
+test('within one layer, a record decided again is stale', async () => {
+  const cwd = await makeCwd()
+  const first = maxParams(2)
+  const second = maxParams(3)
+  const { stale } = await checkDecision({
+    actual: configured(
+      [
+        ...layer.baseline,
+        buildDecisionConfig(first),
+        buildDecisionConfig(second),
+      ],
+      cwd
+    ),
+    cwd,
+    decision: [],
+    files,
+    layer: [{ ...layer, decision: [first, second] }],
+  })
+  assert.deepEqual(stale, [first])
 })
 
 function handOver(by: string): DecisionHandover {

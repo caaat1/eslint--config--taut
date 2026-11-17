@@ -3,7 +3,7 @@ import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
-import { pluginUnicornFile } from '../file/const.ts'
+import { fileCode } from '../../../(file)/code/const.ts'
 
 const decided = '2026-11-16'
 const prefix = 'unicorn/'
@@ -207,5 +207,5 @@ export const pluginUnicornDecision: readonly Decision[] = Object.values(byKind)
   .flat()
   .map((decision) => ({
     ...decision,
-    files: decision.files ?? [...pluginUnicornFile],
+    files: decision.files ?? [...fileCode],
   }))

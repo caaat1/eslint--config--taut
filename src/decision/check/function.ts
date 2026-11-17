@@ -8,6 +8,7 @@ import { compareRules } from '../../rules/compare/function.ts'
 import { readRules } from '../../rules/read/function.ts'
 import type { Decision } from '../type.ts'
 
+import type { DecisionCheckOwned } from './owned/type.ts'
 import type { DecisionCheckSubject } from './subject/type.ts'
 import type { DecisionCheck } from './type.ts'
 import type { DecisionCheckUndecided } from './undecided/type.ts'
@@ -65,6 +66,22 @@ function findUnowned(
   })
 }
 
+function isSuperseded(
+  owned: readonly DecisionCheckOwned[],
+  index: number
+): boolean {
+  const current = owned[index]
+  if (current === undefined) {
+    return false
+  }
+  return owned
+    .slice(index + 1)
+    .some(
+      ({ decision, owner }) =>
+        owner !== current.owner && decision.rule === current.decision.rule
+    )
+}
+
 export async function checkDecision(
   subject: DecisionCheckSubject
 ): Promise<DecisionCheck> {
@@ -78,18 +95,25 @@ export async function checkDecision(
       (difference) => ({ difference, file })
     )
   )
-  const every = [
-    ...subject.layer.flatMap((each) => each.decision),
-    ...subject.decision,
+  const owned: DecisionCheckOwned[] = [
+    ...subject.layer.flatMap((each, owner) =>
+      each.decision.map((decision) => ({ decision, owner }))
+    ),
+    ...subject.decision.map((decision) => ({
+      decision,
+      owner: subject.layer.length,
+    })),
   ]
+  const every = owned.map(({ decision }) => decision)
   const rest = await Promise.all(
     every.map(async (decision) =>
       readEach(expect(cwd, without(subject, decision)), files)
     )
   )
   return {
-    stale: every.filter((_decision, index) =>
-      isDeepStrictEqual(rest[index], expected)
+    stale: every.filter(
+      (_decision, index) =>
+        isDeepStrictEqual(rest[index], expected) && !isSuperseded(owned, index)
     ),
     undecided,
     unowned: every.flatMap((decision, index) =>

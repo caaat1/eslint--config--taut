@@ -38,6 +38,15 @@ function findUnowned(decision, files, withIt, withoutIt) {
         return handedOver && !owned ? [{ decision, file }] : [];
     });
 }
+function isSuperseded(owned, index) {
+    const current = owned[index];
+    if (current === undefined) {
+        return false;
+    }
+    return owned
+        .slice(index + 1)
+        .some(({ decision, owner }) => owner !== current.owner && decision.rule === current.decision.rule);
+}
 export async function checkDecision(subject) {
     const { actual, cwd, files } = subject;
     const [expected, found] = await Promise.all([
@@ -45,13 +54,17 @@ export async function checkDecision(subject) {
         readEach(actual, files),
     ]);
     const undecided = files.flatMap((file, index) => compareRules(expected[index] ?? {}, found[index] ?? {}).map((difference) => ({ difference, file })));
-    const every = [
-        ...subject.layer.flatMap((each) => each.decision),
-        ...subject.decision,
+    const owned = [
+        ...subject.layer.flatMap((each, owner) => each.decision.map((decision) => ({ decision, owner }))),
+        ...subject.decision.map((decision) => ({
+            decision,
+            owner: subject.layer.length,
+        })),
     ];
+    const every = owned.map(({ decision }) => decision);
     const rest = await Promise.all(every.map(async (decision) => readEach(expect(cwd, without(subject, decision)), files)));
     return {
-        stale: every.filter((_decision, index) => isDeepStrictEqual(rest[index], expected)),
+        stale: every.filter((_decision, index) => isDeepStrictEqual(rest[index], expected) && !isSuperseded(owned, index)),
         undecided,
         unowned: every.flatMap((decision, index) => findUnowned(decision, files, expected, rest[index] ?? [])),
     };

@@ -1,4 +1,4 @@
-export const pluginUnicornFile: readonly string[] = [
+export const fileCode: readonly string[] = [
   '**/*.js',
   '**/*.mjs',
   '**/*.cjs',

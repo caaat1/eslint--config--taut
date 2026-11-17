@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-unicorn';
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-import { pluginUnicornFile } from "../file/const.js";
+import { fileCode } from "../../../(file)/code/const.js";
 const prefix = 'unicorn/';
 const withoutOption = [
     'better-dom-traversing',
@@ -374,7 +374,7 @@ const atStrictest = {
     'require-css-escape': ['error', { checkAllSelectors: true }],
 };
 export const pluginUnicornBaseline = {
-    files: [...pluginUnicornFile],
+    files: [...fileCode],
     name: 'taut/baseline/unicorn',
     plugins: { unicorn: ensureEslintPlugin(plugin) },
     rules: {
