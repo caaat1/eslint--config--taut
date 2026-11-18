@@ -1,7 +1,6 @@
+import { fileCodeJs } from "../(code)/js/const.js";
 export const fileCode = [
-    '**/*.js',
-    '**/*.mjs',
-    '**/*.cjs',
+    ...fileCodeJs,
     '**/*.ts',
     '**/*.mts',
     '**/*.cts',

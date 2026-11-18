@@ -1,7 +1,7 @@
+import { fileCodeJs } from '../(code)/js/const.ts'
+
 export const fileCode: readonly string[] = [
-  '**/*.js',
-  '**/*.mjs',
-  '**/*.cjs',
+  ...fileCodeJs,
   '**/*.ts',
   '**/*.mts',
   '**/*.cts',
