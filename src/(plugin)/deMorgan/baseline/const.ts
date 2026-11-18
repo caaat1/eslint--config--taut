@@ -1,0 +1,18 @@
+import type { Linter } from 'eslint'
+import plugin from 'eslint-plugin-de-morgan'
+
+import { fileCode } from '../../../(file)/code/const.ts'
+import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+
+const prefix = 'de-morgan/'
+
+const withoutOption = ['no-negated-conjunction', 'no-negated-disjunction']
+
+export const pluginDeMorganBaseline: Linter.Config = {
+  files: [...fileCode],
+  name: 'taut/baseline/de-morgan',
+  plugins: { 'de-morgan': ensureEslintPlugin(plugin) },
+  rules: Object.fromEntries(
+    withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])
+  ),
+}
