@@ -96,9 +96,6 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     }),
     convention('operator-assignment', 'always'),
     convention('prefer-short-arrow-method', 'always'),
-    convention('prefer-simplified-conditions', {
-      negatedConditions: 'simplify',
-    }),
     convention('prefer-switch', {
       emptyDefaultCase: 'do-nothing-comment',
       minimumCases: 3,

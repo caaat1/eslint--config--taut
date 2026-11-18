@@ -361,6 +361,7 @@ const atStrictest = {
         'error',
         { checkSetImmediate: true, checkSetTimeout: true },
     ],
+    'prefer-simplified-conditions': ['error', { negatedConditions: 'expand' }],
     'prefer-single-call': ['error', { ignore: [] }],
     'prefer-temporal': [
         'error',

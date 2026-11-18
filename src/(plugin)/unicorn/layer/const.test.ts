@@ -101,6 +101,21 @@ test('the two relaxations take effect in code', async () => {
   )
 })
 
+test('negated groups expand even when no negation is saved', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintText(
+    'export function neither(first, second) {\n' +
+      '  return !(first || second)\n' +
+      '}\n',
+    { filePath: 'a.js' }
+  )
+  const found = (result?.messages ?? []).map(({ ruleId }) => ruleId)
+  assert.ok(found.includes(`${prefix}prefer-simplified-conditions`))
+})
+
 test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unicorn-'))
   await Promise.all([
