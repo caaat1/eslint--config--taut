@@ -1,3 +1,4 @@
+import { fileCode } from "../../(file)/code/const.js";
 import { patternNever } from "../../(pattern)/never/const.js";
 const withoutOption = [
     'block-scoped-var',
@@ -343,6 +344,7 @@ const atStrictest = {
     'valid-typeof': ['error', { requireStringLiterals: true }],
 };
 export const coreBaseline = {
+    files: [...fileCode],
     name: 'taut/baseline/core',
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [rule, 'error'])),

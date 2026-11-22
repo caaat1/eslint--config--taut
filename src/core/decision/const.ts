@@ -1,6 +1,7 @@
 import type { DecisionConvention } from '../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../(decision)/policy/type.ts'
+import { fileCode } from '../../(file)/code/const.ts'
 import type { Decision } from '../../decision/type.ts'
 
 const decided = '2026-11-15'
@@ -116,4 +117,6 @@ const byKind = {
   ],
 }
 
-export const coreDecision: readonly Decision[] = Object.values(byKind).flat()
+export const coreDecision: readonly Decision[] = Object.values(byKind)
+  .flat()
+  .map((decision) => ({ ...decision, files: decision.files ?? [...fileCode] }))

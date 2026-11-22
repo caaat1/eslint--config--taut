@@ -1,6 +1,7 @@
+import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 
-export const pluginEslintCommentsDecision: readonly Decision[] = [
+const byRecord: readonly Decision[] = [
   {
     decided: '2026-11-15',
     entry: ['error', { allow: ['eslint-disable-next-line'] }],
@@ -21,3 +22,7 @@ export const pluginEslintCommentsDecision: readonly Decision[] = [
     rule: '@eslint-community/eslint-comments/no-restricted-disable',
   },
 ]
+
+export const pluginEslintCommentsDecision: readonly Decision[] = byRecord.map(
+  (decision) => ({ ...decision, files: decision.files ?? [...fileCode] })
+)

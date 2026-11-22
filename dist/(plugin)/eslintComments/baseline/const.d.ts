@@ -1,2 +1,2 @@
 import type { Linter } from 'eslint';
-export declare const pluginEslintCommentsBaseline: Linter.Config;
+export declare const pluginEslintCommentsBaseline: readonly Linter.Config[];

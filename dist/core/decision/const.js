@@ -1,3 +1,4 @@
+import { fileCode } from "../../(file)/code/const.js";
 const decided = '2026-11-15';
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule };
@@ -100,4 +101,6 @@ const byKind = {
         }),
     ],
 };
-export const coreDecision = Object.values(byKind).flat();
+export const coreDecision = Object.values(byKind)
+    .flat()
+    .map((decision) => ({ ...decision, files: decision.files ?? [...fileCode] }));

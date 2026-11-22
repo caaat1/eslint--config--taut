@@ -1,4 +1,5 @@
-export const pluginEslintCommentsDecision = [
+import { fileCode } from "../../../(file)/code/const.js";
+const byRecord = [
     {
         decided: '2026-11-15',
         entry: ['error', { allow: ['eslint-disable-next-line'] }],
@@ -17,3 +18,4 @@ export const pluginEslintCommentsDecision = [
         rule: '@eslint-community/eslint-comments/no-restricted-disable',
     },
 ];
+export const pluginEslintCommentsDecision = byRecord.map((decision) => ({ ...decision, files: decision.files ?? [...fileCode] }));

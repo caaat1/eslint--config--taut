@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { fileCode } from '../../(file)/code/const.ts'
 import { patternNever } from '../../(pattern)/never/const.ts'
 
 const withoutOption = [
@@ -348,6 +349,7 @@ const atStrictest: Linter.RulesRecord = {
 }
 
 export const coreBaseline: Linter.Config = {
+  files: [...fileCode],
   name: 'taut/baseline/core',
   rules: {
     ...Object.fromEntries(withoutOption.map((rule) => [rule, 'error'])),

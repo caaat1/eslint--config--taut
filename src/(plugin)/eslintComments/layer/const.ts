@@ -3,6 +3,6 @@ import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
 import { pluginEslintCommentsDecision } from '../decision/const.ts'
 
 export const pluginEslintCommentsLayer: Layer = {
-  baseline: [pluginEslintCommentsBaseline],
+  baseline: pluginEslintCommentsBaseline,
   decision: pluginEslintCommentsDecision,
 }
