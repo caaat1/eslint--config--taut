@@ -1,0 +1,73 @@
+import type { DecisionHandover } from '../../../(decision)/handover/type.ts'
+import { fileJsonPackage } from '../../../(file)/(json)/package/const.ts'
+import { fileJsoncTool } from '../../../(file)/(jsonc)/tool/const.ts'
+import { fileJson } from '../../../(file)/json/const.ts'
+import { fileJson5 } from '../../../(file)/json5/const.ts'
+import { fileJsonc } from '../../../(file)/jsonc/const.ts'
+import type { Decision } from '../../../decision/type.ts'
+import { pluginPrettierOption } from '../../prettier/option/const.ts'
+
+const decided = '2026-11-22'
+const fileJsonAll = [...fileJson, ...fileJsonc, ...fileJson5]
+
+function handover(rule: string): DecisionHandover {
+  return {
+    by: 'prettier/prettier',
+    decided,
+    files: fileJsonAll,
+    kind: 'handover',
+    reason:
+      'layout has one owner: Prettier formats JSON as it formats code, ' +
+      'and this rule either repeats what Prettier prints or contradicts it',
+    rule: `unicorn/${rule}`,
+  }
+}
+
+export const pluginJsonDecision: readonly Decision[] = [
+  {
+    files: fileJsonAll,
+    kind: 'convention',
+    options: [{ form: 'NFC' }],
+    rule: 'json/no-unnormalized-keys',
+  },
+  {
+    files: fileJsonAll,
+    kind: 'convention',
+    options: [
+      { ...pluginPrettierOption, trailingComma: 'none' },
+      { usePrettierrc: false },
+    ],
+    rule: 'prettier/prettier',
+  },
+  handover('comma-spacing'),
+  handover('indent'),
+  {
+    decided,
+    entry: 'off',
+    files: [...fileJsonPackage],
+    kind: 'relaxation',
+    lesson:
+      'where order carries meaning and the format has no escape, the ' +
+      'file decides its own order',
+    reason:
+      'in package.json, the order of export and import conditions decides ' +
+      'resolution, `default` last; JSON can hold no disable comment, and ' +
+      'Prettier removes the blank lines that would split the object into ' +
+      'groups',
+    rule: 'json/sort-keys',
+  },
+  {
+    decided,
+    entry: 'off',
+    files: [...fileJsonPackage, ...fileJsoncTool],
+    kind: 'relaxation',
+    lesson:
+      'a naming rule governs the names the house chooses, not the names ' +
+      'it has to quote',
+    reason:
+      'keys in package.json, tsconfig files and VS Code settings are names ' +
+      'other tools define: scripts, packages, export paths, settings; the ' +
+      'house cannot choose their case',
+    rule: 'unicorn/key-name-casing',
+  },
+]
