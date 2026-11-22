@@ -52,7 +52,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       checkMethods: 'always',
       checkVariables: 'always',
       ignore: [],
-      prefixes: { had: true },
+      prefixes: { had: true, hasBeen: true },
       wrappers: {},
     }),
     convention('consistent-conditional-object-spread', 'logical'),
