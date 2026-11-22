@@ -1,0 +1,1 @@
+export type PluginPrettierOptionKey = 'arrowParens' | 'bracketSameLine' | 'bracketSpacing' | 'embeddedLanguageFormatting' | 'endOfLine' | 'experimentalOperatorPosition' | 'experimentalTernaries' | 'jsxSingleQuote' | 'objectWrap' | 'printWidth' | 'quoteProps' | 'semi' | 'singleAttributePerLine' | 'singleQuote' | 'tabWidth' | 'trailingComma' | 'useTabs';
