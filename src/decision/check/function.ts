@@ -30,6 +30,29 @@ function expect(cwd: string, declared: ProjectBuildSubject): ESLint.Options {
   }
 }
 
+function keepRule(config: Linter.Config, rule: string): Linter.Config {
+  const entry = config.rules?.[rule]
+  return { ...config, rules: entry === undefined ? {} : { [rule]: entry } }
+}
+
+async function readRuleEach(
+  cwd: string,
+  declared: ProjectBuildSubject,
+  files: readonly string[],
+  rule: string
+): Promise<(Linter.RuleEntry | undefined)[]> {
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: buildProjectConfig(declared).map((config) =>
+      keepRule(config, rule)
+    ),
+    overrideConfigFile: true,
+  })
+  return Promise.all(
+    files.map(async (file) => (await readRules(eslint, file))[rule])
+  )
+}
+
 function without(
   { decision, layer }: DecisionCheckSubject,
   removed: Decision
@@ -52,15 +75,14 @@ function findUnowned(
   decision: Decision,
   files: readonly string[],
   withIt: readonly Linter.RulesRecord[],
-  withoutIt: readonly Linter.RulesRecord[]
+  withoutIt: readonly (Linter.RuleEntry | undefined)[]
 ): DecisionCheckUnowned[] {
   if (decision.kind !== 'handover') {
     return []
   }
   return files.flatMap((file, index) => {
     const handedOver =
-      isOn(withoutIt[index]?.[decision.rule]) &&
-      !isOn(withIt[index]?.[decision.rule])
+      isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule])
     const owned = isOn(withIt[index]?.[decision.by])
     return handedOver && !owned ? [{ decision, file }] : []
   })
@@ -107,13 +129,16 @@ export async function checkDecision(
   const every = owned.map(({ decision }) => decision)
   const rest = await Promise.all(
     every.map(async (decision) =>
-      readEach(expect(cwd, without(subject, decision)), files)
+      readRuleEach(cwd, without(subject, decision), files, decision.rule)
     )
   )
   return {
     stale: every.filter(
-      (_decision, index) =>
-        isDeepStrictEqual(rest[index], expected) && !isSuperseded(owned, index)
+      (decision, index) =>
+        isDeepStrictEqual(
+          rest[index],
+          expected.map((rules) => rules[decision.rule])
+        ) && !isSuperseded(owned, index)
     ),
     undecided,
     unowned: every.flatMap((decision, index) =>

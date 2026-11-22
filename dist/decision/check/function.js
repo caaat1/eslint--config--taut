@@ -14,6 +14,18 @@ function expect(cwd, declared) {
         overrideConfigFile: true,
     };
 }
+function keepRule(config, rule) {
+    const entry = config.rules?.[rule];
+    return { ...config, rules: entry === undefined ? {} : { [rule]: entry } };
+}
+async function readRuleEach(cwd, declared, files, rule) {
+    const eslint = new ESLint({
+        cwd,
+        overrideConfig: buildProjectConfig(declared).map((config) => keepRule(config, rule)),
+        overrideConfigFile: true,
+    });
+    return Promise.all(files.map(async (file) => (await readRules(eslint, file))[rule]));
+}
 function without({ decision, layer }, removed) {
     return {
         decision: decision.filter((each) => each !== removed),
@@ -32,8 +44,7 @@ function findUnowned(decision, files, withIt, withoutIt) {
         return [];
     }
     return files.flatMap((file, index) => {
-        const handedOver = isOn(withoutIt[index]?.[decision.rule]) &&
-            !isOn(withIt[index]?.[decision.rule]);
+        const handedOver = isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule]);
         const owned = isOn(withIt[index]?.[decision.by]);
         return handedOver && !owned ? [{ decision, file }] : [];
     });
@@ -62,9 +73,9 @@ export async function checkDecision(subject) {
         })),
     ];
     const every = owned.map(({ decision }) => decision);
-    const rest = await Promise.all(every.map(async (decision) => readEach(expect(cwd, without(subject, decision)), files)));
+    const rest = await Promise.all(every.map(async (decision) => readRuleEach(cwd, without(subject, decision), files, decision.rule)));
     return {
-        stale: every.filter((_decision, index) => isDeepStrictEqual(rest[index], expected) && !isSuperseded(owned, index)),
+        stale: every.filter((decision, index) => isDeepStrictEqual(rest[index], expected.map((rules) => rules[decision.rule])) && !isSuperseded(owned, index)),
         undecided,
         unowned: every.flatMap((decision, index) => findUnowned(decision, files, expected, rest[index] ?? [])),
     };
