@@ -86,7 +86,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       enforceForIfStatements: true,
     }),
     convention('no-unnecessary-polyfills'),
-    convention('number-literal-case', { hexadecimalValue: 'uppercase' }),
+    convention('number-literal-case', { hexadecimalValue: 'lowercase' }),
     convention('numeric-separators-style', {
       binary: { groupLength: 4, minimumDigits: 0 },
       hexadecimal: { groupLength: 2, minimumDigits: 0 },
