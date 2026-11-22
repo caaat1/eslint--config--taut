@@ -36,7 +36,7 @@ const byVariant = {
                     allowSeparatedGroups: true,
                     ignoreCase: true,
                     ignoreDeclarationSort: false,
-                    ignoreMemberSort: false,
+                    ignoreMemberSort: true,
                     memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
                 },
             ],

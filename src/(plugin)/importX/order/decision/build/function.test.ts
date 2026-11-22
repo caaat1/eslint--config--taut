@@ -137,3 +137,10 @@ for (const variant of ['byName', 'groups', 'typesApart'] as const) {
     assert.notDeepEqual(await lintOrder(variant, samples[variant].bad), [])
   })
 }
+
+test('byName leaves the names inside braces to perfectionist', async () => {
+  assert.deepEqual(
+    await lintOrder('byName', "import { zeta, alpha } from './x.js'\n"),
+    []
+  )
+})
