@@ -23,8 +23,10 @@ await test('the layer holds every live core rule, and no other', () => {
 
 await test('no rule is both in the baseline and set by a record', () => {
   const inBaseline = new Set(Object.keys(coreBaseline.rules ?? {}))
+  const setting = new Set(['convention', 'measure', 'policy'])
   assert.deepEqual(
     coreLayer.decision
+      .filter(({ kind }) => setting.has(kind))
       .map(({ rule }) => rule)
       .filter((rule) => inBaseline.has(rule)),
     []
@@ -70,4 +72,20 @@ await test('a "falls through" comment no longer excuses a fallthrough', async ()
       '}\n'
   )
   assert.ok(found.includes('no-fallthrough'), found.join(', '))
+})
+
+await test('an option’s number and the -1 to 1 idioms are no magic', async () => {
+  const counted = async (code: string): Promise<number> =>
+    (await lint(code)).filter((rule) => rule === 'no-magic-numbers').length
+  assert.equal(await counted('export const options = { max: 3 }\n'), 0)
+  assert.equal(
+    await counted(
+      'export function last(values) {\n  return values.at(-1)\n}\n'
+    ),
+    0
+  )
+  assert.equal(
+    await counted('export function hours(days) {\n  return days * 24\n}\n'),
+    1
+  )
 })

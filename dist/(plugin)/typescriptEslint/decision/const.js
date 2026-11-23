@@ -1,4 +1,5 @@
 import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
+import { coreDecision } from "../../../core/decision/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintBaseline } from "../baseline/const.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
@@ -14,6 +15,28 @@ function readBaselineEntry(rule) {
         throw new Error(`${rule}: not in the baseline`);
     }
     return entry;
+}
+function readCoreRelaxation(rule) {
+    const found = coreDecision.find((decision) => decision.rule === rule && decision.kind === 'relaxation');
+    if (found?.kind !== 'relaxation') {
+        throw new Error(`${rule}: no core relaxation to mirror`);
+    }
+    return found;
+}
+function readOptions(entry) {
+    const [, options] = typeof entry === 'object' ? entry : [entry];
+    return typeof options === 'object' && options !== null
+        ? Object.fromEntries(Object.entries(options))
+        : {};
+}
+function mirrorCoreRelaxation(rule) {
+    const core = readCoreRelaxation(rule);
+    return {
+        ...core,
+        entry: extendRuleEntry(readBaselineEntry(rule), readOptions(core.entry)),
+        files: [...pluginTypescriptEslintFile],
+        rule: `${prefix}${rule}`,
+    };
 }
 const byKind = {
     convention: [
@@ -80,6 +103,7 @@ const byKind = {
         },
     ],
     relaxation: [
+        mirrorCoreRelaxation('no-magic-numbers'),
         {
             decided: '2026-11-23',
             entry: extendRuleEntry(readBaselineEntry('explicit-function-return-type'), { allowTypedFunctionExpressions: true }),

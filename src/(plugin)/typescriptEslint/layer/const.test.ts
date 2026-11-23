@@ -134,6 +134,12 @@ const sources = {
     'export function doubled(values: readonly number[]): number[] {\n' +
     '  return values.map((value) => value * 2)\n}\n',
   'clean.ts': "export const answer = 'yes'\n",
+  'magic.ts':
+    'export const options = { max: 3 }\n' +
+    'export function hours(days: number): number {\n' +
+    '  return days * 24\n}\n' +
+    'export function last(values: readonly number[]): number | undefined {\n' +
+    '  return values.at(-1)\n}\n',
   'mutableParameter.ts':
     'export function first(values: number[]): number | undefined {\n' +
     '  return values.at(0)\n}\n',
@@ -229,6 +235,14 @@ await test('a callback’s parameters are its receiver’s to make readonly', as
   const rule = `${prefix}prefer-readonly-parameter-types`
   assert.ok(!(found.get('readonlyCallback.ts') ?? []).includes(rule))
   assert.ok((found.get('mutableParameter.ts') ?? []).includes(rule))
+})
+
+await test('TypeScript files share core’s magic-number allowance', async () => {
+  const found = await lintTyped()
+  const magic = (found.get('magic.ts') ?? []).filter(
+    (rule) => rule === `${prefix}no-magic-numbers`
+  )
+  assert.equal(magic.length, 1)
 })
 
 await test('a declared boolean field needs a prefix, in types and classes', async () => {

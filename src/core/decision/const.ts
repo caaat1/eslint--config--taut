@@ -1,10 +1,22 @@
+import type { Linter } from 'eslint'
+
 import type { DecisionConvention } from '../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../(decision)/policy/type.ts'
 import { fileCode } from '../../(file)/code/const.ts'
 import type { Decision } from '../../decision/type.ts'
+import { extendRuleEntry } from '../../rule/entry/extend/function.ts'
+import { coreBaseline } from '../baseline/const.ts'
 
 const decided = '2026-11-15'
+
+function readBaselineEntry(rule: string): Linter.RuleEntry {
+  const entry = coreBaseline.rules?.[rule]
+  if (entry === undefined) {
+    throw new Error(`${rule}: not in the baseline`)
+  }
+  return entry
+}
 
 function convention(
   rule: string,
@@ -36,7 +48,7 @@ function policy(rule: string, ...options: readonly unknown[]): DecisionPolicy {
   }
 }
 
-const byKind = {
+const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [
     convention('arrow-body-style', 'as-needed'),
     convention('capitalized-comments', 'always', {
@@ -114,6 +126,22 @@ const byKind = {
       errorClassNames: [],
       requireCatchParameter: true,
     }),
+  ],
+  relaxation: [
+    {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(readBaselineEntry('no-magic-numbers'), {
+        detectObjects: false,
+        ignore: [-1, 0, 1],
+      }),
+      kind: 'relaxation',
+      lesson: 'a name earns its place where it says more than the number',
+      reason:
+        'a number given to an option is named by its key, such as max, ' +
+        'minKeys or since; and -1, 0 and 1 in code are the language’s own ' +
+        'idioms: empty, the last item, the next index',
+      rule: 'no-magic-numbers',
+    },
   ],
 }
 

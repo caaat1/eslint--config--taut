@@ -1,9 +1,12 @@
 import type { Linter } from 'eslint'
 
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
+import type { DecisionRelaxation } from '../../../(decision)/relaxation/type.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
+import { coreDecision } from '../../../core/decision/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
+import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
 import { pluginTypescriptEslintMemberOrder } from '../member/order/const.ts'
@@ -24,6 +27,33 @@ function readBaselineEntry(rule: string): Linter.RuleEntry {
     throw new Error(`${rule}: not in the baseline`)
   }
   return entry
+}
+
+function readCoreRelaxation(rule: string): DecisionRelaxation {
+  const found = coreDecision.find(
+    (decision) => decision.rule === rule && decision.kind === 'relaxation'
+  )
+  if (found?.kind !== 'relaxation') {
+    throw new Error(`${rule}: no core relaxation to mirror`)
+  }
+  return found
+}
+
+function readOptions(entry: RuleEntry): Readonly<Record<string, unknown>> {
+  const [, options] = typeof entry === 'object' ? entry : [entry]
+  return typeof options === 'object' && options !== null
+    ? Object.fromEntries(Object.entries(options))
+    : {}
+}
+
+function mirrorCoreRelaxation(rule: string): DecisionRelaxation {
+  const core = readCoreRelaxation(rule)
+  return {
+    ...core,
+    entry: extendRuleEntry(readBaselineEntry(rule), readOptions(core.entry)),
+    files: [...pluginTypescriptEslintFile],
+    rule: `${prefix}${rule}`,
+  }
 }
 
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
@@ -102,6 +132,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     },
   ],
   relaxation: [
+    mirrorCoreRelaxation('no-magic-numbers'),
     {
       decided: '2026-11-23',
       entry: extendRuleEntry(

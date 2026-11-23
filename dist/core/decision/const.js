@@ -1,5 +1,14 @@
 import { fileCode } from "../../(file)/code/const.js";
+import { extendRuleEntry } from "../../rule/entry/extend/function.js";
+import { coreBaseline } from "../baseline/const.js";
 const decided = '2026-11-15';
+function readBaselineEntry(rule) {
+    const entry = coreBaseline.rules?.[rule];
+    if (entry === undefined) {
+        throw new Error(`${rule}: not in the baseline`);
+    }
+    return entry;
+}
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule };
 }
@@ -99,6 +108,21 @@ const byKind = {
             errorClassNames: [],
             requireCatchParameter: true,
         }),
+    ],
+    relaxation: [
+        {
+            decided: '2026-11-23',
+            entry: extendRuleEntry(readBaselineEntry('no-magic-numbers'), {
+                detectObjects: false,
+                ignore: [-1, 0, 1],
+            }),
+            kind: 'relaxation',
+            lesson: 'a name earns its place where it says more than the number',
+            reason: 'a number given to an option is named by its key, such as max, ' +
+                'minKeys or since; and -1, 0 and 1 in code are the language’s own ' +
+                'idioms: empty, the last item, the next index',
+            rule: 'no-magic-numbers',
+        },
     ],
 };
 export const coreDecision = Object.values(byKind)
