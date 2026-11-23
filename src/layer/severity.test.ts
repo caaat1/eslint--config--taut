@@ -9,6 +9,7 @@ import type { Linter } from 'eslint'
 import { buildEnvironmentNodeLayer } from '../(environment)/node/layer/build/function.ts'
 import { buildPluginImportXLayer } from '../(plugin)/importX/layer/build/function.ts'
 import type { PluginImportXOrderVariant } from '../(plugin)/importX/order/variant/type.ts'
+import { roleTestLayer } from '../(role)/test/layer/const.ts'
 import { coreLayer } from '../core/layer/const.ts'
 import { buildProjectConfig } from '../project/config/build/function.ts'
 
@@ -84,6 +85,7 @@ test('every rule of every layer is off or at error', async () => {
   const layers: [string, Layer][] = [
     ['core', coreLayer],
     ['environment node', buildEnvironmentNodeLayer({ engines: '>=0.0.0' })],
+    ['role test', roleTestLayer],
     ...[...(await readPluginLayer())].flatMap(([name, found]) =>
       found.map((layer): [string, Layer] => [name, layer])
     ),

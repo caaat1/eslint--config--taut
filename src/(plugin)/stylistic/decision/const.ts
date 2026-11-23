@@ -7,19 +7,11 @@ import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginStylisticBaseline } from '../baseline/const.ts'
+import { pluginStylisticMaxLenIgnorePattern } from '../max/len/ignore/pattern/const.ts'
 import { pluginStylisticPrettierRule } from '../prettier/rule/const.ts'
 
 const decided = '2026-11-22'
 const prefix = '@stylistic/'
-
-const modulePath = "'[^']+'"
-const patternModulePath = [
-  String.raw`^\s*(?:import|export)\b.*\bfrom ${modulePath}$`,
-  String.raw`^\s*\} from ${modulePath}$`,
-  String.raw`^\s*import ${modulePath}$`,
-  String.raw`^\s*\* @import\b.*\bfrom ${modulePath}$`,
-].join('|')
-const patternUrlInComment = String.raw`^\s*(?:\/\/|\*).*\bhttps?:\/\/\S+`
 
 function convention(
   rule: string,
@@ -110,7 +102,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     {
       decided,
       entry: extendRuleEntry(readBaselineEntry('max-len'), {
-        ignorePattern: [patternModulePath, patternUrlInComment].join('|'),
+        ignorePattern: pluginStylisticMaxLenIgnorePattern,
       }),
       kind: 'relaxation',
       lesson:

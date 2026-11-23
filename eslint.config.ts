@@ -17,6 +17,7 @@ import { pluginSecurityLayer } from './src/(plugin)/security/layer/const.ts'
 import { pluginStylisticLayer } from './src/(plugin)/stylistic/layer/const.ts'
 import { pluginTypescriptEslintLayer } from './src/(plugin)/typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from './src/(plugin)/unicorn/layer/const.ts'
+import { roleTestLayer } from './src/(role)/test/layer/const.ts'
 import { coreLayer } from './src/core/layer/const.ts'
 import { buildProject } from './src/project/build/function.ts'
 import type { Project } from './src/project/type.ts'
@@ -41,6 +42,7 @@ export const taut: Project = buildProject({
     pluginStylisticLayer,
     pluginJsonLayer,
     pluginMarkdownLayer,
+    roleTestLayer,
   ],
 })
 

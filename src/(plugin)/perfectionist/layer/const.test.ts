@@ -116,7 +116,9 @@ const misordered: Readonly<
   Record<string, { readonly code: string; readonly owner: readonly string[] }>
 > = {
   'blankInDestructuring.ts': {
-    code: 'const { alpha,\n\n  zeta } = { alpha: 1, zeta: 2 }\nexport { alpha, zeta }\n',
+    code:
+      'const { alpha,\n\n  zeta } = { alpha: 1, zeta: 2 }\n' +
+      'export { alpha, zeta }\n',
     owner: [`${prefix}sort-objects`],
   },
   'blankInLiteral.ts': {
@@ -131,8 +133,8 @@ const misordered: Readonly<
   },
   'classKinds.ts': {
     code:
-      'export class Holder {\n  public read(): number {\n    return this.size\n' +
-      '  }\n\n  public readonly size = 1\n}\n',
+      'export class Holder {\n  public read(): number {\n' +
+      '    return this.size\n  }\n\n  public readonly size = 1\n}\n',
     owner: ['@typescript-eslint/member-ordering'],
   },
   'classKinds.mjs': {
@@ -146,7 +148,9 @@ const misordered: Readonly<
     owner: ['sort-vars'],
   },
   'destructuring.ts': {
-    code: 'const { zeta, alpha } = { alpha: 1, zeta: 2 }\nexport { alpha, zeta }\n',
+    code:
+      'const { zeta, alpha } = { alpha: 1, zeta: 2 }\n' +
+      'export { alpha, zeta }\n',
     owner: [`${prefix}sort-objects`],
   },
   'enumNames.ts': {
@@ -167,7 +171,9 @@ const misordered: Readonly<
     owner: [`${prefix}sort-intersection-types`],
   },
   'interfaceKinds.ts': {
-    code: 'export interface Holder {\n  read(): number\n  readonly size: number\n}\n',
+    code:
+      'export interface Holder {\n  read(): number\n' +
+      '  readonly size: number\n}\n',
     owner: ['@typescript-eslint/member-ordering'],
   },
   'literal.ts': {

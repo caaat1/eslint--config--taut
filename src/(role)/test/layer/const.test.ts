@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+
+import { ESLint } from 'eslint'
+
+import { pluginDeMorganLayer } from '../../../(plugin)/deMorgan/layer/const.ts'
+import { pluginImportXLayer } from '../../../(plugin)/importX/layer/const.ts'
+import { pluginJsdocLayer } from '../../../(plugin)/jsdoc/layer/const.ts'
+import { pluginPerfectionistLayer } from '../../../(plugin)/perfectionist/layer/const.ts'
+import { pluginPrettierLayer } from '../../../(plugin)/prettier/layer/const.ts'
+import { pluginPrettierOption } from '../../../(plugin)/prettier/option/const.ts'
+import { pluginPromiseLayer } from '../../../(plugin)/promise/layer/const.ts'
+import { pluginRegexpLayer } from '../../../(plugin)/regexp/layer/const.ts'
+import { pluginSecurityLayer } from '../../../(plugin)/security/layer/const.ts'
+import { pluginStylisticLayer } from '../../../(plugin)/stylistic/layer/const.ts'
+import { pluginTypescriptEslintLayer } from '../../../(plugin)/typescriptEslint/layer/const.ts'
+import { pluginUnicornLayer } from '../../../(plugin)/unicorn/layer/const.ts'
+import { coreLayer } from '../../../core/layer/const.ts'
+import { checkDecision } from '../../../decision/check/function.ts'
+import { buildProjectConfig } from '../../../project/config/build/function.ts'
+
+import { roleTestLayer } from './const.ts'
+
+const layer = [
+  coreLayer,
+  pluginTypescriptEslintLayer,
+  pluginUnicornLayer,
+  pluginImportXLayer,
+  pluginPromiseLayer,
+  pluginSecurityLayer,
+  pluginRegexpLayer,
+  pluginDeMorganLayer,
+  pluginJsdocLayer,
+  pluginPerfectionistLayer,
+  pluginPrettierLayer,
+  pluginStylisticLayer,
+  roleTestLayer,
+]
+const config = buildProjectConfig({ decision: [], layer })
+const rule = '@stylistic/max-len'
+const title =
+  "test('a next-line disable with its reason is the one directive allowed', " +
+  'async () => {})\n'
+const far =
+  '../../../../some/very/long/folder/path/to/a/module/deep/below/even/deeper' +
+  '/and/further/below'
+
+const sample: Readonly<
+  Record<string, { readonly code: string; readonly isReported: boolean }>
+> = {
+  'comment.test.js': {
+    code:
+      "// a comment that quotes 'max-len' and runs well past the eighty " +
+      'columns of a line\n',
+    isReported: true,
+  },
+  'path.test.js': {
+    code: `import { someName } from '${far}/const.js'\n`,
+    isReported: false,
+  },
+  'title.js': { code: title, isReported: true },
+  'title.test.js': { code: title, isReported: false },
+  'wide.test.js': {
+    code: `export const text = '${'x'.repeat(110)}'\n`,
+    isReported: true,
+  },
+}
+
+test('each sample line runs past the print width', () => {
+  const short = Object.entries(sample).filter(
+    ([, { code }]) =>
+      [...code.trimEnd()].length <= pluginPrettierOption.printWidth
+  )
+  assert.deepEqual(short, [])
+})
+
+test('in test files a string line may run to the band, source keeps 80', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-role-test-'))
+  await Promise.all(
+    Object.entries(sample).map(async ([name, { code }]) => {
+      await writeFile(path.join(cwd, name), code)
+    })
+  )
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(Object.keys(sample))
+  const found = Object.fromEntries(
+    results.map(({ filePath, messages }) => [
+      path.basename(filePath),
+      messages.some(({ ruleId }) => ruleId === rule),
+    ])
+  )
+  assert.deepEqual(
+    found,
+    Object.fromEntries(
+      Object.entries(sample).map(([name, { isReported }]) => [name, isReported])
+    )
+  )
+})
+
+test('the layers pass the check, no record stale or unowned', async () => {
+  assert.deepEqual(
+    await checkDecision({
+      actual: { overrideConfig: config, overrideConfigFile: true },
+      cwd: process.cwd(),
+      decision: [],
+      files: ['a.js', 'a.test.js', 'a.ts', 'a.test.ts'],
+      layer,
+    }),
+    { stale: [], undecided: [], unowned: [] }
+  )
+})
