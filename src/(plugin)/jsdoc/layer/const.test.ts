@@ -189,7 +189,7 @@ function readParserName(entry: Linter.Config | undefined): unknown {
     : undefined
 }
 
-test('the layer holds every live jsdoc rule, and no other', () => {
+await test('the layer holds every live jsdoc rule, and no other', () => {
   const live = Object.entries(plugin.rules ?? {})
     .filter(
       ([, rule]) =>
@@ -203,7 +203,7 @@ test('the layer holds every live jsdoc rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -216,15 +216,15 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('fully documented TypeScript passes every layer, typed', async () => {
+await test('fully documented TypeScript passes every layer, typed', async () => {
   assert.deepEqual(await lintProject({ 'holder.ts': sourceTs }), [])
 })
 
-test('fully documented JavaScript passes every layer', async () => {
+await test('fully documented JavaScript passes every layer', async () => {
   assert.deepEqual(await lintProject({ 'shape.mjs': sourceJs }), [])
 })
 
-test('tripwire: JS files still lack the TypeScript parser', async () => {
+await test('tripwire: JS files still lack the TypeScript parser', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -245,7 +245,7 @@ test('tripwire: JS files still lack the TypeScript parser', async () => {
   )
 })
 
-test('tripwire: checkUsedTypedefs still counts @param as a typedef', async () => {
+await test('tripwire: checkUsedTypedefs still counts @param as a typedef', async () => {
   const eslint = new ESLint({
     overrideConfig: [
       {

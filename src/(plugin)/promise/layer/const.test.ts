@@ -27,7 +27,7 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 
-test('the layer holds every live promise rule, and no other', () => {
+await test('the layer holds every live promise rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -41,7 +41,7 @@ test('the layer holds every live promise rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -54,7 +54,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('no-native’s relaxation takes effect: built-in Promise passes', async () => {
+await test('no-native’s relaxation takes effect: built-in Promise passes', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -69,7 +69,7 @@ test('no-native’s relaxation takes effect: built-in Promise passes', async () 
   assert.ok(!found.includes(`${prefix}no-native`), 'no-native still on')
 })
 
-test('typed linting runs with every option valid', async () => {
+await test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-promise-'))
   await Promise.all([
     writeFile(

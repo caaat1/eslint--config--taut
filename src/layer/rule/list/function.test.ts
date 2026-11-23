@@ -3,7 +3,7 @@ import { test } from 'node:test'
 
 import { listLayerRule } from './function.ts'
 
-test('a layer’s rules are its baseline’s plus those its settings bring', () => {
+await test('a layer’s rules are its baseline’s plus those its settings bring', () => {
   assert.deepEqual(
     listLayerRule({
       baseline: [{ rules: { b: 'error' } }, { rules: { a: 'error' } }],

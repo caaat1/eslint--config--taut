@@ -80,7 +80,7 @@ async function lintProject(
   )
 }
 
-test('the layer holds every live n rule, and no other', () => {
+await test('the layer holds every live n rule, and no other', () => {
   const live = Object.entries(plugin.rules ?? {})
     .filter(
       ([, rule]) =>
@@ -91,7 +91,7 @@ test('the layer holds every live n rule, and no other', () => {
   assert.deepEqual(listLayerRule(pluginNLayer), live)
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -104,7 +104,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('a bin may await at the top level, a library may not', async () => {
+await test('a bin may await at the top level, a library may not', async () => {
   const found = await lintProject({
     'cli.js':
       "#!/usr/bin/env node\nimport { run } from './run.js'\n\n" +
@@ -124,7 +124,7 @@ test('a bin may await at the top level, a library may not', async () => {
   assert.ok(found['library.js']?.includes(rule), 'the library passes')
 })
 
-test('each convention reports its misplacement', async () => {
+await test('each convention reports its misplacement', async () => {
   const found = await lintProject({
     ...Object.fromEntries(
       Object.entries(misplaced).map(([name, { code }]) => [name, code])
@@ -137,7 +137,7 @@ test('each convention reports its misplacement', async () => {
   }
 })
 
-test('typed linting runs with every option valid, no-sync too', async () => {
+await test('typed linting runs with every option valid, no-sync too', async () => {
   const found = await lintProject({
     'clean.js':
       "import { readFile } from 'node:fs/promises'\n\n" +

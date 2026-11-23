@@ -75,13 +75,13 @@ function listBelowError(name: string, layer: Layer): string[] {
   )
 }
 
-test('each plugin folder holds exactly one layer', async () => {
+await test('each plugin folder holds exactly one layer', async () => {
   for (const [name, layers] of await readPluginLayer()) {
     assert.equal(layers.length, 1, `${name}: ${String(layers.length)} layers`)
   }
 })
 
-test('every rule of every layer is off or at error', async () => {
+await test('every rule of every layer is off or at error', async () => {
   const layers: [string, Layer][] = [
     ['core', coreLayer],
     ['environment node', buildEnvironmentNodeLayer({ engines: '>=0.0.0' })],

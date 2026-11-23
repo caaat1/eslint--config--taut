@@ -17,7 +17,7 @@ const source =
   '   confirmed */\n' +
   'console.log(text)\n'
 
-test('lists every next-line disable a parser finds, strings aside', async () => {
+await test('lists every next-line disable a parser finds, strings aside', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-disable-'))
   await mkdir(path.join(cwd, 'src'))
   await Promise.all([

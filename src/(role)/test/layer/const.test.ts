@@ -69,7 +69,7 @@ const sample: Readonly<
   },
 }
 
-test('each sample line runs past the print width', () => {
+await test('each sample line runs past the print width', () => {
   const short = Object.entries(sample).filter(
     ([, { code }]) =>
       [...code.trimEnd()].length <= pluginPrettierOption.printWidth
@@ -77,7 +77,7 @@ test('each sample line runs past the print width', () => {
   assert.deepEqual(short, [])
 })
 
-test('in test files a string line may run to the band, source keeps 80', async () => {
+await test('in test files a string line may run to the band, source keeps 80', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-role-test-'))
   await Promise.all(
     Object.entries(sample).map(async ([name, { code }]) => {
@@ -104,7 +104,7 @@ test('in test files a string line may run to the band, source keeps 80', async (
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },

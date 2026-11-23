@@ -5,25 +5,25 @@ import { extendRuleEntry } from '../../entry/extend/function.ts'
 
 import { extendRuleOptions } from './function.ts'
 
-test('extra options merge into the last options object', () => {
+await test('extra options merge into the last options object', () => {
   assert.deepEqual(extendRuleOptions([{ a: 1 }, { b: 2 }], { c: 3 }), [
     { a: 1 },
     { b: 2, c: 3 },
   ])
 })
 
-test('extra options follow a string option as an object of their own', () => {
+await test('extra options follow a string option as an object of their own', () => {
   assert.deepEqual(extendRuleOptions(['always'], { c: 3 }), [
     'always',
     { c: 3 },
   ])
 })
 
-test('no extra options leave the options as they are', () => {
+await test('no extra options leave the options as they are', () => {
   assert.deepEqual(extendRuleOptions(['always'], {}), ['always'])
 })
 
-test('a bare severity becomes an entry with the extra options', () => {
+await test('a bare severity becomes an entry with the extra options', () => {
   assert.deepEqual(extendRuleEntry('error', { allow: [] }), [
     'error',
     { allow: [] },

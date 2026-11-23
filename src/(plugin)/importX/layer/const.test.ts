@@ -30,7 +30,7 @@ function severity(entry: Linter.RuleEntry | undefined): unknown {
   return Array.isArray(entry) ? entry.at(0) : entry
 }
 
-test('the layer holds every live import-x rule, and no other', () => {
+await test('the layer holds every live import-x rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -44,26 +44,28 @@ test('the layer holds every live import-x rule, and no other', () => {
   )
 })
 
-for (const importOrder of ['groups', 'byName'] as const) {
-  test(`with import order ${importOrder}, the layers pass the check`, async () => {
-    const layer = layersWith(buildPluginImportXLayer({ importOrder }))
-    assert.deepEqual(
-      await checkDecision({
-        actual: {
-          overrideConfig: buildProjectConfig({ decision: [], layer }),
-          overrideConfigFile: true,
-        },
-        cwd: process.cwd(),
-        decision: [],
-        files: ['a.js', 'a.ts'],
-        layer,
-      }),
-      { stale: [], undecided: [], unowned: [] }
-    )
-  })
-}
+await Promise.all(
+  (['groups', 'byName'] as const).map((importOrder) =>
+    test(`with import order ${importOrder}, the layers pass the check`, async () => {
+      const layer = layersWith(buildPluginImportXLayer({ importOrder }))
+      assert.deepEqual(
+        await checkDecision({
+          actual: {
+            overrideConfig: buildProjectConfig({ decision: [], layer }),
+            overrideConfigFile: true,
+          },
+          cwd: process.cwd(),
+          decision: [],
+          files: ['a.js', 'a.ts'],
+          layer,
+        }),
+        { stale: [], undecided: [], unowned: [] }
+      )
+    })
+  )
+)
 
-test('type-import style: import-x’s for JS, handed over in TypeScript', async () => {
+await test('type-import style: import-x’s for JS, handed over in TypeScript', async () => {
   const config = buildProjectConfig({
     decision: [],
     layer: layersWith(pluginImportXLayer),
@@ -83,7 +85,7 @@ test('type-import style: import-x’s for JS, handed over in TypeScript', async 
   assert.equal(severity(forTs['@typescript-eslint/consistent-type-imports']), 2)
 })
 
-test('the three relaxations take effect in code', async () => {
+await test('the three relaxations take effect in code', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-relax-'))
   await mkdir(path.join(cwd, 'src/decision/check'), { recursive: true })
   await mkdir(path.join(cwd, 'src/project'), { recursive: true })
@@ -120,7 +122,7 @@ test('the three relaxations take effect in code', async () => {
   }
 })
 
-test('tripwire: no-unused-modules is still inert, so its relaxation stands', async () => {
+await test('tripwire: no-unused-modules is still inert, so its relaxation stands', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unused-modules-'))
   await Promise.all([
     writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
@@ -149,7 +151,7 @@ test('tripwire: no-unused-modules is still inert, so its relaxation stands', asy
   )
 })
 
-test('typed linting runs with every option valid', async () => {
+await test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-'))
   await Promise.all([
     writeFile(

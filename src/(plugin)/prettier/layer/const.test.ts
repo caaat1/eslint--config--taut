@@ -58,7 +58,7 @@ async function lintPrettier(
   )
 }
 
-test('the layer holds the one prettier rule, and no other', () => {
+await test('the layer holds the one prettier rule, and no other', () => {
   assert.deepEqual(
     listLayerRule(pluginPrettierLayer).filter((rule) =>
       rule.startsWith('prettier/')
@@ -67,7 +67,7 @@ test('the layer holds the one prettier rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -80,7 +80,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('code in the house style passes, other code is reported', async () => {
+await test('code in the house style passes, other code is reported', async () => {
   const formatted = await format(sample, {
     ...pluginPrettierOption,
     filepath: 'formatted.ts',
@@ -95,7 +95,7 @@ test('code in the house style passes, other code is reported', async () => {
   )
 })
 
-test('a project’s .prettierrc is never read', async () => {
+await test('a project’s .prettierrc is never read', async () => {
   const formatted = await format(sample, {
     ...pluginPrettierOption,
     filepath: 'formatted.ts',

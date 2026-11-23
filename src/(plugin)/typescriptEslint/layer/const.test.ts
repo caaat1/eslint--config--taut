@@ -51,7 +51,7 @@ async function rulesFor(file: string): Promise<Linter.RulesRecord> {
   return await readRules(eslint, file)
 }
 
-test('the layer holds every live typescript-eslint rule, and no other', () => {
+await test('the layer holds every live typescript-eslint rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -67,7 +67,7 @@ test('the layer holds every live typescript-eslint rule, and no other', () => {
   )
 })
 
-test('for TS files each replaced core rule is off, its replacement on', async () => {
+await test('for TS files each replaced core rule is off, its replacement on', async () => {
   const rules = await rulesFor('a.ts')
   const handedOver = [
     ...Object.entries(pluginTypescriptEslintReplacement).map(
@@ -83,7 +83,7 @@ test('for TS files each replaced core rule is off, its replacement on', async ()
   }
 })
 
-test('each replacement carries at least its core rule’s options', async () => {
+await test('each replacement carries at least its core rule’s options', async () => {
   const [forJs, forTs] = await Promise.all([rulesFor('a.js'), rulesFor('a.ts')])
   for (const [name, { base }] of Object.entries(
     pluginTypescriptEslintReplacement
@@ -97,7 +97,7 @@ test('each replacement carries at least its core rule’s options', async () => 
   }
 })
 
-test('the layers pass the check, no record stale', async () => {
+await test('the layers pass the check, no record stale', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -174,7 +174,7 @@ async function lintTyped(): Promise<Map<string, string[]>> {
   )
 }
 
-test('typed linting runs, every option valid, each hand-over holds', async () => {
+await test('typed linting runs, every option valid, each hand-over holds', async () => {
   const found = await lintTyped()
   assert.deepEqual(found.get('clean.ts'), [])
   assert.ok(

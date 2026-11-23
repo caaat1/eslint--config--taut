@@ -44,14 +44,14 @@ async function makeProject(config: string): Promise<string> {
   return root
 }
 
-test('a project exporting its built config passes', async () => {
+await test('a project exporting its built config passes', async () => {
   const root = await makeProject(`${head}export default taut.config\n`)
   const { check, files } = await checkProject(root)
   assert.deepEqual(check, { stale: [], undecided: [], unowned: [] })
   assert.deepEqual(files, ['eslint.config.mjs', 'src/a.js', 'tool/b.js'])
 })
 
-test('a rule changed past the built config is undecided', async () => {
+await test('a rule changed past the built config is undecided', async () => {
   const root = await makeProject(
     `${head}export default [\n` +
       '  ...taut.config,\n' +
@@ -69,7 +69,7 @@ test('a rule changed past the built config is undecided', async () => {
   )
 })
 
-test('only the project’s own decisions can be stale', async () => {
+await test('only the project’s own decisions can be stale', async () => {
   const root = await makeProject(
     `import { buildProject } from '${buildUrl}'\n` +
       `import { pluginEslintCommentsLayer } from '${layerUrl}'\n` +
@@ -95,7 +95,7 @@ test('only the project’s own decisions can be stale', async () => {
   )
 })
 
-test('a config without the named export is refused', async () => {
+await test('a config without the named export is refused', async () => {
   const root = await makeProject('export default []\n')
   await assert.rejects(checkProject(root), /exports no `taut`/v)
 })

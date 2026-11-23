@@ -45,7 +45,7 @@ async function lintPattern(pattern: string): Promise<readonly string[]> {
   )
 }
 
-test('the layer holds every live regexp rule, and no other', () => {
+await test('the layer holds every live regexp rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) => rule.meta.deprecated === undefined || !rule.meta.deprecated
@@ -58,7 +58,7 @@ test('the layer holds every live regexp rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -71,12 +71,12 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('prefer-range’s relaxation takes effect: only obscure runs pass', async () => {
+await test('prefer-range’s relaxation takes effect: only obscure runs pass', async () => {
   assert.deepEqual(await lintPattern('/[!"#$%]/v'), [])
   assert.deepEqual(await lintPattern('/[abcd]/v'), [`${prefix}prefer-range`])
 })
 
-test('the escape conventions agree with unicorn’s', async () => {
+await test('the escape conventions agree with unicorn’s', async () => {
   assert.deepEqual(await lintPattern(String.raw`/\u{A9}\u{1F60A}/v`), [])
   assert.deepEqual((await lintPattern(String.raw`/\xA9/v`)).toSorted(), [
     `${prefix}hexadecimal-escape`,
@@ -88,7 +88,7 @@ test('the escape conventions agree with unicorn’s', async () => {
   ])
 })
 
-test('typed linting runs with every option valid', async () => {
+await test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-regexp-'))
   await Promise.all([
     writeFile(

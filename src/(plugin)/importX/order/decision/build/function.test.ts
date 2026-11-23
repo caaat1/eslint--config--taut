@@ -104,35 +104,39 @@ const variants: readonly PluginImportXOrderVariant[] = [
   'typesApart',
 ]
 
-for (const variant of variants) {
-  test(`${variant}: its order passes, and the check is clean`, async () => {
-    assert.deepEqual(await lintOrder(variant, samples[variant].good), [])
-    assert.deepEqual(
-      await checkDecision({
-        actual: {
-          overrideConfig: buildProjectConfig({
-            decision: [],
-            layer: layersFor(variant),
-          }),
-          overrideConfigFile: true,
-        },
-        cwd: process.cwd(),
-        decision: [],
-        files: ['a.js', 'a.ts'],
-        layer: layersFor(variant),
-      }),
-      { stale: [], undecided: [], unowned: [] }
-    )
-  })
-}
+await Promise.all(
+  variants.map((variant) =>
+    test(`${variant}: its order passes, and the check is clean`, async () => {
+      assert.deepEqual(await lintOrder(variant, samples[variant].good), [])
+      assert.deepEqual(
+        await checkDecision({
+          actual: {
+            overrideConfig: buildProjectConfig({
+              decision: [],
+              layer: layersFor(variant),
+            }),
+            overrideConfigFile: true,
+          },
+          cwd: process.cwd(),
+          decision: [],
+          files: ['a.js', 'a.ts'],
+          layer: layersFor(variant),
+        }),
+        { stale: [], undecided: [], unowned: [] }
+      )
+    })
+  )
+)
 
-for (const variant of ['byName', 'groups', 'typesApart'] as const) {
-  test(`${variant}: an import out of its order is reported`, async () => {
-    assert.notDeepEqual(await lintOrder(variant, samples[variant].bad), [])
-  })
-}
+await Promise.all(
+  (['byName', 'groups', 'typesApart'] as const).map((variant) =>
+    test(`${variant}: an import out of its order is reported`, async () => {
+      assert.notDeepEqual(await lintOrder(variant, samples[variant].bad), [])
+    })
+  )
+)
 
-test('byName leaves the names inside braces to perfectionist', async () => {
+await test('byName leaves the names inside braces to perfectionist', async () => {
   assert.deepEqual(
     await lintOrder('byName', "import { zeta, alpha } from './x.js'\n"),
     []

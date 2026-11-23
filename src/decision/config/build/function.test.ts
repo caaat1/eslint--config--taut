@@ -3,7 +3,7 @@ import { test } from 'node:test'
 
 import { buildDecisionConfig } from './function.ts'
 
-test('a relaxation keeps its entry and its scope', () => {
+await test('a relaxation keeps its entry and its scope', () => {
   assert.deepEqual(
     buildDecisionConfig({
       decided: '2026-11-15',
@@ -22,7 +22,7 @@ test('a relaxation keeps its entry and its scope', () => {
   )
 })
 
-test('a measure is the rule on, with its options, everywhere', () => {
+await test('a measure is the rule on, with its options, everywhere', () => {
   assert.deepEqual(
     buildDecisionConfig({
       decided: '2026-11-15',
@@ -38,7 +38,7 @@ test('a measure is the rule on, with its options, everywhere', () => {
   )
 })
 
-test('a convention is the rule on, with its options', () => {
+await test('a convention is the rule on, with its options', () => {
   assert.deepEqual(
     buildDecisionConfig({
       kind: 'convention',
@@ -54,7 +54,7 @@ test('a convention is the rule on, with its options', () => {
   )
 })
 
-test('a hand-over turns its rule off, within its scope', () => {
+await test('a hand-over turns its rule off, within its scope', () => {
   assert.deepEqual(
     buildDecisionConfig({
       by: '@typescript-eslint/switch-exhaustiveness-check',

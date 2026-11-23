@@ -38,7 +38,7 @@ async function readLanguageRules(
   return await readRules(eslint, file)
 }
 
-test('each mirrored rule has the entry unicorn gives it in code', async () => {
+await test('each mirrored rule has the entry unicorn gives it in code', async () => {
   const eslint = new ESLint({
     overrideConfig: buildProjectConfig({
       decision: [],
@@ -62,7 +62,7 @@ test('each mirrored rule has the entry unicorn gives it in code', async () => {
   }
 })
 
-test('a rule only for code is not mirrored', () => {
+await test('a rule only for code is not mirrored', () => {
   const mirror = buildPluginUnicornMirror({ language: 'json/json' })
   assert.ok(!Object.hasOwn(mirror, 'unicorn/prefer-ternary'))
   assert.ok(Object.hasOwn(mirror, 'unicorn/escape-case'))

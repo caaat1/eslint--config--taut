@@ -15,7 +15,7 @@ function measure(rule: string): DecisionMeasure {
   }
 }
 
-test('layer by layer, each baseline then its records, the project’s last', () => {
+await test('layer by layer, each baseline then its records, the project’s last', () => {
   const first = { name: 'first', rules: { 'max-params': 'error' } } as const
   const second = { name: 'second', rules: { 'max-depth': 'error' } } as const
   const layered = measure('max-params')

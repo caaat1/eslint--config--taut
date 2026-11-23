@@ -155,7 +155,7 @@ async function lintFormatting(
   )
 }
 
-test('the layer holds every live Stylistic rule, and no other', () => {
+await test('the layer holds every live Stylistic rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -171,7 +171,7 @@ test('the layer holds every live Stylistic rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -184,7 +184,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('tripwire: the hand-overs still follow eslint-config-prettier', () => {
+await test('tripwire: the hand-overs still follow eslint-config-prettier', () => {
   const kept = new Set(['lines-around-comment', 'max-len', 'no-tabs', 'quotes'])
   const beyondList = new Set(['curly-newline', 'list-style'])
   const live = new Set(
@@ -208,7 +208,7 @@ test('tripwire: the hand-overs still follow eslint-config-prettier', () => {
   )
 })
 
-test('Prettier’s output passes every formatting rule', async () => {
+await test('Prettier’s output passes every formatting rule', async () => {
   const formatted = Object.fromEntries(
     await Promise.all(
       Object.entries(formattedSample).map(
@@ -225,7 +225,7 @@ test('Prettier’s output passes every formatting rule', async () => {
   )
 })
 
-test('each misplacement is reported by its owner', async () => {
+await test('each misplacement is reported by its owner', async () => {
   assert.deepEqual(
     await lintFormatting(
       Object.fromEntries(

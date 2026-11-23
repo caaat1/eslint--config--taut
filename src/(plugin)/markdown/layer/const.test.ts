@@ -102,7 +102,7 @@ async function lintMarkdown(
   )
 }
 
-test('the layer holds every Markdown rule of markdown and unicorn', () => {
+await test('the layer holds every Markdown rule of markdown and unicorn', () => {
   const unicornMarkdown = Object.entries(unicorn.rules ?? {})
     .filter(([, rule]) => {
       const languages: unknown = rule.meta?.languages
@@ -127,7 +127,7 @@ test('the layer holds every Markdown rule of markdown and unicorn', () => {
   assert.deepEqual(listLayerRule(pluginMarkdownLayer), expected)
 })
 
-test('the layers pass the check on Markdown files', async () => {
+await test('the layers pass the check on Markdown files', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -140,7 +140,7 @@ test('the layers pass the check on Markdown files', async () => {
   )
 })
 
-test('Prettier’s Markdown passes every Markdown rule', async () => {
+await test('Prettier’s Markdown passes every Markdown rule', async () => {
   const formatted = Object.fromEntries(
     await Promise.all(
       Object.entries(formattedSample).map(
@@ -161,7 +161,7 @@ test('Prettier’s Markdown passes every Markdown rule', async () => {
   )
 })
 
-test('each misplacement is reported by its owner', async () => {
+await test('each misplacement is reported by its owner', async () => {
   assert.deepEqual(
     await lintMarkdown(
       Object.fromEntries(

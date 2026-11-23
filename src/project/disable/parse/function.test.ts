@@ -3,7 +3,7 @@ import { test } from 'node:test'
 
 import { parseProjectDisable } from './function.ts'
 
-test('a next-line disable gives its rules and its reason', () => {
+await test('a next-line disable gives its rules and its reason', () => {
   assert.deepEqual(
     parseProjectDisable(
       ' eslint-disable-next-line no-console, no-alert -- why'
@@ -12,7 +12,7 @@ test('a next-line disable gives its rules and its reason', () => {
   )
 })
 
-test('a reason over several lines is joined into one', () => {
+await test('a reason over several lines is joined into one', () => {
   assert.deepEqual(
     parseProjectDisable(
       ' eslint-disable-next-line no-console --\n  one\n  two '
@@ -21,7 +21,7 @@ test('a reason over several lines is joined into one', () => {
   )
 })
 
-test('a disable without a reason gives an empty one', () => {
+await test('a disable without a reason gives an empty one', () => {
   assert.deepEqual(
     parseProjectDisable(' eslint-disable-next-line no-console'),
     {
@@ -31,7 +31,7 @@ test('a disable without a reason gives an empty one', () => {
   )
 })
 
-test('other directives and plain comments give nothing', () => {
+await test('other directives and plain comments give nothing', () => {
   assert.equal(
     parseProjectDisable(' eslint-disable no-console -- x'),
     undefined

@@ -26,7 +26,7 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 
-test('the layer holds every live security rule, and no other', () => {
+await test('the layer holds every live security rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -42,7 +42,7 @@ test('the layer holds every live security rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -55,7 +55,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('an exponential regular expression is reported', async () => {
+await test('an exponential regular expression is reported', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,

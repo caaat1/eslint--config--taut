@@ -33,7 +33,7 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 
-test('the layer holds every live de-morgan rule, and no other', () => {
+await test('the layer holds every live de-morgan rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
       ([, rule]) =>
@@ -49,7 +49,7 @@ test('the layer holds every live de-morgan rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -62,7 +62,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('both negated groups are reported, beside unicorn’s expansion', async () => {
+await test('both negated groups are reported, beside unicorn’s expansion', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -95,7 +95,7 @@ test('both negated groups are reported, beside unicorn’s expansion', async () 
   )
 })
 
-test('typed linting runs with every option valid', async () => {
+await test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-de-morgan-'))
   await Promise.all([
     writeFile(

@@ -43,7 +43,7 @@ function configured(
   return { cwd, overrideConfig: [...configs], overrideConfigFile: true }
 }
 
-test('a config built from the layers and the records passes', async () => {
+await test('a config built from the layers and the records passes', async () => {
   const cwd = await makeCwd()
   const actual = configured(
     [...layer.baseline, { files: ['tool/**'], rules: { 'no-console': 'off' } }],
@@ -61,7 +61,7 @@ test('a config built from the layers and the records passes', async () => {
   )
 })
 
-test('a layer’s own records are checked like the project’s', async () => {
+await test('a layer’s own records are checked like the project’s', async () => {
   const cwd = await makeCwd()
   const actual = configured(
     [...layer.baseline, { files: ['tool/**'], rules: { 'no-console': 'off' } }],
@@ -79,7 +79,7 @@ test('a layer’s own records are checked like the project’s', async () => {
   )
 })
 
-test('a rule changed without a record is undecided, per file', async () => {
+await test('a rule changed without a record is undecided, per file', async () => {
   const cwd = await makeCwd()
   const actual = configured(
     [...layer.baseline, { rules: { 'max-params': ['error', { max: 4 }] } }],
@@ -101,7 +101,7 @@ test('a rule changed without a record is undecided, per file', async () => {
   )
 })
 
-test('a record that changes nothing is stale', async () => {
+await test('a record that changes nothing is stale', async () => {
   const cwd = await makeCwd()
   const idle: DecisionRelaxation = { ...toolConsole, entry: 'error' }
   const { stale } = await checkDecision({
@@ -114,7 +114,7 @@ test('a record that changes nothing is stale', async () => {
   assert.deepEqual(stale, [idle])
 })
 
-test('a layer’s record that changes nothing is stale too', async () => {
+await test('a layer’s record that changes nothing is stale too', async () => {
   const cwd = await makeCwd()
   const idle: DecisionRelaxation = { ...toolConsole, entry: 'error' }
   const { stale } = await checkDecision({
@@ -127,7 +127,7 @@ test('a layer’s record that changes nothing is stale too', async () => {
   assert.deepEqual(stale, [idle])
 })
 
-test('a record whose files match none checked is stale', async () => {
+await test('a record whose files match none checked is stale', async () => {
   const cwd = await makeCwd()
   const elsewhere: DecisionRelaxation = { ...toolConsole, files: ['bin/**'] }
   const { stale } = await checkDecision({
@@ -150,7 +150,7 @@ function maxParameters(max: number): DecisionMeasure {
   }
 }
 
-test('a record a later layer decides again is superseded, not stale', async () => {
+await test('a record a later layer decides again is superseded, not stale', async () => {
   const cwd = await makeCwd()
   const first = maxParameters(2)
   const second = maxParameters(3)
@@ -177,7 +177,7 @@ test('a record a later layer decides again is superseded, not stale', async () =
   )
 })
 
-test('within one layer, a record decided again is stale', async () => {
+await test('within one layer, a record decided again is stale', async () => {
   const cwd = await makeCwd()
   const first = maxParameters(2)
   const second = maxParameters(3)
@@ -208,7 +208,7 @@ function handOver(by: string): DecisionHandover {
   }
 }
 
-test('a hand-over to a rule that is on is owned', async () => {
+await test('a hand-over to a rule that is on is owned', async () => {
   const cwd = await makeCwd()
   const handover = handOver('max-params')
   assert.deepEqual(
@@ -226,7 +226,7 @@ test('a hand-over to a rule that is on is owned', async () => {
   )
 })
 
-test('a hand-over to a rule that is off is unowned, per file', async () => {
+await test('a hand-over to a rule that is off is unowned, per file', async () => {
   const cwd = await makeCwd()
   const handover = handOver('no-alert')
   const { unowned } = await checkDecision({

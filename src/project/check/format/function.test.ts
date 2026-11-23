@@ -5,7 +5,7 @@ import type { RulesDifference } from '../../../rules/difference/type.ts'
 
 import { formatProjectCheck } from './function.ts'
 
-test('a clean check says so', () => {
+await test('a clean check says so', () => {
   assert.equal(
     formatProjectCheck({
       check: { stale: [], undecided: [], unowned: [] },
@@ -17,7 +17,7 @@ test('a clean check says so', () => {
   )
 })
 
-test('undecided changes group by rule and change, stale records follow', () => {
+await test('undecided changes group by rule and change, stale records follow', () => {
   const difference: RulesDifference = {
     actual: 'error',
     expected: 'off',
@@ -54,7 +54,7 @@ test('undecided changes group by rule and change, stale records follow', () => {
   )
 })
 
-test('an unowned hand-over names its owner and the files', () => {
+await test('an unowned hand-over names its owner and the files', () => {
   const decision = {
     by: 'no-alert',
     decided: '2026-11-16',

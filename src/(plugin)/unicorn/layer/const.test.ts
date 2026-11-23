@@ -32,7 +32,7 @@ function severity(entry: Linter.RuleEntry | undefined): unknown {
   return Array.isArray(entry) ? entry.at(0) : entry
 }
 
-test('the layer holds every live unicorn rule for code, and no other', () => {
+await test('the layer holds every live unicorn rule for code, and no other', () => {
   const live = Object.entries(plugin.rules ?? {})
     .filter(
       ([, rule]) =>
@@ -48,7 +48,7 @@ test('the layer holds every live unicorn rule for code, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -61,7 +61,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('member order: unicorn’s for JS, handed over in TypeScript', async () => {
+await test('member order: unicorn’s for JS, handed over in TypeScript', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -76,7 +76,7 @@ test('member order: unicorn’s for JS, handed over in TypeScript', async () => 
   assert.equal(severity(forTs['@typescript-eslint/member-ordering']), 2)
 })
 
-test('the two relaxations take effect in code', async () => {
+await test('the two relaxations take effect in code', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -98,7 +98,7 @@ test('the two relaxations take effect in code', async () => {
   assert.ok(!found.has(`${prefix}prefer-ternary`), 'prefer-ternary still on')
 })
 
-test('arrow-body-style owns the arrow body, multiline values too', async () => {
+await test('arrow-body-style owns the arrow body, multiline values too', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -128,7 +128,7 @@ test('arrow-body-style owns the arrow body, multiline values too', async () => {
   assert.ok(block.has('arrow-body-style'), 'the block passes')
 })
 
-test('negated groups expand even when no negation is saved', async () => {
+await test('negated groups expand even when no negation is saved', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -143,7 +143,7 @@ test('negated groups expand even when no negation is saved', async () => {
   assert.ok(found.includes(`${prefix}prefer-simplified-conditions`))
 })
 
-test('typed linting runs with every option valid', async () => {
+await test('typed linting runs with every option valid', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unicorn-'))
   await Promise.all([
     writeFile(

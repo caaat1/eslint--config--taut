@@ -76,7 +76,7 @@ async function lintFiles(
   )
 }
 
-test('Node’s globals are declared, CommonJS names only in .cjs', async () => {
+await test('Node’s globals are declared, CommonJS names only in .cjs', async () => {
   const found = await lintFiles(
     buildProjectConfig({ decision: [], layer: [coreLayer, nodeLayer] }),
     {
@@ -90,7 +90,7 @@ test('Node’s globals are declared, CommonJS names only in .cjs', async () => {
   assert.ok(found['name.js']?.includes('no-undef'), '__dirname in ESM')
 })
 
-test('Node’s own modules may be imported', async () => {
+await test('Node’s own modules may be imported', async () => {
   const files = {
     'read.js':
       "import { readFile } from 'node:fs/promises'\n\n" +
@@ -109,7 +109,7 @@ test('Node’s own modules may be imported', async () => {
   assert.ok(withoutNode['read.js']?.includes(rule), 'never reported')
 })
 
-test('the oldest Node line decides which newer-API rules give way', () => {
+await test('the oldest Node line decides which newer-API rules give way', () => {
   const since26 = [
     'unicorn/prefer-get-or-insert-computed',
     'unicorn/prefer-iterator-concat',
@@ -138,7 +138,7 @@ test('the oldest Node line decides which newer-API rules give way', () => {
   assert.deepEqual(listRelaxed('>=26.0.0'), ['unicorn/prefer-iterator-zip'])
 })
 
-test('the API table matches the Node running the tests', () => {
+await test('the API table matches the Node running the tests', () => {
   const line = major(process.version)
   const names = [
     ...new Set(Object.values(environmentNodeApi).map(({ name }) => name)),
@@ -154,13 +154,13 @@ test('the API table matches the Node running the tests', () => {
   }
 })
 
-test('an engines range no Node satisfies is refused', () => {
+await test('an engines range no Node satisfies is refused', () => {
   assert.throws(() => buildEnvironmentNodeLayer({ engines: '<0.0.0' }), {
     message: /no Node version satisfies it/v,
   })
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   const config = buildProjectConfig({ decision: [], layer })
   assert.deepEqual(
     await checkDecision({

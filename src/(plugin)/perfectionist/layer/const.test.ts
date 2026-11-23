@@ -254,7 +254,7 @@ async function lintSorting(
   )
 }
 
-test('the layer holds every live perfectionist rule, and no other', () => {
+await test('the layer holds every live perfectionist rule, and no other', () => {
   const live = Object.entries(plugin.rules ?? {})
     .filter(
       ([, rule]) =>
@@ -270,7 +270,7 @@ test('the layer holds every live perfectionist rule, and no other', () => {
   )
 })
 
-test('the layers pass the check, no record stale or unowned', async () => {
+await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
       actual: { overrideConfig: config, overrideConfigFile: true },
@@ -283,7 +283,7 @@ test('the layers pass the check, no record stale or unowned', async () => {
   )
 })
 
-test('sorted code passes every sorting rule, in both languages', async () => {
+await test('sorted code passes every sorting rule, in both languages', async () => {
   const found = await lintSorting({
     'sorted.mjs': sortedJs,
     'sorted.ts': sortedTs,
@@ -294,7 +294,7 @@ test('sorted code passes every sorting rule, in both languages', async () => {
   })
 })
 
-test('each misordering is reported by its owner alone', async () => {
+await test('each misordering is reported by its owner alone', async () => {
   const found = await lintSorting(
     Object.fromEntries(
       Object.entries(misordered).map(([name, { code }]) => [name, code])
