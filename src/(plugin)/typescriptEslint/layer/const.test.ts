@@ -28,7 +28,7 @@ function split(entry: Linter.RuleEntry | undefined): readonly unknown[] {
   return Array.isArray(entry) ? entry : [entry]
 }
 
-function contains(outer: unknown, inner: unknown): boolean {
+function hasAll(outer: unknown, inner: unknown): boolean {
   if (
     typeof outer === 'object' &&
     outer !== null &&
@@ -91,7 +91,7 @@ await test('each replacement carries at least its core rule’s options', async 
     const core = split(forJs[base]).slice(1)
     const replaced = split(forTs[`${prefix}${name}`]).slice(1)
     assert.ok(
-      core.every((option, index) => contains(replaced[index], option)),
+      core.every((option, index) => hasAll(replaced[index], option)),
       `${name}: ${JSON.stringify(replaced)} lacks ${JSON.stringify(core)}`
     )
   }

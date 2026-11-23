@@ -44,9 +44,9 @@ function findUnowned(decision, files, withIt, withoutIt) {
         return [];
     }
     return files.flatMap((file, index) => {
-        const handedOver = isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule]);
-        const owned = isOn(withIt[index]?.[decision.by]);
-        return handedOver && !owned ? [{ decision, file }] : [];
+        const isHandedOver = isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule]);
+        const isOwned = isOn(withIt[index]?.[decision.by]);
+        return isHandedOver && !isOwned ? [{ decision, file }] : [];
     });
 }
 function isSuperseded(owned, index) {

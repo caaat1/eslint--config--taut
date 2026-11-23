@@ -21,7 +21,7 @@ const prefix = 'unicorn/'
 const layer = [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer]
 const config = buildProjectConfig({ decision: [], layer })
 
-function forCode(languages: readonly string[] | undefined): boolean {
+function isForCode(languages: readonly string[] | undefined): boolean {
   return (
     languages === undefined ||
     languages.includes('js/js') ||
@@ -39,7 +39,7 @@ await test('the layer holds every live unicorn rule for code, and no other', () 
       ([, rule]) =>
         (rule.meta?.deprecated === undefined ||
           rule.meta.deprecated === false) &&
-        forCode(rule.meta?.languages)
+        isForCode(rule.meta?.languages)
     )
     .map(([name]) => `${prefix}${name}`)
     .toSorted((left, right) => left.localeCompare(right))

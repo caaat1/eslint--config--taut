@@ -83,10 +83,10 @@ function findUnowned(
     return []
   }
   return files.flatMap((file, index) => {
-    const handedOver =
+    const isHandedOver =
       isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule])
-    const owned = isOn(withIt[index]?.[decision.by])
-    return handedOver && !owned ? [{ decision, file }] : []
+    const isOwned = isOn(withIt[index]?.[decision.by])
+    return isHandedOver && !isOwned ? [{ decision, file }] : []
   })
 }
 

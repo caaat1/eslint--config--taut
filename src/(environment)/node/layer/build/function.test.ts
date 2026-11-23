@@ -145,10 +145,10 @@ await test('the API table matches the Node running the tests', () => {
   ]
   assert.deepEqual(names.toSorted(), Object.keys(presence).toSorted())
   for (const { name, since } of Object.values(environmentNodeApi)) {
-    const expected = since !== undefined && line >= since
+    const shouldBePresent = since !== undefined && line >= since
     assert.equal(
       presence[name]?.(),
-      expected,
+      shouldBePresent,
       `${name} on Node ${String(line)}`
     )
   }
