@@ -133,6 +133,12 @@ const sources = {
     'export function doubled(values: readonly number[]): number[] {\n' +
     '  return values.map((value) => value * 2)\n}\n',
   'clean.ts': "export const answer = 'yes'\n",
+  'mutableParameter.ts':
+    'export function first(values: number[]): number | undefined {\n' +
+    '  return values.at(0)\n}\n',
+  'readonlyCallback.ts':
+    'export function starts(text: string): number[] {\n' +
+    '  return [...text.matchAll(/a/gv)].map((match) => match.index)\n}\n',
   'untyped.ts':
     'const twice = (value: number) => value * 2\n' +
     'export const four: number = twice(2)\n',
@@ -215,6 +221,13 @@ await test('a callback takes its return type from where it is passed', async () 
   const rule = `${prefix}explicit-function-return-type`
   assert.ok(!(found.get('callback.ts') ?? []).includes(rule), 'callback')
   assert.ok((found.get('untyped.ts') ?? []).includes(rule), 'untyped arrow')
+})
+
+await test('a callback’s parameters are its receiver’s to make readonly', async () => {
+  const found = await lintTyped()
+  const rule = `${prefix}prefer-readonly-parameter-types`
+  assert.ok(!(found.get('readonlyCallback.ts') ?? []).includes(rule))
+  assert.ok((found.get('mutableParameter.ts') ?? []).includes(rule))
 })
 
 await test('a declared boolean field needs a prefix, in types and classes', async () => {

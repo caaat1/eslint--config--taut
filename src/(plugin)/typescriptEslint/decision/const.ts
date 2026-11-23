@@ -118,6 +118,20 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       rule: `${prefix}explicit-function-return-type`,
     },
     {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(
+        readBaselineEntry('prefer-readonly-parameter-types'),
+        { ignoreInferredTypes: true }
+      ),
+      kind: 'relaxation',
+      lesson: 'a rule about declared types reaches only what the code declares',
+      reason:
+        'a callback’s parameters take their types from its receiver, such ' +
+        'as an array’s element or a library’s message; the callback cannot ' +
+        'declare them readonly, only the receiver can',
+      rule: `${prefix}prefer-readonly-parameter-types`,
+    },
+    {
       decided,
       entry: 'off',
       files: [...pluginTypescriptEslintFile],
