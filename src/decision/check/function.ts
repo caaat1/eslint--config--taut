@@ -4,8 +4,10 @@ import { ESLint, type Linter } from 'eslint'
 
 import type { ProjectBuildSubject } from '../../project/build/subject/type.ts'
 import { buildProjectConfig } from '../../project/config/build/function.ts'
+import type { RuleEntry } from '../../rule/entry/type.ts'
 import { compareRules } from '../../rules/compare/function.ts'
 import { readRules } from '../../rules/read/function.ts'
+import type { Rules } from '../../rules/type.ts'
 import type { Decision } from '../type.ts'
 
 import type { DecisionCheckOwned } from './owned/type.ts'
@@ -68,7 +70,7 @@ function without(
   }
 }
 
-function isOn(entry: Linter.RuleEntry | undefined): boolean {
+function isOn(entry: RuleEntry | undefined): boolean {
   const [severity] = Array.isArray(entry) ? entry : [entry]
   return severity !== undefined && severity !== 0 && severity !== 'off'
 }
@@ -76,8 +78,8 @@ function isOn(entry: Linter.RuleEntry | undefined): boolean {
 function findUnowned(
   decision: Decision,
   files: readonly string[],
-  withIt: readonly Linter.RulesRecord[],
-  withoutIt: readonly (Linter.RuleEntry | undefined)[]
+  withIt: readonly Rules[],
+  withoutIt: readonly (RuleEntry | undefined)[]
 ): DecisionCheckUnowned[] {
   if (decision.kind !== 'handover') {
     return []

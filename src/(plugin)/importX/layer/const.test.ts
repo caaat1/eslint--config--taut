@@ -4,10 +4,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import { ESLint, type Linter } from 'eslint'
+import { ESLint } from 'eslint'
 import plugin from 'eslint-plugin-import-x'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import type { Layer } from '../../../layer/type.ts'
@@ -26,7 +27,7 @@ function layersWith(importX: Layer): Layer[] {
   return [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer, importX]
 }
 
-function severity(entry: Linter.RuleEntry | undefined): unknown {
+function severity(entry: RuleEntry | undefined): unknown {
   return Array.isArray(entry) ? entry.at(0) : entry
 }
 

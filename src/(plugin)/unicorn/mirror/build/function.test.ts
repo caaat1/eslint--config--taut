@@ -28,9 +28,9 @@ const plugins = {
 
 async function readLanguageRules(
   language: string,
-  file: string,
-  rules: Linter.RulesRecord
+  file: string
 ): Promise<Linter.RulesRecord> {
+  const rules = buildPluginUnicornMirror({ language })
   const eslint = new ESLint({
     overrideConfig: [{ files: [`**/${file}`], language, plugins, rules }],
     overrideConfigFile: true,
@@ -50,7 +50,7 @@ await test('each mirrored rule has the entry unicorn gives it in code', async ()
   for (const [language, file] of Object.entries(fileByLanguage)) {
     const mirror = buildPluginUnicornMirror({ language })
     assert.ok(Object.keys(mirror).length > 0, `${language}: nothing mirrored`)
-    const mirrored = await readLanguageRules(language, file, mirror)
+    const mirrored = await readLanguageRules(language, file)
     const codePicked: Linter.RulesRecord = {}
     for (const rule of Object.keys(mirror)) {
       const entry = code[rule]

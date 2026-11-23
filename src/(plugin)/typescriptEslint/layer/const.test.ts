@@ -9,6 +9,7 @@ import plugin from '@typescript-eslint/eslint-plugin'
 import { ESLint, type Linter } from 'eslint'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
@@ -21,7 +22,7 @@ const prefix = '@typescript-eslint/'
 const layer = [coreLayer, pluginTypescriptEslintLayer]
 const config = buildProjectConfig({ decision: [], layer })
 
-function split(entry: Linter.RuleEntry | undefined): readonly unknown[] {
+function split(entry: RuleEntry | undefined): readonly unknown[] {
   if (entry === undefined) {
     return [0]
   }

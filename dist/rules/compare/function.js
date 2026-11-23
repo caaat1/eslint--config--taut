@@ -4,7 +4,7 @@ function normalize(entry) {
     if (entry === undefined) {
         return [0];
     }
-    const [level, ...options] = Array.isArray(entry) ? entry : [entry];
+    const [level, ...options] = typeof entry === 'object' ? entry : [entry];
     const severity = typeof level === 'string' ? severities[level] : level;
     return severity === 0 ? [0] : [severity, ...options];
 }

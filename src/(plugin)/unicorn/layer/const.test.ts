@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import { ESLint, type Linter } from 'eslint'
+import { ESLint } from 'eslint'
 import plugin from 'eslint-plugin-unicorn'
 
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
+import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
@@ -29,7 +30,7 @@ function isForCode(languages: readonly string[] | undefined): boolean {
   )
 }
 
-function severity(entry: Linter.RuleEntry | undefined): unknown {
+function severity(entry: RuleEntry | undefined): unknown {
   return Array.isArray(entry) ? entry.at(0) : entry
 }
 

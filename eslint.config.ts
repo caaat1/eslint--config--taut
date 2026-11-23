@@ -17,6 +17,7 @@ import { pluginPromiseLayer } from './src/(plugin)/promise/layer/const.ts'
 import { pluginRegexpLayer } from './src/(plugin)/regexp/layer/const.ts'
 import { pluginSecurityLayer } from './src/(plugin)/security/layer/const.ts'
 import { pluginStylisticLayer } from './src/(plugin)/stylistic/layer/const.ts'
+import { pluginTypescriptEslintFile } from './src/(plugin)/typescriptEslint/file/const.ts'
 import { pluginTypescriptEslintLayer } from './src/(plugin)/typescriptEslint/layer/const.ts'
 import { pluginUnicornBaseline } from './src/(plugin)/unicorn/baseline/const.ts'
 import { pluginUnicornLayer } from './src/(plugin)/unicorn/layer/const.ts'
@@ -31,6 +32,28 @@ const sideEffectEntry = pluginUnicornBaseline.rules?.[ruleSideEffect]
 if (sideEffectEntry === undefined) {
   throw new Error(`${ruleSideEffect}: not in the unicorn baseline`)
 }
+const ruleReadonly = '@typescript-eslint/prefer-readonly-parameter-types'
+const readonlyRecord = pluginTypescriptEslintLayer.decision.find(
+  (decision) => decision.rule === ruleReadonly
+)
+if (readonlyRecord?.kind !== 'relaxation') {
+  throw new Error(`${ruleReadonly}: no relaxation in the TypeScript layer`)
+}
+const eslintTypeMutable = [
+  'Config',
+  'ESLint',
+  'LintMessage',
+  'LintResult',
+  'Options',
+  'Plugin',
+  'RuleContext',
+  'RuleEntry',
+  'RuleModule',
+  'RuleSeverity',
+  'RulesRecord',
+  'Severity',
+  'SourceCode',
+]
 
 const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
   decided: '2026-11-23',
@@ -63,6 +86,21 @@ export const taut: Project = buildProject({
         'project’s config from the suite’s layers; the name is ESLint’s, ' +
         'not a const.ts',
       rule: ruleSideEffect,
+    },
+    {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(readonlyRecord.entry, {
+        allow: [
+          { from: 'package', name: eslintTypeMutable, package: 'eslint' },
+        ],
+      }),
+      files: [...pluginTypescriptEslintFile],
+      kind: 'relaxation',
+      lesson: 'readonly can reach only as deep as the types the code owns',
+      reason:
+        'ESLint’s own types are mutable, and taut passes them where ESLint ' +
+        'expects them mutable, so they cannot be wrapped',
+      rule: ruleReadonly,
     },
   ],
   layer: [

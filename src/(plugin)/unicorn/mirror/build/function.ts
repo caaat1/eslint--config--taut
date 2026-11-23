@@ -11,7 +11,7 @@ const prefix = 'unicorn/'
 const languageCode = 'js/js'
 
 function isForCode(
-  files: Linter.Config['files'] | readonly string[] | undefined
+  files: readonly (string | readonly string[])[] | undefined
 ): boolean {
   return (
     files === undefined ||

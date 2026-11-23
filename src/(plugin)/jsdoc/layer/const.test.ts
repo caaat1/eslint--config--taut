@@ -8,6 +8,7 @@ import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-jsdoc'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
@@ -174,7 +175,7 @@ async function lintProject(
   )
 }
 
-function readSeverity(entry: Linter.RuleEntry | undefined): unknown {
+function readSeverity(entry: RuleEntry | undefined): unknown {
   return Array.isArray(entry) ? entry.at(0) : entry
 }
 
