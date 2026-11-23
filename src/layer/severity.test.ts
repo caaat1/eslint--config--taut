@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 
 import type { Linter } from 'eslint'
 
+import { buildEnvironmentNodeLayer } from '../(environment)/node/layer/build/function.ts'
 import { buildPluginImportXLayer } from '../(plugin)/importX/layer/build/function.ts'
 import type { PluginImportXOrderVariant } from '../(plugin)/importX/order/variant/type.ts'
 import { coreLayer } from '../core/layer/const.ts'
@@ -82,13 +83,13 @@ test('each plugin folder holds exactly one layer', async () => {
 test('every rule of every layer is off or at error', async () => {
   const layers: [string, Layer][] = [
     ['core', coreLayer],
+    ['environment node', buildEnvironmentNodeLayer({ engines: '>=0.0.0' })],
     ...[...(await readPluginLayer())].flatMap(([name, found]) =>
       found.map((layer): [string, Layer] => [name, layer])
     ),
-    ...Object.entries(importOrderLayer).map(([variant, layer]): [
-      string,
-      Layer,
-    ] => [`importX ${variant}`, layer]),
+    ...Object.entries(importOrderLayer).map(
+      ([variant, layer]): [string, Layer] => [`importX ${variant}`, layer]
+    ),
   ]
   assert.deepEqual(
     layers.flatMap(([name, layer]) => listBelowError(name, layer)),

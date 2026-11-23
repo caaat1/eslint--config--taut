@@ -1,0 +1,15 @@
+import { fileCode } from "../../../(file)/code/const.js";
+export const environmentNodeDecision = [
+    {
+        decided: '2026-11-23',
+        entry: 'off',
+        files: [...fileCode],
+        kind: 'relaxation',
+        lesson: 'an environment rule is decided where the environment is: the same ' +
+            'import is a bug in a browser and the only way in Node',
+        reason: 'Node’s own modules are the platform a Node project runs on; a file, ' +
+            'a path or a socket has no other way in, and the rule keeps them out ' +
+            'of code bound for a browser',
+        rule: 'import-x/no-nodejs-modules',
+    },
+];
