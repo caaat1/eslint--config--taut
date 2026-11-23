@@ -181,6 +181,30 @@ await test('a test may write to a path it built, source may not', async () => {
   assert.deepEqual(found, { 'write.js': true, 'write.test.js': false })
 })
 
+await test('a test may index by its own keys, source may not', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const code = 'export function pick(table, key) {\n  return table[key]\n}\n'
+  const found = Object.fromEntries(
+    await Promise.all(
+      ['pick.js', 'pick.test.js'].map(
+        async (name): Promise<[string, boolean]> => {
+          const [result] = await eslint.lintText(code, { filePath: name })
+          return [
+            name,
+            (result?.messages ?? []).some(
+              ({ ruleId }) => ruleId === 'security/detect-object-injection'
+            ),
+          ]
+        }
+      )
+    )
+  )
+  assert.deepEqual(found, { 'pick.js': true, 'pick.test.js': false })
+})
+
 await test('a test may import a devDependency, source may not', async () => {
   const eslint = new ESLint({
     overrideConfig: config,

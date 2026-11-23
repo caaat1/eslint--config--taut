@@ -102,6 +102,19 @@ export const taut: Project = buildProject({
         'expects them mutable, so they cannot be wrapped',
       rule: ruleReadonly,
     },
+    {
+      decided: '2026-11-23',
+      entry: 'off',
+      files: [...fileCode],
+      kind: 'relaxation',
+      lesson:
+        'a guard against untrusted keys has nothing to guard where every key ' +
+        'is the code’s own',
+      reason:
+        'taut reads ESLint configs and its own constants, keyed by rule ' +
+        'names and indexes, and takes no outside input',
+      rule: 'security/detect-object-injection',
+    },
   ],
   layer: [
     coreLayer,

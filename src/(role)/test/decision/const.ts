@@ -24,6 +24,10 @@ const lineHoldingString = `(?=.*['"${backtick}])`
 const patternStringLine =
   `^${lineNotComment}${lineHoldingString}` + `.{0,${String(widthStringLine)}}$`
 
+const lessonInputOwn =
+  'a guard against untrusted input guards nothing where every input is the ' +
+  'test’s own'
+
 const numberLiteral = {
   lesson:
     'a number is magic where its meaning hides; in a test the number is the ' +
@@ -101,14 +105,23 @@ export const roleTestDecision: readonly Decision[] = [
     entry: 'off',
     files: [...fileCodeTest],
     kind: 'relaxation',
-    lesson:
-      'a guard against untrusted input guards nothing where every input is ' +
-      'the test’s own',
+    lesson: lessonInputOwn,
     reason:
       'a test reads and writes inside the temporary directory it has just ' +
       'made, under names from its own samples; the rule guards against a ' +
       'path an attacker could steer, and a test takes no outside input',
     rule: 'security/detect-non-literal-fs-filename',
+  },
+  {
+    decided,
+    entry: 'off',
+    files: [...fileCodeTest],
+    kind: 'relaxation',
+    lesson: lessonInputOwn,
+    reason:
+      'a test indexes its own samples and results by keys it wrote, and ' +
+      'takes no outside input',
+    rule: 'security/detect-object-injection',
   },
   {
     decided,
