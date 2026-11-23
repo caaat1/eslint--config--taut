@@ -2,6 +2,7 @@ import type { Linter } from 'eslint'
 
 import { buildFileCodeTest } from '../../../(file)/(code)/test/build/function.ts'
 import { fileCodeTest } from '../../../(file)/(code)/test/const.ts'
+import { pluginImportXBaseline } from '../../../(plugin)/importX/baseline/const.ts'
 import { pluginPrettierOption } from '../../../(plugin)/prettier/option/const.ts'
 import { pluginStylisticBaseline } from '../../../(plugin)/stylistic/baseline/const.ts'
 import { pluginStylisticMaxLenIgnorePattern } from '../../../(plugin)/stylistic/max/len/ignore/pattern/const.ts'
@@ -12,6 +13,7 @@ import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 
 const decided = '2026-11-23'
 const ruleCondition = '@typescript-eslint/no-unnecessary-condition'
+const ruleExtraneous = 'import-x/no-extraneous-dependencies'
 const ruleMaxLen = '@stylistic/max-len'
 const widthLine = String(pluginPrettierOption.printWidth)
 const widthStringLine = 120
@@ -83,5 +85,20 @@ export const roleTestDecision: readonly Decision[] = [
       'made, under names from its own samples; the rule guards against a ' +
       'path an attacker could steer, and a test takes no outside input',
     rule: 'security/detect-non-literal-fs-filename',
+  },
+  {
+    decided,
+    entry: extendRuleEntry(readEntry(pluginImportXBaseline, ruleExtraneous), {
+      devDependencies: true,
+    }),
+    files: [...fileCodeTest],
+    kind: 'relaxation',
+    lesson:
+      'a dependency rule asks who will run the file; for a test, that is ' +
+      'the developer',
+    reason:
+      'tests run only where the package is developed, so its ' +
+      'devDependencies are installed, and a test is never shipped',
+    rule: ruleExtraneous,
   },
 ]

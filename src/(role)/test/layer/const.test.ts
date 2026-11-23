@@ -181,6 +181,32 @@ await test('a test may write to a path it built, source may not', async () => {
   assert.deepEqual(found, { 'write.js': true, 'write.test.js': false })
 })
 
+await test('a test may import a devDependency, source may not', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const code = "import { ESLint } from 'eslint'\n\nexport const tool = ESLint\n"
+  const found = Object.fromEntries(
+    await Promise.all(
+      ['probe.js', 'probe.test.js'].map(
+        async (name): Promise<[string, boolean]> => {
+          const [result] = await eslint.lintText(code, {
+            filePath: path.join(process.cwd(), 'src', name),
+          })
+          return [
+            name,
+            (result?.messages ?? []).some(
+              ({ ruleId }) => ruleId === 'import-x/no-extraneous-dependencies'
+            ),
+          ]
+        }
+      )
+    )
+  )
+  assert.deepEqual(found, { 'probe.js': true, 'probe.test.js': false })
+})
+
 await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({
