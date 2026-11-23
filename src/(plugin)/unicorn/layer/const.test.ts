@@ -29,7 +29,7 @@ function forCode(languages: readonly string[] | undefined): boolean {
 }
 
 function severity(entry: Linter.RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry[0] : entry
+  return Array.isArray(entry) ? entry.at(0) : entry
 }
 
 test('the layer holds every live unicorn rule for code, and no other', () => {
@@ -93,12 +93,9 @@ test('the two relaxations take effect in code', async () => {
     '  return size\n' +
     '}\n'
   const [result] = await eslint.lintText(code, { filePath: 'a.js' })
-  const found = (result?.messages ?? []).map(({ ruleId }) => ruleId)
-  assert.ok(!found.includes('no-undefined'), 'no-undefined still on')
-  assert.ok(
-    !found.includes(`${prefix}prefer-ternary`),
-    'prefer-ternary still on'
-  )
+  const found = new Set((result?.messages ?? []).map(({ ruleId }) => ruleId))
+  assert.ok(!found.has('no-undefined'), 'no-undefined still on')
+  assert.ok(!found.has(`${prefix}prefer-ternary`), 'prefer-ternary still on')
 })
 
 test('negated groups expand even when no negation is saved', async () => {

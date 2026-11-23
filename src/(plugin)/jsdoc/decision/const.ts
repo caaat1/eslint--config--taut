@@ -117,16 +117,14 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'code',
       rule: `${prefix}check-examples`,
     },
-    ...['require-param-type', 'require-returns-type'].map(
-      (rule): Decision => ({
-        ...typeInCode,
-        decided,
-        entry: 'off',
-        files: [...pluginTypescriptEslintFile],
-        kind: 'relaxation',
-        rule: `${prefix}${rule}`,
-      })
-    ),
+    ...['require-param-type', 'require-returns-type'].map((rule): Decision => ({
+      ...typeInCode,
+      decided,
+      entry: 'off',
+      files: [...pluginTypescriptEslintFile],
+      kind: 'relaxation',
+      rule: `${prefix}${rule}`,
+    })),
     {
       decided,
       entry: 'off',
@@ -244,9 +242,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         { tags: { property: 'always', template: 'always' } }
       ),
       kind: 'relaxation',
-      lesson:
-        'a separator belongs only where there is something to ' +
-        'separate',
+      lesson: 'a separator belongs only where there is something to separate',
       reason:
         'a hyphen separates a name from its text; on tags without a name ' +
         'it starts the text instead, which match-description rejects and ' +

@@ -48,7 +48,7 @@ async function rulesFor(file: string): Promise<Linter.RulesRecord> {
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  return readRules(eslint, file)
+  return await readRules(eslint, file)
 }
 
 test('the layer holds every live typescript-eslint rule, and no other', () => {
@@ -78,8 +78,8 @@ test('for TS files each replaced core rule is off, its replacement on', async ()
     ),
   ]
   for (const [from, to] of handedOver) {
-    assert.equal(split(rules[from ?? ''])[0], 0, `${String(from)} still on`)
-    assert.equal(split(rules[to ?? ''])[0], 2, `${String(to)} not on`)
+    assert.equal(split(rules[from ?? '']).at(0), 0, `${String(from)} still on`)
+    assert.equal(split(rules[to ?? '']).at(0), 2, `${String(to)} not on`)
   }
 })
 
@@ -156,9 +156,9 @@ async function lintTyped(): Promise<Map<string, string[]>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-typed-'))
   await Promise.all([
     writeFile(path.join(cwd, 'tsconfig.json'), JSON.stringify(tsconfig)),
-    ...Object.entries(sources).map(async ([file, code]) =>
-      writeFile(path.join(cwd, file), code)
-    ),
+    ...Object.entries(sources).map(async ([file, code]) => {
+      await writeFile(path.join(cwd, file), code)
+    }),
   ])
   const eslint = new ESLint({
     cwd,

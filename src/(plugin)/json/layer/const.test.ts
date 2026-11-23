@@ -37,7 +37,7 @@ const file = [
   'package.json',
   'tsconfig.json',
 ]
-const languageJson = new Set(['json/json', 'json/jsonc', 'json/json5'])
+const languageJson = new Set(['json/json', 'json/json5', 'json/jsonc'])
 
 const formattedSample: Readonly<Record<string, string>> = {
   'data.json': '{"alpha": 1, "beta": {"gamma": [1, 2], "zeta": true}}\n',
@@ -88,9 +88,9 @@ async function lintJson(
 ): Promise<Record<string, string[]>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-json-'))
   await Promise.all(
-    Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    )
+    Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    })
   )
   const eslint = new ESLint({
     cwd,
@@ -101,11 +101,9 @@ async function lintJson(
   return Object.fromEntries(
     results.map(({ filePath, messages }) => [
       path.basename(filePath),
-      [
-        ...new Set(
-          messages.map(({ ruleId }) => ruleId ?? 'Parsing')
-        ),
-      ].toSorted((left, right) => left.localeCompare(right)),
+      [...new Set(messages.map(({ ruleId }) => ruleId ?? 'Parsing'))].toSorted(
+        (left, right) => left.localeCompare(right)
+      ),
     ])
   )
 }

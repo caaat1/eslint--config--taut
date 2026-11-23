@@ -35,7 +35,7 @@ async function readLanguageRules(
     overrideConfig: [{ files: [`**/${file}`], language, plugins, rules }],
     overrideConfigFile: true,
   })
-  return readRules(eslint, file)
+  return await readRules(eslint, file)
 }
 
 test('each mirrored rule has the entry unicorn gives it in code', async () => {

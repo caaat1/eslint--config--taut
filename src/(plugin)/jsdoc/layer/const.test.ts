@@ -156,9 +156,9 @@ async function lintProject(
       })
     ),
     writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
-    ...Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    ),
+    ...Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    }),
   ])
   const eslint = new ESLint({
     cwd,
@@ -175,7 +175,7 @@ async function lintProject(
 }
 
 function readSeverity(entry: Linter.RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry[0] : entry
+  return Array.isArray(entry) ? entry.at(0) : entry
 }
 
 function readParserName(entry: Linter.Config | undefined): unknown {

@@ -1,5 +1,5 @@
 import type { ESLint } from 'eslint';
-import type { Decision } from '../../../decision/type.ts';
+import type { Decision } from '../../type.ts';
 import type { Layer } from '../../../layer/type.ts';
 export type DecisionCheckSubject = {
     readonly actual: ESLint.Options;

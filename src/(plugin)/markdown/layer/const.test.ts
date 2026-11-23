@@ -82,9 +82,9 @@ async function lintMarkdown(
 ): Promise<Record<string, string[]>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-markdown-'))
   await Promise.all(
-    Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    )
+    Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    })
   )
   const eslint = new ESLint({
     cwd,

@@ -81,9 +81,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
   ],
 }
 
-export const pluginMarkdownDecision: readonly Decision[] = Object.values(
-  byKind
-)
+export const pluginMarkdownDecision: readonly Decision[] = Object.values(byKind)
   .flat()
   .map((decision) => ({
     ...decision,

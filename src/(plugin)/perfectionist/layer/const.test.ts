@@ -167,8 +167,7 @@ const misordered: Readonly<
     owner: [`${prefix}sort-intersection-types`],
   },
   'interfaceKinds.ts': {
-    code:
-      'export interface Holder {\n  read(): number\n  readonly size: number\n}\n',
+    code: 'export interface Holder {\n  read(): number\n  readonly size: number\n}\n',
     owner: ['@typescript-eslint/member-ordering'],
   },
   'literal.ts': {
@@ -220,9 +219,9 @@ async function lintSorting(
       })
     ),
     writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
-    ...Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    ),
+    ...Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    }),
   ])
   const eslint = new ESLint({
     cwd,

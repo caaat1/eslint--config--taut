@@ -4,7 +4,7 @@ import { pluginStylisticBaseline } from "../baseline/const.js";
 import { pluginStylisticPrettierRule } from "../prettier/rule/const.js";
 const decided = '2026-11-22';
 const prefix = '@stylistic/';
-const modulePath = String.raw `'[^']+'`;
+const modulePath = "'[^']+'";
 const patternModulePath = [
     String.raw `^\s*(?:import|export)\b.*\bfrom ${modulePath}$`,
     String.raw `^\s*\} from ${modulePath}$`,

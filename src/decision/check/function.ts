@@ -19,7 +19,9 @@ async function readEach(
   files: readonly string[]
 ): Promise<Linter.RulesRecord[]> {
   const eslint = new ESLint(options)
-  return Promise.all(files.map(async (file) => readRules(eslint, file)))
+  return await Promise.all(
+    files.map(async (file) => await readRules(eslint, file))
+  )
 }
 
 function expect(cwd: string, declared: ProjectBuildSubject): ESLint.Options {
@@ -48,7 +50,7 @@ async function readRuleEach(
     ),
     overrideConfigFile: true,
   })
-  return Promise.all(
+  return await Promise.all(
     files.map(async (file) => (await readRules(eslint, file))[rule])
   )
 }
@@ -128,8 +130,14 @@ export async function checkDecision(
   ]
   const every = owned.map(({ decision }) => decision)
   const rest = await Promise.all(
-    every.map(async (decision) =>
-      readRuleEach(cwd, without(subject, decision), files, decision.rule)
+    every.map(
+      async (decision) =>
+        await readRuleEach(
+          cwd,
+          without(subject, decision),
+          files,
+          decision.rule
+        )
     )
   )
   return {

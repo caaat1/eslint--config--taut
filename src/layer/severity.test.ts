@@ -41,7 +41,7 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
   const modules = await Promise.all(
     folders.map(
       async (name): Promise<unknown> =>
-        import(
+        await import(
           pathToFileURL(path.join(pluginRoot, name, 'layer', 'const.ts')).href
         )
     )
@@ -59,7 +59,7 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
 }
 
 function readSeverity(entry: Linter.RuleEntry): unknown {
-  return Array.isArray(entry) ? entry[0] : entry
+  return Array.isArray(entry) ? entry.at(0) : entry
 }
 
 function listBelowError(name: string, layer: Layer): string[] {

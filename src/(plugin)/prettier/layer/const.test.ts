@@ -41,9 +41,9 @@ async function lintPrettier(
       })
     ),
     writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
-    ...Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    ),
+    ...Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    }),
   ])
   const eslint = new ESLint({
     cwd,

@@ -27,7 +27,7 @@ function layersWith(importX: Layer): Layer[] {
 }
 
 function severity(entry: Linter.RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry[0] : entry
+  return Array.isArray(entry) ? entry.at(0) : entry
 }
 
 test('the layer holds every live import-x rule, and no other', () => {
@@ -108,15 +108,15 @@ test('the three relaxations take effect in code', async () => {
     overrideConfigFile: true,
   })
   const results = await eslint.lintFiles(['src/**/*.js'])
-  const found = results.flatMap(({ messages }) =>
-    messages.map(({ ruleId }) => ruleId)
+  const found = new Set(
+    results.flatMap(({ messages }) => messages.map(({ ruleId }) => ruleId))
   )
   for (const rule of [
     'no-internal-modules',
     'no-named-export',
     'prefer-default-export',
   ]) {
-    assert.ok(!found.includes(`${prefix}${rule}`), `${rule} still on`)
+    assert.ok(!found.has(`${prefix}${rule}`), `${rule} still on`)
   }
 })
 

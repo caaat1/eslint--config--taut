@@ -6,7 +6,7 @@ export function parseProjectDisable(comment) {
         return undefined;
     }
     return {
-        reason: directive.justification.replaceAll(/\s+/gu, ' '),
+        reason: directive.justification.replaceAll(/\s+/gv, ' '),
         rule: Object.keys(parser.parseListConfig(directive.value)),
     };
 }

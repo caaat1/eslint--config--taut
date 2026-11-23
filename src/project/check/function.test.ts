@@ -97,5 +97,5 @@ test('only the project’s own decisions can be stale', async () => {
 
 test('a config without the named export is refused', async () => {
   const root = await makeProject('export default []\n')
-  await assert.rejects(checkProject(root), /exports no `taut`/u)
+  await assert.rejects(checkProject(root), /exports no `taut`/v)
 })

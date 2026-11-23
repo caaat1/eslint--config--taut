@@ -66,8 +66,7 @@ const formattedSample: Readonly<Record<string, string>> = {
     '/**\n * Repeats a label once more.\n */\n' +
     'export function twice(label: string): string {\n' +
     '  return `${label}${label}`\n}\n',
-  'longImport.ts':
-    `import { someName } from '${far}/const.ts'\n\nexport { someName }\n`,
+  'longImport.ts': `import { someName } from '${far}/const.ts'\n\nexport { someName }\n`,
   'members.ts':
     'export class Holder {\n  public size = 1\n\n  public count = 2\n\n' +
     '  public read(): number {\n    return this.size + this.count\n  }\n}\n',
@@ -97,8 +96,7 @@ const misplaced: Readonly<
     owner: [`${prefix}max-len`],
   },
   'membersTogether.ts': {
-    code:
-      'export class Holder {\n  public size = 1\n  public count = 2\n}\n',
+    code: 'export class Holder {\n  public size = 1\n  public count = 2\n}\n',
     owner: [`${prefix}lines-between-class-members`],
   },
   'plainTemplate.ts': {
@@ -128,9 +126,9 @@ async function lintFormatting(
       })
     ),
     writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
-    ...Object.entries(files).map(async ([name, text]) =>
-      writeFile(path.join(cwd, name), text)
-    ),
+    ...Object.entries(files).map(async ([name, text]) => {
+      await writeFile(path.join(cwd, name), text)
+    }),
   ])
   const eslint = new ESLint({
     cwd,
@@ -193,8 +191,7 @@ test('tripwire: the hand-overs still follow eslint-config-prettier', () => {
     Object.entries(plugin.rules)
       .filter(
         ([, rule]) =>
-          rule.meta?.deprecated === undefined ||
-          rule.meta.deprecated === false
+          rule.meta?.deprecated === undefined || rule.meta.deprecated === false
       )
       .map(([name]) => name)
   )

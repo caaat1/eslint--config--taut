@@ -9,14 +9,14 @@ async function walk(root, directory) {
         .filter((entry) => !skipped.has(entry.name))
         .map(async (entry) => {
         const relative = path.posix.join(directory, entry.name);
-        return entry.isDirectory() ? walk(root, relative) : [relative];
+        return entry.isDirectory() ? await walk(root, relative) : [relative];
     }));
     return nested.flat();
 }
 export async function listProjectFile(eslint, root) {
     const files = await walk(root, '');
-    const ignored = await Promise.all(files.map(async (file) => eslint.isPathIgnored(path.join(root, file))));
+    const ignored = await Promise.all(files.map(async (file) => await eslint.isPathIgnored(path.join(root, file))));
     return files
-        .filter((_file, index) => ignored[index] === false)
+        .filter((_file, index) => !(ignored[index] ?? true))
         .toSorted((left, right) => left.localeCompare(right));
 }

@@ -40,14 +40,15 @@ async function lintPattern(pattern: string): Promise<readonly string[]> {
     `export const pattern = ${pattern}\n`,
     { filePath: 'a.js' }
   )
-  return (result?.messages ?? []).map(({ message, ruleId }) => ruleId ?? message)
+  return (result?.messages ?? []).map(
+    ({ message, ruleId }) => ruleId ?? message
+  )
 }
 
 test('the layer holds every live regexp rule, and no other', () => {
   const live = Object.entries(plugin.rules)
     .filter(
-      ([, rule]) =>
-        rule.meta.deprecated === undefined || rule.meta.deprecated === false
+      ([, rule]) => rule.meta.deprecated === undefined || !rule.meta.deprecated
     )
     .map(([name]) => `${prefix}${name}`)
     .toSorted((left, right) => left.localeCompare(right))
@@ -77,14 +78,14 @@ test('prefer-range’s relaxation takes effect: only obscure runs pass', async (
 
 test('the escape conventions agree with unicorn’s', async () => {
   assert.deepEqual(await lintPattern(String.raw`/\u{A9}\u{1F60A}/v`), [])
-  assert.deepEqual(
-    (await lintPattern(String.raw`/\xA9/v`)).toSorted(),
-    [`${prefix}hexadecimal-escape`, 'unicorn/prefer-unicode-code-point-escapes']
-  )
-  assert.deepEqual(
-    (await lintPattern(String.raw`/\u{1f60a}/v`)).toSorted(),
-    [`${prefix}letter-case`, 'unicorn/escape-case']
-  )
+  assert.deepEqual((await lintPattern(String.raw`/\xA9/v`)).toSorted(), [
+    `${prefix}hexadecimal-escape`,
+    'unicorn/prefer-unicode-code-point-escapes',
+  ])
+  assert.deepEqual((await lintPattern(String.raw`/\u{1f60a}/v`)).toSorted(), [
+    `${prefix}letter-case`,
+    'unicorn/escape-case',
+  ])
 })
 
 test('typed linting runs with every option valid', async () => {
@@ -101,8 +102,7 @@ test('typed linting runs with every option valid', async () => {
     writeFile(
       path.join(cwd, 'clean.ts'),
       'export function isDigit(text: string): boolean {\n' +
-        String.raw`  return /^\d$/v.test(text)` +
-        '\n}\n'
+        `${String.raw`  return /^\d$/v.test(text)`}\n}\n`
     ),
   ])
   const eslint = new ESLint({

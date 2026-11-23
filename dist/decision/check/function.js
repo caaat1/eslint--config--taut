@@ -5,7 +5,7 @@ import { compareRules } from "../../rules/compare/function.js";
 import { readRules } from "../../rules/read/function.js";
 async function readEach(options, files) {
     const eslint = new ESLint(options);
-    return Promise.all(files.map(async (file) => readRules(eslint, file)));
+    return await Promise.all(files.map(async (file) => await readRules(eslint, file)));
 }
 function expect(cwd, declared) {
     return {
@@ -24,7 +24,7 @@ async function readRuleEach(cwd, declared, files, rule) {
         overrideConfig: buildProjectConfig(declared).map((config) => keepRule(config, rule)),
         overrideConfigFile: true,
     });
-    return Promise.all(files.map(async (file) => (await readRules(eslint, file))[rule]));
+    return await Promise.all(files.map(async (file) => (await readRules(eslint, file))[rule]));
 }
 function without({ decision, layer }, removed) {
     return {
@@ -73,7 +73,7 @@ export async function checkDecision(subject) {
         })),
     ];
     const every = owned.map(({ decision }) => decision);
-    const rest = await Promise.all(every.map(async (decision) => readRuleEach(cwd, without(subject, decision), files, decision.rule)));
+    const rest = await Promise.all(every.map(async (decision) => await readRuleEach(cwd, without(subject, decision), files, decision.rule)));
     return {
         stale: every.filter((decision, index) => isDeepStrictEqual(rest[index], expected.map((rules) => rules[decision.rule])) && !isSuperseded(owned, index)),
         undecided,

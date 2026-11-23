@@ -105,10 +105,7 @@ const atStrictest = {
         'error',
         { ignorePartial: false, ignoreSticky: false, report: 'potential' },
     ],
-    'no-unused-capturing-group': [
-        'error',
-        { allowNamed: false, fixable: false },
-    ],
+    'no-unused-capturing-group': ['error', { allowNamed: false, fixable: false }],
     'no-useless-character-class': ['error', { ignores: [] }],
     'no-useless-flag': ['error', { ignore: [], strictTypes: true }],
     'no-useless-non-capturing-group': ['error', { allowTop: 'never' }],

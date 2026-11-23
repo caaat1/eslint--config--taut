@@ -33,7 +33,7 @@ const toolConsole: DecisionRelaxation = {
 }
 
 async function makeCwd(): Promise<string> {
-  return mkdtemp(path.join(tmpdir(), 'taut-check-'))
+  return await mkdtemp(path.join(tmpdir(), 'taut-check-'))
 }
 
 function configured(
@@ -140,7 +140,7 @@ test('a record whose files match none checked is stale', async () => {
   assert.deepEqual(stale, [elsewhere])
 })
 
-function maxParams(max: number): DecisionMeasure {
+function maxParameters(max: number): DecisionMeasure {
   return {
     decided: '2026-11-17',
     kind: 'measure',
@@ -152,8 +152,8 @@ function maxParams(max: number): DecisionMeasure {
 
 test('a record a later layer decides again is superseded, not stale', async () => {
   const cwd = await makeCwd()
-  const first = maxParams(2)
-  const second = maxParams(3)
+  const first = maxParameters(2)
+  const second = maxParameters(3)
   const layers = [
     { ...layer, decision: [first] },
     { baseline: [], decision: [second] },
@@ -179,8 +179,8 @@ test('a record a later layer decides again is superseded, not stale', async () =
 
 test('within one layer, a record decided again is stale', async () => {
   const cwd = await makeCwd()
-  const first = maxParams(2)
-  const second = maxParams(3)
+  const first = maxParameters(2)
+  const second = maxParameters(3)
   const { stale } = await checkDecision({
     actual: configured(
       [

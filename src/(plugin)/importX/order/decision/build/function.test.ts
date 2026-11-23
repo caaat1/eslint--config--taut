@@ -43,22 +43,18 @@ const samples: Readonly<
 > = {
   byName: {
     bad:
-      head +
-      "import { readRules } from '../rules.js'\n" +
+      `${head}import { readRules } from '../rules.js'\n` +
       "import { buildConfig } from '../config.js'\n",
     good:
-      head +
-      "import { buildConfig } from '../config.js'\n" +
+      `${head}import { buildConfig } from '../config.js'\n` +
       "import { readRules } from '../rules.js'\n",
   },
   groups: {
     bad:
       "import { readRules } from '../rules.js'\n" +
-      head +
-      "import { local } from './local.js'\n",
+      `${head}import { local } from './local.js'\n`,
     good:
-      head +
-      "import { readRules } from '../rules.js'\n" +
+      `${head}import { readRules } from '../rules.js'\n` +
       "import { buildConfig } from '../config.js'\n\n" +
       "import { local } from './local.js'\n",
   },
@@ -71,12 +67,10 @@ const samples: Readonly<
   },
   typesApart: {
     bad:
-      head +
-      "import type { Decision } from '../type.js'\n" +
+      `${head}import type { Decision } from '../type.js'\n` +
       "import { buildConfig } from '../config.js'\n",
     good:
-      head +
-      "import { buildConfig } from '../config.js'\n\n" +
+      `${head}import { buildConfig } from '../config.js'\n\n` +
       "import type { Decision } from '../type.js'\n" +
       "import type { Local } from './local.js'\n",
   },

@@ -207,8 +207,7 @@ const byKind = {
             decided,
             entry: extendRuleEntry(readBaselineEntry('require-hyphen-before-param-description'), { tags: { property: 'always', template: 'always' } }),
             kind: 'relaxation',
-            lesson: 'a separator belongs only where there is something to ' +
-                'separate',
+            lesson: 'a separator belongs only where there is something to separate',
             reason: 'a hyphen separates a name from its text; on tags without a name ' +
                 'it starts the text instead, which match-description rejects and ' +
                 'example code cannot hold',
