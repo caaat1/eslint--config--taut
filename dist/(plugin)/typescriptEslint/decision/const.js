@@ -81,6 +81,17 @@ const byKind = {
     ],
     relaxation: [
         {
+            decided: '2026-11-23',
+            entry: extendRuleEntry(readBaselineEntry('explicit-function-return-type'), { allowTypedFunctionExpressions: true }),
+            kind: 'relaxation',
+            lesson: 'a type stated twice can drift; state it where it is decided',
+            reason: 'a callback’s type is set where it is passed, and ' +
+                'isolatedDeclarations already makes every exported function state ' +
+                'its return type; a return type on each callback would restate the ' +
+                'receiver’s',
+            rule: `${prefix}explicit-function-return-type`,
+        },
+        {
             decided,
             entry: 'off',
             files: [...pluginTypescriptEslintFile],

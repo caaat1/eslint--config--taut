@@ -36,7 +36,7 @@ export async function listProjectDisable({
         rules: { [ruleId]: 'error' },
       },
     ],
-    ruleFilter: (rule) => rule.ruleId === ruleId,
+    ruleFilter: (rule): boolean => rule.ruleId === ruleId,
   })
   const results = await eslint.lintFiles(
     files.map((file) => path.join(cwd, file))

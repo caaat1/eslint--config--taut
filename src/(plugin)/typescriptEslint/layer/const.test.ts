@@ -129,7 +129,13 @@ const sources = {
   'booleanPrefixed.ts':
     'export type Options = {\n  readonly isHidden: boolean\n}\n' +
     'export class Box {\n  public isOpen = false\n}\n',
+  'callback.ts':
+    'export function doubled(values: readonly number[]): number[] {\n' +
+    '  return values.map((value) => value * 2)\n}\n',
   'clean.ts': "export const answer = 'yes'\n",
+  'untyped.ts':
+    'const twice = (value: number) => value * 2\n' +
+    'export const four: number = twice(2)\n',
   'index.ts':
     "const label: Record<string, string> = { key: 'value' }\n" +
     "export const found = label['key']\n",
@@ -202,6 +208,13 @@ await test('typed linting runs, every option valid, each hand-over holds', async
     'a switch over a string without a default passes'
   )
   assert.ok(!inPlain.includes('default-case'), 'default-case still runs')
+})
+
+await test('a callback takes its return type from where it is passed', async () => {
+  const found = await lintTyped()
+  const rule = `${prefix}explicit-function-return-type`
+  assert.ok(!(found.get('callback.ts') ?? []).includes(rule), 'callback')
+  assert.ok((found.get('untyped.ts') ?? []).includes(rule), 'untyped arrow')
 })
 
 await test('a declared boolean field needs a prefix, in types and classes', async () => {

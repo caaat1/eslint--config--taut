@@ -4,7 +4,7 @@ import { parseProjectDisable } from '../parse/function.ts'
 
 export const projectDisableRule: Rule.RuleModule = {
   create: (context) => ({
-    Program() {
+    Program(): void {
       for (const comment of context.sourceCode.getAllComments()) {
         const parsed = parseProjectDisable(comment.value)
         if (parsed !== undefined && comment.loc) {
