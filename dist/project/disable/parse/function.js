@@ -1,6 +1,6 @@
 import { ConfigCommentParser } from '@eslint/plugin-kit';
-const parser = new ConfigCommentParser();
 export function parseProjectDisable(comment) {
+    const parser = new ConfigCommentParser();
     const directive = parser.parseDirective(comment);
     if (directive?.label !== 'eslint-disable-next-line') {
         return undefined;

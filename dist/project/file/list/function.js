@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
-const skipped = new Set(['.git', 'node_modules']);
 async function walk(root, directory) {
+    const skipped = new Set(['.git', 'node_modules']);
     const entries = await readdir(path.join(root, directory), {
         withFileTypes: true,
     });

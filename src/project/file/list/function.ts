@@ -3,9 +3,8 @@ import path from 'node:path'
 
 import type { ESLint } from 'eslint'
 
-const skipped = new Set(['.git', 'node_modules'])
-
 async function walk(root: string, directory: string): Promise<string[]> {
+  const skipped = new Set(['.git', 'node_modules'])
   const entries = await readdir(path.join(root, directory), {
     withFileTypes: true,
   })

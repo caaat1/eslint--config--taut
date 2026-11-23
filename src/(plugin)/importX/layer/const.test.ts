@@ -56,7 +56,7 @@ await Promise.all(
           },
           cwd: process.cwd(),
           decision: [],
-          files: ['a.js', 'a.ts'],
+          files: ['a.js', 'a.ts', 'const.ts'],
           layer,
         }),
         { stale: [], undecided: [], unowned: [] }

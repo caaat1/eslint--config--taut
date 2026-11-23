@@ -1,10 +1,15 @@
+import type { Linter } from 'eslint'
+
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
+import { fileCodeConst } from '../../../(file)/(code)/const/const.ts'
+import { fileCode } from '../../../(file)/code/const.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import type { Decision } from '../../../decision/type.ts'
+import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
-import { fileCode } from '../../../(file)/code/const.ts'
+import { pluginUnicornBaseline } from '../baseline/const.ts'
 
 const decided = '2026-11-16'
 const prefix = 'unicorn/'
@@ -27,6 +32,14 @@ function measure(
     reason: "the rule's default, to revisit on the fresh codebase",
     rule: `${prefix}${rule}`,
   }
+}
+
+function readBaselineEntry(rule: string): Linter.RuleEntry {
+  const entry = pluginUnicornBaseline.rules?.[`${prefix}${rule}`]
+  if (entry === undefined) {
+    throw new Error(`${rule}: not in the baseline`)
+  }
+  return entry
 }
 
 function policy(rule: string, ...options: readonly unknown[]): DecisionPolicy {
@@ -163,6 +176,22 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     policy('template-indent'),
   ],
   relaxation: [
+    {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(readBaselineEntry('no-top-level-side-effects'), {
+        checkUnknownCalls: false,
+      }),
+      files: [...fileCodeConst],
+      kind: 'relaxation',
+      lesson:
+        'a rule that cannot see purity treats every call as guilty; where ' +
+        'the code is pure by design, let it judge the calls it knows',
+      reason:
+        'a const module exists to build its value at load, from pure ' +
+        'helpers the rule cannot see into; its allow list names only ' +
+        'imported functions',
+      rule: `${prefix}no-top-level-side-effects`,
+    },
     {
       decided,
       entry: 'off',

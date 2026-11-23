@@ -55,7 +55,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts'],
+      files: ['a.js', 'a.ts', 'const.ts'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }
@@ -149,6 +149,31 @@ await test('a library’s option key is no boolean name of the house', async () 
     ...(found.at(0)?.message ?? '').matchAll(/`([^`]+)`/gv),
   ].map(([, name]) => name)
   assert.deepEqual(listed, booleanNamePrefix, 'unicorn’s prefixes drifted')
+})
+
+await test('a const module may build its value at load, others may not', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const lintModule = async (file: string, code: string): Promise<boolean> => {
+    const [result] = await eslint.lintText(code, { filePath: file })
+    return (result?.messages ?? []).some(
+      ({ ruleId }) => ruleId === `${prefix}no-top-level-side-effects`
+    )
+  }
+  const built =
+    'function build(name) {\n  return { name }\n}\n\n' +
+    "export const record = build('a')\n"
+  const written = 'export const value = 1\nglobalThis.flag = value\n'
+  assert.deepEqual(
+    {
+      constBuilt: await lintModule('src/record/const.js', built),
+      constWritten: await lintModule('src/record/const.js', written),
+      functionBuilt: await lintModule('src/record/function.js', built),
+    },
+    { constBuilt: false, constWritten: true, functionBuilt: true }
+  )
 })
 
 await test('negated groups expand even when no negation is saved', async () => {

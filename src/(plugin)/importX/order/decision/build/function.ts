@@ -36,42 +36,41 @@ const handOverSortImports: DecisionHandover = {
   rule: 'sort-imports',
 }
 
-const byVariant: Readonly<
-  Record<PluginImportXOrderVariant, readonly Decision[]>
-> = {
-  byName: [
-    orderBy({ groups: bySource, 'newlines-between': 'always' }),
-    {
-      files: [...fileCode],
-      kind: 'convention',
-      options: [
-        {
-          allowSeparatedGroups: true,
-          ignoreCase: true,
-          ignoreDeclarationSort: false,
-          ignoreMemberSort: true,
-          memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
-        },
-      ],
-      rule: 'sort-imports',
-    },
-  ],
-  groups: [
-    orderBy({ groups: bySource, 'newlines-between': 'always' }),
-    handOverSortImports,
-  ],
-  none: [
-    orderBy({ groups: [], named: false, 'newlines-between': 'ignore' }),
-    handOverSortImports,
-  ],
-  typesApart: [
-    orderBy({ groups: [...bySource, 'type'], 'newlines-between': 'always' }),
-    handOverSortImports,
-  ],
-}
-
 export function buildPluginImportXOrderDecision(
   variant: PluginImportXOrderVariant
 ): readonly Decision[] {
+  const byVariant: Readonly<
+    Record<PluginImportXOrderVariant, readonly Decision[]>
+  > = {
+    byName: [
+      orderBy({ groups: bySource, 'newlines-between': 'always' }),
+      {
+        files: [...fileCode],
+        kind: 'convention',
+        options: [
+          {
+            allowSeparatedGroups: true,
+            ignoreCase: true,
+            ignoreDeclarationSort: false,
+            ignoreMemberSort: true,
+            memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
+          },
+        ],
+        rule: 'sort-imports',
+      },
+    ],
+    groups: [
+      orderBy({ groups: bySource, 'newlines-between': 'always' }),
+      handOverSortImports,
+    ],
+    none: [
+      orderBy({ groups: [], named: false, 'newlines-between': 'ignore' }),
+      handOverSortImports,
+    ],
+    typesApart: [
+      orderBy({ groups: [...bySource, 'type'], 'newlines-between': 'always' }),
+      handOverSortImports,
+    ],
+  }
   return byVariant[variant]
 }

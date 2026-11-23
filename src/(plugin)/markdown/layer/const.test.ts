@@ -28,7 +28,7 @@ const layer = [
   pluginMarkdownLayer,
 ]
 const config = buildProjectConfig({ decision: [], layer })
-const file = ['a.js', 'a.ts', 'a.md', 'README.md']
+const file = ['a.js', 'a.ts', 'a.md', 'README.md', 'const.ts']
 const languageMarkdown = new Set(['markdown/commonmark', 'markdown/gfm'])
 
 const formattedSample: Readonly<Record<string, string>> = {

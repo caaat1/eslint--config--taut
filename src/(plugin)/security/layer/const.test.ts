@@ -48,7 +48,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts'],
+      files: ['a.js', 'a.ts', 'const.ts'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

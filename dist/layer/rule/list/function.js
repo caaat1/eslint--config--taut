@@ -1,5 +1,5 @@
-const setting = new Set(['convention', 'measure', 'policy']);
 export function listLayerRule({ baseline, decision }) {
+    const setting = new Set(['convention', 'measure', 'policy']);
     const fromBaseline = baseline.flatMap((config) => Object.keys(config.rules ?? {}));
     const fromDecision = decision
         .filter(({ kind }) => setting.has(kind))

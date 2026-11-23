@@ -18,11 +18,19 @@ import { pluginRegexpLayer } from './src/(plugin)/regexp/layer/const.ts'
 import { pluginSecurityLayer } from './src/(plugin)/security/layer/const.ts'
 import { pluginStylisticLayer } from './src/(plugin)/stylistic/layer/const.ts'
 import { pluginTypescriptEslintLayer } from './src/(plugin)/typescriptEslint/layer/const.ts'
+import { pluginUnicornBaseline } from './src/(plugin)/unicorn/baseline/const.ts'
 import { pluginUnicornLayer } from './src/(plugin)/unicorn/layer/const.ts'
 import { roleTestLayer } from './src/(role)/test/layer/const.ts'
 import { coreLayer } from './src/core/layer/const.ts'
 import { buildProject } from './src/project/build/function.ts'
 import type { Project } from './src/project/type.ts'
+import { extendRuleEntry } from './src/rule/entry/extend/function.ts'
+
+const ruleSideEffect = 'unicorn/no-top-level-side-effects'
+const sideEffectEntry = pluginUnicornBaseline.rules?.[ruleSideEffect]
+if (sideEffectEntry === undefined) {
+  throw new Error(`${ruleSideEffect}: not in the unicorn baseline`)
+}
 
 const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
   decided: '2026-11-23',
@@ -38,9 +46,25 @@ const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
 }
 
 export const taut: Project = buildProject({
-  decision: ['jsdoc/require-file-overview', 'jsdoc/require-jsdoc'].map(
-    (rule): DecisionRelaxation => ({ ...commentAdded, rule })
-  ),
+  decision: [
+    ...['jsdoc/require-file-overview', 'jsdoc/require-jsdoc'].map(
+      (rule): DecisionRelaxation => ({ ...commentAdded, rule })
+    ),
+    {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(sideEffectEntry, { checkUnknownCalls: false }),
+      files: ['eslint.config.ts'],
+      kind: 'relaxation',
+      lesson:
+        'a file a tool loads for its value is a const module under a fixed ' +
+        'name',
+      reason:
+        'ESLint loads this file for the value it builds at load, the ' +
+        'project’s config from the suite’s layers; the name is ESLint’s, ' +
+        'not a const.ts',
+      rule: ruleSideEffect,
+    },
+  ],
   layer: [
     coreLayer,
     pluginTypescriptEslintLayer,

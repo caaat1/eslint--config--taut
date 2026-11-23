@@ -1,6 +1,9 @@
-import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
-import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
+import { fileCodeConst } from "../../../(file)/(code)/const/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
+import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
+import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
+import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
+import { pluginUnicornBaseline } from "../baseline/const.js";
 const decided = '2026-11-16';
 const prefix = 'unicorn/';
 function convention(rule, ...options) {
@@ -14,6 +17,13 @@ function measure(rule, ...options) {
         reason: "the rule's default, to revisit on the fresh codebase",
         rule: `${prefix}${rule}`,
     };
+}
+function readBaselineEntry(rule) {
+    const entry = pluginUnicornBaseline.rules?.[`${prefix}${rule}`];
+    if (entry === undefined) {
+        throw new Error(`${rule}: not in the baseline`);
+    }
+    return entry;
 }
 function policy(rule, ...options) {
     return {
@@ -146,6 +156,20 @@ const byKind = {
         policy('template-indent'),
     ],
     relaxation: [
+        {
+            decided: '2026-11-23',
+            entry: extendRuleEntry(readBaselineEntry('no-top-level-side-effects'), {
+                checkUnknownCalls: false,
+            }),
+            files: [...fileCodeConst],
+            kind: 'relaxation',
+            lesson: 'a rule that cannot see purity treats every call as guilty; where ' +
+                'the code is pure by design, let it judge the calls it knows',
+            reason: 'a const module exists to build its value at load, from pure ' +
+                'helpers the rule cannot see into; its allow list names only ' +
+                'imported functions',
+            rule: `${prefix}no-top-level-side-effects`,
+        },
         {
             decided,
             entry: 'off',

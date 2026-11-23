@@ -31,6 +31,7 @@ const config = buildProjectConfig({ decision: [], layer })
 const file = [
   'a.js',
   'a.ts',
+  'const.ts',
   'a.json',
   'a.jsonc',
   'a.json5',
