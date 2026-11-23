@@ -207,6 +207,45 @@ await test('a test may import a devDependency, source may not', async () => {
   assert.deepEqual(found, { 'probe.js': true, 'probe.test.js': false })
 })
 
+await test('a test may import beyond the dependency measure', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const builtin = [
+    'assert',
+    'buffer',
+    'crypto',
+    'events',
+    'fs',
+    'http',
+    'https',
+    'os',
+    'path',
+    'url',
+    'util',
+  ]
+  const code =
+    builtin.map((name) => `import ${name} from 'node:${name}'\n`).join('') +
+    `\nexport const count = ${String(builtin.length)}\n`
+  const found = Object.fromEntries(
+    await Promise.all(
+      ['deps.js', 'deps.test.js'].map(
+        async (name): Promise<[string, boolean]> => {
+          const [result] = await eslint.lintText(code, { filePath: name })
+          return [
+            name,
+            (result?.messages ?? []).some(
+              ({ ruleId }) => ruleId === 'import-x/max-dependencies'
+            ),
+          ]
+        }
+      )
+    )
+  )
+  assert.deepEqual(found, { 'deps.js': true, 'deps.test.js': false })
+})
+
 await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({

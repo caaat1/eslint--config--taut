@@ -101,4 +101,17 @@ export const roleTestDecision: readonly Decision[] = [
       'devDependencies are installed, and a test is never shipped',
     rule: ruleExtraneous,
   },
+  {
+    decided,
+    entry: 'off',
+    files: [...fileCodeTest],
+    kind: 'relaxation',
+    lesson:
+      'a coupling limit counts what others must take along; a leaf nobody ' +
+      'imports carries no one',
+    reason:
+      'a test imports the stack it exercises, layer by layer, and nothing ' +
+      'imports a test, so its imports couple no other module',
+    rule: 'import-x/max-dependencies',
+  },
 ]
