@@ -11,6 +11,10 @@ const layerUrl = new URL(
   '../../(plugin)/eslintComments/layer/const.ts',
   import.meta.url
 ).href
+const markdownUrl = new URL(
+  '../../(plugin)/markdown/layer/const.ts',
+  import.meta.url
+).href
 
 const head =
   `import { buildProject } from '${buildUrl}'\n` +
@@ -62,6 +66,32 @@ test('a rule changed past the built config is undecided', async () => {
       ['src/a.js', 'no-console'],
       ['tool/b.js', 'no-console'],
     ]
+  )
+})
+
+test('only the project’s own decisions can be stale', async () => {
+  const root = await makeProject(
+    `import { buildProject } from '${buildUrl}'\n` +
+      `import { pluginEslintCommentsLayer } from '${layerUrl}'\n` +
+      `import { pluginMarkdownLayer } from '${markdownUrl}'\n` +
+      'export const taut = buildProject({\n' +
+      '  layer: [pluginEslintCommentsLayer, pluginMarkdownLayer],\n' +
+      '  decision: [{\n' +
+      "    decided: '2026-11-23',\n" +
+      "    entry: ['error', { allowWholeFile: true }],\n" +
+      "    files: ['docs/**'],\n" +
+      "    kind: 'relaxation',\n" +
+      "    lesson: 'a doc file is one unit',\n" +
+      "    reason: 'docs disable for the whole file',\n" +
+      "    rule: '@eslint-community/eslint-comments/disable-enable-pair',\n" +
+      '  }],\n' +
+      '})\n' +
+      'export default taut.config\n'
+  )
+  const { check } = await checkProject(root)
+  assert.deepEqual(
+    check.stale.map(({ files, rule }) => [rule, files]),
+    [['@eslint-community/eslint-comments/disable-enable-pair', ['docs/**']]]
   )
 })
 

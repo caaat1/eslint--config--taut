@@ -17,5 +17,6 @@ export async function checkProject(root) {
         files,
         layer: project.layer,
     });
-    return { check, configFile, files };
+    const stale = check.stale.filter((decision) => project.decision.includes(decision));
+    return { check: { ...check, stale }, configFile, files };
 }
