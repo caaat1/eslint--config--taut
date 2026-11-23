@@ -246,6 +246,50 @@ await test('a test may import beyond the dependency measure', async () => {
   assert.deepEqual(found, { 'deps.js': true, 'deps.test.js': false })
 })
 
+await test('a test states its numbers literally, in both languages', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-role-test-number-'))
+  const typed = 'export function twice(value: number): number {\n'
+  const plain = 'export function twice(value) {\n'
+  const body = '  return value * 2\n}\n'
+  const files: Readonly<Record<string, string>> = {
+    'twice.js': plain + body,
+    'twice.test.js': plain + body,
+    'twice.test.ts': typed + body,
+    'twice.ts': typed + body,
+  }
+  await Promise.all([
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    writeFile(
+      path.join(cwd, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: { module: 'nodenext', noEmit: true, strict: true },
+        include: ['*.ts'],
+      })
+    ),
+    ...Object.entries(files).map(async ([name, code]) => {
+      await writeFile(path.join(cwd, name), code)
+    }),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(Object.keys(files))
+  const found = Object.fromEntries(
+    results.map(({ filePath, messages }) => [
+      path.basename(filePath),
+      messages.some(({ ruleId }) => ruleId?.endsWith('no-magic-numbers')),
+    ])
+  )
+  assert.deepEqual(found, {
+    'twice.js': true,
+    'twice.test.js': false,
+    'twice.test.ts': false,
+    'twice.ts': true,
+  })
+})
+
 await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({

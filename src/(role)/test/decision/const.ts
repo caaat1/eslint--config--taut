@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { fileCodeJs } from '../../../(file)/(code)/js/const.ts'
 import { buildFileCodeTest } from '../../../(file)/(code)/test/build/function.ts'
 import { fileCodeTest } from '../../../(file)/(code)/test/const.ts'
 import { pluginImportXBaseline } from '../../../(plugin)/importX/baseline/const.ts'
@@ -22,6 +23,16 @@ const backtick = '`'
 const lineHoldingString = `(?=.*['"${backtick}])`
 const patternStringLine =
   `^${lineNotComment}${lineHoldingString}` + `.{0,${String(widthStringLine)}}$`
+
+const numberLiteral = {
+  lesson:
+    'a number is magic where its meaning hides; in a test the number is the ' +
+    'meaning',
+  reason:
+    'a test states its data literally: an expected value, a sample’s ' +
+    'option, a count; a name would stand between the assertion and the ' +
+    'value it checks',
+}
 
 function readEntry(config: Linter.Config, rule: string): Linter.RuleEntry {
   const entry = config.rules?.[rule]
@@ -113,5 +124,21 @@ export const roleTestDecision: readonly Decision[] = [
       'a test imports the stack it exercises, layer by layer, and nothing ' +
       'imports a test, so its imports couple no other module',
     rule: 'import-x/max-dependencies',
+  },
+  {
+    ...numberLiteral,
+    decided,
+    entry: 'off',
+    files: buildFileCodeTest(fileCodeJs),
+    kind: 'relaxation',
+    rule: 'no-magic-numbers',
+  },
+  {
+    ...numberLiteral,
+    decided,
+    entry: 'off',
+    files: buildFileCodeTest(pluginTypescriptEslintFile),
+    kind: 'relaxation',
+    rule: '@typescript-eslint/no-magic-numbers',
   },
 ]
