@@ -1,8 +1,13 @@
+import { buildFileCodeTest } from "../../../(file)/(code)/test/build/function.js";
 import { fileCodeTest } from "../../../(file)/(code)/test/const.js";
 import { pluginPrettierOption } from "../../../(plugin)/prettier/option/const.js";
 import { pluginStylisticBaseline } from "../../../(plugin)/stylistic/baseline/const.js";
 import { pluginStylisticMaxLenIgnorePattern } from "../../../(plugin)/stylistic/max/len/ignore/pattern/const.js";
+import { pluginTypescriptEslintBaseline } from "../../../(plugin)/typescriptEslint/baseline/const.js";
+import { pluginTypescriptEslintFile } from "../../../(plugin)/typescriptEslint/file/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
+const decided = '2026-11-23';
+const ruleCondition = '@typescript-eslint/no-unnecessary-condition';
 const ruleMaxLen = '@stylistic/max-len';
 const widthLine = String(pluginPrettierOption.printWidth);
 const widthStringLine = 120;
@@ -10,17 +15,17 @@ const lineNotComment = String.raw `(?!\s*(?:\/\/|\/\*|\*))`;
 const backtick = '`';
 const lineHoldingString = `(?=.*['"${backtick}])`;
 const patternStringLine = `^${lineNotComment}${lineHoldingString}` + `.{0,${String(widthStringLine)}}$`;
-function readMaxLenEntry() {
-    const entry = pluginStylisticBaseline.rules?.[ruleMaxLen];
+function readEntry(config, rule) {
+    const entry = config.rules?.[rule];
     if (entry === undefined) {
-        throw new Error(`${ruleMaxLen}: not in the stylistic baseline`);
+        throw new Error(`${rule}: not in its baseline`);
     }
     return entry;
 }
 export const roleTestDecision = [
     {
-        decided: '2026-11-23',
-        entry: extendRuleEntry(readMaxLenEntry(), {
+        decided,
+        entry: extendRuleEntry(readEntry(pluginStylisticBaseline, ruleMaxLen), {
             ignorePattern: [
                 pluginStylisticMaxLenIgnorePattern,
                 patternStringLine,
@@ -37,5 +42,18 @@ export const roleTestDecision = [
             `string may run to ${String(widthStringLine)} columns, while source ` +
             `code keeps ${widthLine}`,
         rule: ruleMaxLen,
+    },
+    {
+        decided,
+        entry: extendRuleEntry(readEntry(pluginTypescriptEslintBaseline, ruleCondition), { checkTypePredicates: false }),
+        files: buildFileCodeTest(pluginTypescriptEslintFile),
+        kind: 'relaxation',
+        lesson: 'an assertion typed as a type guard checks values, not types; a rule ' +
+            'that reads only the types calls it unnecessary',
+        reason: 'node:assert declares deepEqual and strictEqual as type assertions ' +
+            '(`asserts actual is T`), so asserting a value of the expected type ' +
+            'reads as an unnecessary condition, though the call compares values ' +
+            'at runtime',
+        rule: ruleCondition,
     },
 ];

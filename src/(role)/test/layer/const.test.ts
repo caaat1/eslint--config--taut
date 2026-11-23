@@ -41,6 +41,16 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 const rule = '@stylistic/max-len'
+const ruleCondition = '@typescript-eslint/no-unnecessary-condition'
+const typeRoot = path.join(
+  import.meta.dirname,
+  '..',
+  '..',
+  '..',
+  '..',
+  'node_modules',
+  '@types'
+)
 const title =
   "test('a next-line disable with its reason is the one directive allowed', " +
   'async () => {})\n'
@@ -102,6 +112,45 @@ await test('in test files a string line may run to the band, source keeps 80', a
       Object.entries(sample).map(([name, { isReported }]) => [name, isReported])
     )
   )
+})
+
+await test('in TypeScript tests a value assertion is no needless condition', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-role-test-typed-'))
+  const assertion =
+    "import assert from 'node:assert/strict'\n\n" +
+    'export function check(values: string[]): void {\n' +
+    "  assert.deepEqual(values, ['a'])\n}\n"
+  await Promise.all([
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    writeFile(
+      path.join(cwd, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: {
+          module: 'nodenext',
+          noEmit: true,
+          strict: true,
+          typeRoots: [typeRoot],
+          types: ['node'],
+        },
+        include: ['*.ts'],
+      })
+    ),
+    writeFile(path.join(cwd, 'check.ts'), assertion),
+    writeFile(path.join(cwd, 'check.test.ts'), assertion),
+  ])
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(['check.ts', 'check.test.ts'])
+  const found = Object.fromEntries(
+    results.map(({ filePath, messages }) => [
+      path.basename(filePath),
+      messages.some(({ ruleId }) => ruleId === ruleCondition),
+    ])
+  )
+  assert.deepEqual(found, { 'check.test.ts': false, 'check.ts': true })
 })
 
 await test('the layers pass the check, no record stale or unowned', async () => {

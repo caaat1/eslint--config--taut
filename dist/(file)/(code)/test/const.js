@@ -1,2 +1,3 @@
 import { fileCode } from "../../code/const.js";
-export const fileCodeTest = fileCode.map((glob) => glob.replace('**/*.', '**/*.test.'));
+import { buildFileCodeTest } from "./build/function.js";
+export const fileCodeTest = buildFileCodeTest(fileCode);
