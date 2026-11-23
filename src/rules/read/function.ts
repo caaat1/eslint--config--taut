@@ -12,5 +12,8 @@ export async function readRules(
   if (typeof config !== 'object' || config === null || !('rules' in config)) {
     return {}
   }
-  return isRulesRecord(config.rules) ? config.rules : {}
+  if (isRulesRecord(config.rules)) {
+    return config.rules
+  }
+  return {}
 }

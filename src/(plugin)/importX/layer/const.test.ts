@@ -28,7 +28,10 @@ function layersWith(importX: Layer): Layer[] {
 }
 
 function severity(entry: RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry.at(0) : entry
+  if (Array.isArray(entry)) {
+    return entry.at(0)
+  }
+  return entry
 }
 
 await test('the layer holds every live import-x rule, and no other', () => {

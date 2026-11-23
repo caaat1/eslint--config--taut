@@ -43,17 +43,21 @@ export async function listProjectDisable({
   )
   return results.flatMap(({ filePath, messages }) =>
     messages.flatMap(({ line, message, ruleId: from }) => {
-      const parsed: unknown = from === ruleId ? JSON.parse(message) : undefined
-      return isParsed(parsed)
-        ? [
-            {
-              file: path.relative(cwd, filePath).split(path.sep).join('/'),
-              line,
-              reason: parsed.reason,
-              rule: parsed.rule,
-            },
-          ]
-        : []
+      if (from !== ruleId) {
+        return []
+      }
+      const parsed: unknown = JSON.parse(message)
+      if (!isParsed(parsed)) {
+        return []
+      }
+      return [
+        {
+          file: path.relative(cwd, filePath).split(path.sep).join('/'),
+          line,
+          reason: parsed.reason,
+          rule: parsed.rule,
+        },
+      ]
     })
   )
 }

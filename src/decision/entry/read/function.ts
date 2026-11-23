@@ -6,5 +6,8 @@ export function readDecisionEntry(decision: Decision): Linter.RuleEntry {
   if (decision.kind === 'handover') {
     return 'off'
   }
-  return 'entry' in decision ? decision.entry : ['error', ...decision.options]
+  if ('entry' in decision) {
+    return decision.entry
+  }
+  return ['error', ...decision.options]
 }

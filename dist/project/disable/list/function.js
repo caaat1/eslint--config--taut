@@ -26,16 +26,20 @@ export async function listProjectDisable({ cwd, files, }) {
     });
     const results = await eslint.lintFiles(files.map((file) => path.join(cwd, file)));
     return results.flatMap(({ filePath, messages }) => messages.flatMap(({ line, message, ruleId: from }) => {
-        const parsed = from === ruleId ? JSON.parse(message) : undefined;
-        return isParsed(parsed)
-            ? [
-                {
-                    file: path.relative(cwd, filePath).split(path.sep).join('/'),
-                    line,
-                    reason: parsed.reason,
-                    rule: parsed.rule,
-                },
-            ]
-            : [];
+        if (from !== ruleId) {
+            return [];
+        }
+        const parsed = JSON.parse(message);
+        if (!isParsed(parsed)) {
+            return [];
+        }
+        return [
+            {
+                file: path.relative(cwd, filePath).split(path.sep).join('/'),
+                line,
+                reason: parsed.reason,
+                rule: parsed.rule,
+            },
+        ];
     }));
 }

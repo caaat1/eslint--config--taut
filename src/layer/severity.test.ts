@@ -50,17 +50,19 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
   return new Map(
     folders.map((name, index) => {
       const module = modules[index]
-      const layers =
-        typeof module === 'object' && module !== null
-          ? Object.values(module).filter(isLayer)
-          : []
-      return [name, layers]
+      if (typeof module === 'object' && module !== null) {
+        return [name, Object.values(module).filter(isLayer)]
+      }
+      return [name, []]
     })
   )
 }
 
 function readSeverity(entry: Linter.RuleEntry): unknown {
-  return Array.isArray(entry) ? entry.at(0) : entry
+  if (Array.isArray(entry)) {
+    return entry.at(0)
+  }
+  return entry
 }
 
 function listBelowError(name: string, layer: Layer): string[] {

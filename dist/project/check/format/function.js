@@ -1,5 +1,11 @@
+function describeScope(files) {
+    if (files === undefined) {
+        return '';
+    }
+    return ` (${files.join(', ')})`;
+}
 function describeStale(decision) {
-    const scope = decision.files === undefined ? '' : ` (${decision.files.join(', ')})`;
+    const scope = describeScope(decision.files);
     return `  ${decision.kind} of ${decision.rule}${scope}: changes nothing`;
 }
 function describeUndecided({ check }) {

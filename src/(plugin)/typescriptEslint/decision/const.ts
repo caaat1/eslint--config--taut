@@ -6,6 +6,7 @@ import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreDecision } from '../../../core/decision/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
+import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
@@ -40,10 +41,11 @@ function readCoreRelaxation(rule: string): DecisionRelaxation {
 }
 
 function readOptions(entry: RuleEntry): Readonly<Record<string, unknown>> {
-  const [, options] = typeof entry === 'object' ? entry : [entry]
-  return typeof options === 'object' && options !== null
-    ? Object.fromEntries(Object.entries(options))
-    : {}
+  const [, options] = splitRuleEntry(entry)
+  if (typeof options === 'object' && options !== null) {
+    return Object.fromEntries(Object.entries(options))
+  }
+  return {}
 }
 
 function mirrorCoreRelaxation(rule: string): DecisionRelaxation {

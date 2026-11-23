@@ -9,7 +9,10 @@ async function walk(root, directory) {
         .filter((entry) => !skipped.has(entry.name))
         .map(async (entry) => {
         const relative = path.posix.join(directory, entry.name);
-        return entry.isDirectory() ? await walk(root, relative) : [relative];
+        if (entry.isDirectory()) {
+            return await walk(root, relative);
+        }
+        return [relative];
     }));
     return nested.flat();
 }

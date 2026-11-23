@@ -176,7 +176,10 @@ async function lintProject(
 }
 
 function readSeverity(entry: RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry.at(0) : entry
+  if (Array.isArray(entry)) {
+    return entry.at(0)
+  }
+  return entry
 }
 
 function readParserName(entry: Linter.Config | undefined): unknown {
@@ -185,9 +188,10 @@ function readParserName(entry: Linter.Config | undefined): unknown {
     return undefined
   }
   const { meta } = parser
-  return typeof meta === 'object' && meta !== null && 'name' in meta
-    ? meta.name
-    : undefined
+  if (typeof meta === 'object' && meta !== null && 'name' in meta) {
+    return meta.name
+  }
+  return undefined
 }
 
 await test('the layer holds every live jsdoc rule, and no other', () => {

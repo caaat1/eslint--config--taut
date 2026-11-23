@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { ESLint } from 'eslint';
 import { buildProjectConfig } from "../../project/config/build/function.js";
+import { splitRuleEntry } from "../../rule/entry/split/function.js";
 import { compareRules } from "../../rules/compare/function.js";
 import { readRules } from "../../rules/read/function.js";
 async function readEach(options, files) {
@@ -16,7 +17,10 @@ function expect(cwd, declared) {
 }
 function keepRule(config, rule) {
     const entry = config.rules?.[rule];
-    return { ...config, rules: entry === undefined ? {} : { [rule]: entry } };
+    if (entry === undefined) {
+        return { ...config, rules: {} };
+    }
+    return { ...config, rules: { [rule]: entry } };
 }
 async function readRuleEach(cwd, declared, files, rule) {
     const eslint = new ESLint({
@@ -36,8 +40,11 @@ function without({ decision, layer }, removed) {
     };
 }
 function isOn(entry) {
-    const [severity] = Array.isArray(entry) ? entry : [entry];
-    return severity !== undefined && severity !== 0 && severity !== 'off';
+    if (entry === undefined) {
+        return false;
+    }
+    const [severity] = splitRuleEntry(entry);
+    return severity !== 0 && severity !== 'off';
 }
 function findUnowned(decision, files, withIt, withoutIt) {
     if (decision.kind !== 'handover') {
@@ -46,7 +53,10 @@ function findUnowned(decision, files, withIt, withoutIt) {
     return files.flatMap((file, index) => {
         const isHandedOver = isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule]);
         const isOwned = isOn(withIt[index]?.[decision.by]);
-        return isHandedOver && !isOwned ? [{ decision, file }] : [];
+        if (isHandedOver && !isOwned) {
+            return [{ decision, file }];
+        }
+        return [];
     });
 }
 function isSuperseded(owned, index) {

@@ -4,6 +4,7 @@ import { ESLint, type Linter } from 'eslint'
 
 import type { ProjectBuildSubject } from '../../project/build/subject/type.ts'
 import { buildProjectConfig } from '../../project/config/build/function.ts'
+import { splitRuleEntry } from '../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../rule/entry/type.ts'
 import { compareRules } from '../../rules/compare/function.ts'
 import { readRules } from '../../rules/read/function.ts'
@@ -36,7 +37,10 @@ function expect(cwd: string, declared: ProjectBuildSubject): ESLint.Options {
 
 function keepRule(config: Linter.Config, rule: string): Linter.Config {
   const entry = config.rules?.[rule]
-  return { ...config, rules: entry === undefined ? {} : { [rule]: entry } }
+  if (entry === undefined) {
+    return { ...config, rules: {} }
+  }
+  return { ...config, rules: { [rule]: entry } }
 }
 
 async function readRuleEach(
@@ -71,8 +75,11 @@ function without(
 }
 
 function isOn(entry: RuleEntry | undefined): boolean {
-  const [severity] = Array.isArray(entry) ? entry : [entry]
-  return severity !== undefined && severity !== 0 && severity !== 'off'
+  if (entry === undefined) {
+    return false
+  }
+  const [severity] = splitRuleEntry(entry)
+  return severity !== 0 && severity !== 'off'
 }
 
 function findUnowned(
@@ -88,7 +95,10 @@ function findUnowned(
     const isHandedOver =
       isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule])
     const isOwned = isOn(withIt[index]?.[decision.by])
-    return isHandedOver && !isOwned ? [{ decision, file }] : []
+    if (isHandedOver && !isOwned) {
+      return [{ decision, file }]
+    }
+    return []
   })
 }
 

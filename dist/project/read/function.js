@@ -18,12 +18,21 @@ function isProject(value) {
         'layer' in value &&
         Array.isArray(value.layer));
 }
+function readExport(loaded) {
+    if (typeof loaded !== 'object' ||
+        loaded === null ||
+        !(projectExport in loaded)) {
+        return undefined;
+    }
+    if (isProject(loaded[projectExport])) {
+        return loaded[projectExport];
+    }
+    return undefined;
+}
 export async function readProject(configFile) {
     const loaded = await import(__rewriteRelativeImportExtension(pathToFileURL(configFile).href));
-    const found = typeof loaded === 'object' && loaded !== null && projectExport in loaded
-        ? loaded[projectExport]
-        : undefined;
-    if (!isProject(found)) {
+    const found = readExport(loaded);
+    if (found === undefined) {
         throw new Error(`${configFile} exports no \`${projectExport}\` built by buildProject`);
     }
     return found;

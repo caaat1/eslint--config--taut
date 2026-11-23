@@ -10,7 +10,8 @@ export function extendRuleOptions(
     return [...options]
   }
   const last = options.at(-1)
-  return isPlainObject(last)
-    ? [...options.slice(0, -1), { ...last, ...extra }]
-    : [...options, extra]
+  if (isPlainObject(last)) {
+    return [...options.slice(0, -1), { ...last, ...extra }]
+  }
+  return [...options, extra]
 }

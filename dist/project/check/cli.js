@@ -10,5 +10,6 @@ process.stdout.write(formatProjectCheck(result));
 const disable = await listProjectDisable({ cwd, files: result.files });
 process.stdout.write(formatProjectDisable(disable));
 const { stale, undecided, unowned } = result.check;
-process.exitCode =
-    stale.length + undecided.length + unowned.length === 0 ? 0 : 1;
+if (stale.length + undecided.length + unowned.length > 0) {
+    process.exitCode = 1;
+}

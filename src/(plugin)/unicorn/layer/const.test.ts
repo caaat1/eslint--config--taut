@@ -31,7 +31,10 @@ function isForCode(languages: readonly string[] | undefined): boolean {
 }
 
 function severity(entry: RuleEntry | undefined): unknown {
-  return Array.isArray(entry) ? entry.at(0) : entry
+  if (Array.isArray(entry)) {
+    return entry.at(0)
+  }
+  return entry
 }
 
 await test('the layer holds every live unicorn rule for code, and no other', () => {

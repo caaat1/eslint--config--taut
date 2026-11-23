@@ -1,9 +1,15 @@
 import type { Decision } from '../../../decision/type.ts'
 import type { ProjectCheck } from '../type.ts'
 
+function describeScope(files: readonly string[] | undefined): string {
+  if (files === undefined) {
+    return ''
+  }
+  return ` (${files.join(', ')})`
+}
+
 function describeStale(decision: Decision): string {
-  const scope =
-    decision.files === undefined ? '' : ` (${decision.files.join(', ')})`
+  const scope = describeScope(decision.files)
   return `  ${decision.kind} of ${decision.rule}${scope}: changes nothing`
 }
 

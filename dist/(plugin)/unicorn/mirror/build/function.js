@@ -31,6 +31,9 @@ export function buildPluginUnicornMirror({ language, }) {
         .filter((name) => isSupported(name, languageCode) && isSupported(name, language))
         .flatMap((name) => {
         const entry = readCodeEntry(`${prefix}${name}`);
-        return entry === undefined ? [] : [[`${prefix}${name}`, entry]];
+        if (entry === undefined) {
+            return [];
+        }
+        return [[`${prefix}${name}`, entry]];
     }));
 }

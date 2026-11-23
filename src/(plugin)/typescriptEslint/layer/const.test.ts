@@ -26,7 +26,10 @@ function split(entry: RuleEntry | undefined): readonly unknown[] {
   if (entry === undefined) {
     return [0]
   }
-  return Array.isArray(entry) ? entry : [entry]
+  if (Array.isArray(entry)) {
+    return entry
+  }
+  return [entry]
 }
 
 function hasAll(outer: unknown, inner: unknown): boolean {
@@ -74,9 +77,12 @@ await test('for TS files each replaced core rule is off, its replacement on', as
     ...Object.entries(pluginTypescriptEslintReplacement).map(
       ([name, { base }]) => [base, `${prefix}${name}`]
     ),
-    ...pluginTypescriptEslintLayer.decision.flatMap((decision) =>
-      decision.kind === 'handover' ? [[decision.rule, decision.by]] : []
-    ),
+    ...pluginTypescriptEslintLayer.decision.flatMap((decision) => {
+      if (decision.kind === 'handover') {
+        return [[decision.rule, decision.by]]
+      }
+      return []
+    }),
   ]
   for (const [from, to] of handedOver) {
     assert.equal(split(rules[from ?? '']).at(0), 0, `${String(from)} still on`)
