@@ -85,7 +85,7 @@ await test('type-import style: import-x’s for JS, handed over in TypeScript', 
   assert.equal(severity(forTs['@typescript-eslint/consistent-type-imports']), 2)
 })
 
-await test('the three relaxations take effect in code', async () => {
+await test('the four relaxations take effect in code', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-relax-'))
   await mkdir(path.join(cwd, 'src/decision/check'), { recursive: true })
   await mkdir(path.join(cwd, 'src/project'), { recursive: true })
@@ -116,6 +116,7 @@ await test('the three relaxations take effect in code', async () => {
   for (const rule of [
     'no-internal-modules',
     'no-named-export',
+    'no-relative-parent-imports',
     'prefer-default-export',
   ]) {
     assert.ok(!found.has(`${prefix}${rule}`), `${rule} still on`)

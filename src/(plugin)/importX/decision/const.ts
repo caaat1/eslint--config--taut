@@ -134,6 +134,20 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'import from another folder',
       rule: `${prefix}no-internal-modules`,
     },
+    {
+      decided: '2026-11-23',
+      entry: 'off',
+      kind: 'relaxation',
+      lesson:
+        'a rule that prescribes a tree argues with a design that is a graph ' +
+        'on purpose; the design decides',
+      reason:
+        'the house grammar puts a shared entity above the kinds that use it, ' +
+        'so a kind imports upward by design; the rule reports any import ' +
+        'that resolves to a parent folder, however spelled, which would ' +
+        'leave the grammar no way to share',
+      rule: `${prefix}no-relative-parent-imports`,
+    },
   ],
 }
 
