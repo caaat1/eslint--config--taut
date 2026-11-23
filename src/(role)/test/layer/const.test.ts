@@ -153,6 +153,34 @@ await test('in TypeScript tests a value assertion is no needless condition', asy
   assert.deepEqual(found, { 'check.test.ts': false, 'check.ts': true })
 })
 
+await test('a test may write to a path it built, source may not', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-role-test-fs-'))
+  const write =
+    "import { writeFile } from 'node:fs/promises'\n\n" +
+    'export async function save(name) {\n' +
+    "  await writeFile(name, '')\n}\n"
+  await Promise.all(
+    ['write.js', 'write.test.js'].map(async (name) => {
+      await writeFile(path.join(cwd, name), write)
+    })
+  )
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(['write.js', 'write.test.js'])
+  const found = Object.fromEntries(
+    results.map(({ filePath, messages }) => [
+      path.basename(filePath),
+      messages.some(
+        ({ ruleId }) => ruleId === 'security/detect-non-literal-fs-filename'
+      ),
+    ])
+  )
+  assert.deepEqual(found, { 'write.js': true, 'write.test.js': false })
+})
+
 await test('the layers pass the check, no record stale or unowned', async () => {
   assert.deepEqual(
     await checkDecision({

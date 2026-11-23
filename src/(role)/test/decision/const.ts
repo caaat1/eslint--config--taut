@@ -70,4 +70,18 @@ export const roleTestDecision: readonly Decision[] = [
       'at runtime',
     rule: ruleCondition,
   },
+  {
+    decided,
+    entry: 'off',
+    files: [...fileCodeTest],
+    kind: 'relaxation',
+    lesson:
+      'a guard against untrusted input guards nothing where every input is ' +
+      'the test’s own',
+    reason:
+      'a test reads and writes inside the temporary directory it has just ' +
+      'made, under names from its own samples; the rule guards against a ' +
+      'path an attacker could steer, and a test takes no outside input',
+    rule: 'security/detect-non-literal-fs-filename',
+  },
 ]
