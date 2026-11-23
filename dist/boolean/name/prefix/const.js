@@ -1,0 +1,16 @@
+export const booleanNamePrefix = [
+    'is',
+    'are',
+    'has',
+    'have',
+    'can',
+    'should',
+    'was',
+    'were',
+    'does',
+    'did',
+    'will',
+    'requires',
+    'had',
+    'hasBeen',
+];

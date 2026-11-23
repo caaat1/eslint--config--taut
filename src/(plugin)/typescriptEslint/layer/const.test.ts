@@ -123,6 +123,12 @@ const tsconfig = {
 }
 
 const sources = {
+  'boolean.ts':
+    'export type Options = {\n  readonly hidden: boolean\n}\n' +
+    'export class Box {\n  public open = false\n}\n',
+  'booleanPrefixed.ts':
+    'export type Options = {\n  readonly isHidden: boolean\n}\n' +
+    'export class Box {\n  public isOpen = false\n}\n',
   'clean.ts': "export const answer = 'yes'\n",
   'index.ts':
     "const label: Record<string, string> = { key: 'value' }\n" +
@@ -196,4 +202,14 @@ await test('typed linting runs, every option valid, each hand-over holds', async
     'a switch over a string without a default passes'
   )
   assert.ok(!inPlain.includes('default-case'), 'default-case still runs')
+})
+
+await test('a declared boolean field needs a prefix, in types and classes', async () => {
+  const found = await lintTyped()
+  const naming = `${prefix}naming-convention`
+  const unprefixed = (found.get('boolean.ts') ?? []).filter(
+    (rule) => rule === naming
+  )
+  assert.equal(unprefixed.length, 2)
+  assert.ok(!(found.get('booleanPrefixed.ts') ?? []).includes(naming))
 })

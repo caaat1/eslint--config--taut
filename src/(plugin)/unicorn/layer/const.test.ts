@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-unicorn'
 
+import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
@@ -126,6 +127,28 @@ await test('arrow-body-style owns the arrow body, multiline values too', async (
   assert.ok(!expression.has(unicornRule), 'unicorn still asks for a block')
   assert.ok(!expression.has('arrow-body-style'), 'the expression is reported')
   assert.ok(block.has('arrow-body-style'), 'the block passes')
+})
+
+await test('a library’s option key is no boolean name of the house', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintText(
+    'export const options = { recursive: true }\nexport const shown = true\n',
+    { filePath: 'a.js' }
+  )
+  const found = (result?.messages ?? []).filter(
+    ({ ruleId }) => ruleId === `${prefix}consistent-boolean-name`
+  )
+  assert.deepEqual(
+    found.map(({ line }) => line),
+    [2]
+  )
+  const [, ...listed] = [
+    ...(found.at(0)?.message ?? '').matchAll(/`([^`]+)`/gv),
+  ].map(([, name]) => name)
+  assert.deepEqual(listed, booleanNamePrefix, 'unicorn’s prefixes drifted')
 })
 
 await test('negated groups expand even when no negation is saved', async () => {

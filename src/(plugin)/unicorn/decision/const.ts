@@ -1,6 +1,7 @@
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
+import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
@@ -47,12 +48,14 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     }),
     convention('consistent-boolean-name', {
       checkArguments: 'always',
-      checkFields: 'always',
+      checkFields: 'never',
       checkFunctions: 'always',
       checkMethods: 'always',
       checkVariables: 'always',
       ignore: [],
-      prefixes: { had: true, hasBeen: true },
+      prefixes: Object.fromEntries(
+        booleanNamePrefix.map((prefix) => [prefix, true])
+      ),
       wrappers: {},
     }),
     convention('consistent-conditional-object-spread', 'logical'),

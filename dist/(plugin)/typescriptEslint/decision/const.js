@@ -1,3 +1,4 @@
+import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintBaseline } from "../baseline/const.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
@@ -49,6 +50,11 @@ const byKind = {
             format: null,
             modifiers: ['requiresQuotes'],
             selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+        }, {
+            format: ['PascalCase'],
+            prefix: [...booleanNamePrefix],
+            selector: ['classProperty', 'parameterProperty', 'typeProperty'],
+            types: ['boolean'],
         }),
         convention('parameter-properties', { allow: [], prefer: 'class-property' }),
         convention('return-await', 'always'),

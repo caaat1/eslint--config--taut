@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint'
 
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
+import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
@@ -68,6 +69,12 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         format: null,
         modifiers: ['requiresQuotes'],
         selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+      },
+      {
+        format: ['PascalCase'],
+        prefix: [...booleanNamePrefix],
+        selector: ['classProperty', 'parameterProperty', 'typeProperty'],
+        types: ['boolean'],
       }
     ),
     convention('parameter-properties', { allow: [], prefer: 'class-property' }),

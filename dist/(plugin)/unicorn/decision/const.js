@@ -1,3 +1,4 @@
+import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
 const decided = '2026-11-16';
@@ -32,12 +33,12 @@ const byKind = {
         }),
         convention('consistent-boolean-name', {
             checkArguments: 'always',
-            checkFields: 'always',
+            checkFields: 'never',
             checkFunctions: 'always',
             checkMethods: 'always',
             checkVariables: 'always',
             ignore: [],
-            prefixes: { had: true, hasBeen: true },
+            prefixes: Object.fromEntries(booleanNamePrefix.map((prefix) => [prefix, true])),
             wrappers: {},
         }),
         convention('consistent-conditional-object-spread', 'logical'),
