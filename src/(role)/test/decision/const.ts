@@ -3,7 +3,7 @@ import type { Linter } from 'eslint'
 import { fileCodeJs } from '../../../(file)/(code)/js/const.ts'
 import { buildFileCodeTest } from '../../../(file)/(code)/test/build/function.ts'
 import { fileCodeTest } from '../../../(file)/(code)/test/const.ts'
-import { pluginImportXBaseline } from '../../../(plugin)/importX/baseline/const.ts'
+import { pluginImportXDecision } from '../../../(plugin)/importX/decision/const.ts'
 import { pluginPrettierOption } from '../../../(plugin)/prettier/option/const.ts'
 import { pluginStylisticBaseline } from '../../../(plugin)/stylistic/baseline/const.ts'
 import { pluginStylisticMaxLenIgnorePattern } from '../../../(plugin)/stylistic/max/len/ignore/pattern/const.ts'
@@ -40,6 +40,19 @@ function readEntry(config: Linter.Config, rule: string): Linter.RuleEntry {
     throw new Error(`${rule}: not in its baseline`)
   }
   return entry
+}
+
+function readRelaxationEntry(
+  decision: readonly Decision[],
+  rule: string
+): Linter.RuleEntry {
+  const found = decision.find(
+    (each) => each.rule === rule && each.kind === 'relaxation'
+  )
+  if (found?.kind !== 'relaxation') {
+    throw new Error(`${rule}: no relaxation to extend`)
+  }
+  return found.entry
 }
 
 export const roleTestDecision: readonly Decision[] = [
@@ -99,9 +112,10 @@ export const roleTestDecision: readonly Decision[] = [
   },
   {
     decided,
-    entry: extendRuleEntry(readEntry(pluginImportXBaseline, ruleExtraneous), {
-      devDependencies: true,
-    }),
+    entry: extendRuleEntry(
+      readRelaxationEntry(pluginImportXDecision, ruleExtraneous),
+      { devDependencies: true }
+    ),
     files: [...fileCodeTest],
     kind: 'relaxation',
     lesson:

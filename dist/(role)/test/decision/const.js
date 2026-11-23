@@ -1,7 +1,7 @@
 import { fileCodeJs } from "../../../(file)/(code)/js/const.js";
 import { buildFileCodeTest } from "../../../(file)/(code)/test/build/function.js";
 import { fileCodeTest } from "../../../(file)/(code)/test/const.js";
-import { pluginImportXBaseline } from "../../../(plugin)/importX/baseline/const.js";
+import { pluginImportXDecision } from "../../../(plugin)/importX/decision/const.js";
 import { pluginPrettierOption } from "../../../(plugin)/prettier/option/const.js";
 import { pluginStylisticBaseline } from "../../../(plugin)/stylistic/baseline/const.js";
 import { pluginStylisticMaxLenIgnorePattern } from "../../../(plugin)/stylistic/max/len/ignore/pattern/const.js";
@@ -31,6 +31,13 @@ function readEntry(config, rule) {
         throw new Error(`${rule}: not in its baseline`);
     }
     return entry;
+}
+function readRelaxationEntry(decision, rule) {
+    const found = decision.find((each) => each.rule === rule && each.kind === 'relaxation');
+    if (found?.kind !== 'relaxation') {
+        throw new Error(`${rule}: no relaxation to extend`);
+    }
+    return found.entry;
 }
 export const roleTestDecision = [
     {
@@ -80,9 +87,7 @@ export const roleTestDecision = [
     },
     {
         decided,
-        entry: extendRuleEntry(readEntry(pluginImportXBaseline, ruleExtraneous), {
-            devDependencies: true,
-        }),
+        entry: extendRuleEntry(readRelaxationEntry(pluginImportXDecision, ruleExtraneous), { devDependencies: true }),
         files: [...fileCodeTest],
         kind: 'relaxation',
         lesson: 'a dependency rule asks who will run the file; for a test, that is ' +

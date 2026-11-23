@@ -124,6 +124,35 @@ await test('the four relaxations take effect in code', async () => {
   }
 })
 
+await test('source may import a peer, not a devDependency', async () => {
+  const eslint = new ESLint({
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersWith(pluginImportXLayer),
+    }),
+    overrideConfigFile: true,
+  })
+  const isReported = async (code: string): Promise<boolean> => {
+    const [result] = await eslint.lintText(code, {
+      filePath: path.join(process.cwd(), 'src', 'probe.js'),
+    })
+    return (result?.messages ?? []).some(
+      ({ ruleId }) => ruleId === `${prefix}no-extraneous-dependencies`
+    )
+  }
+  assert.deepEqual(
+    {
+      devOnly: await isReported(
+        "import config from 'eslint-config-prettier'\n\nexport { config }\n"
+      ),
+      peer: await isReported(
+        "import { ESLint } from 'eslint'\n\nexport const tool = ESLint\n"
+      ),
+    },
+    { devOnly: true, peer: false }
+  )
+})
+
 await test('tripwire: no-unused-modules is still inert, so its relaxation stands', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unused-modules-'))
   await Promise.all([

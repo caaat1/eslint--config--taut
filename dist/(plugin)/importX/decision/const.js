@@ -1,7 +1,16 @@
 import { fileCode } from "../../../(file)/code/const.js";
+import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
+import { pluginImportXBaseline } from "../baseline/const.js";
 const decided = '2026-11-17';
 const prefix = 'import-x/';
+function readBaselineEntry(rule) {
+    const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`];
+    if (entry === undefined) {
+        throw new Error(`${rule}: not in the baseline`);
+    }
+    return entry;
+}
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }
@@ -121,6 +130,18 @@ const byKind = {
                 'that resolves to a parent folder, however spelled, which would ' +
                 'leave the grammar no way to share',
             rule: `${prefix}no-relative-parent-imports`,
+        },
+        {
+            decided: '2026-11-23',
+            entry: extendRuleEntry(readBaselineEntry('no-extraneous-dependencies'), {
+                peerDependencies: true,
+            }),
+            kind: 'relaxation',
+            lesson: 'a dependency rule must know who installs what: the package its ' +
+                'dependencies, the consumer its peers',
+            reason: 'a peer dependency is one the consumer installs for the package to ' +
+                'use; importing it is why it is declared',
+            rule: `${prefix}no-extraneous-dependencies`,
         },
     ],
 };

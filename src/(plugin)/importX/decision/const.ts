@@ -1,12 +1,24 @@
+import type { Linter } from 'eslint'
+
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
+import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
+import { pluginImportXBaseline } from '../baseline/const.ts'
 
 const decided = '2026-11-17'
 const prefix = 'import-x/'
+
+function readBaselineEntry(rule: string): Linter.RuleEntry {
+  const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`]
+  if (entry === undefined) {
+    throw new Error(`${rule}: not in the baseline`)
+  }
+  return entry
+}
 
 function convention(
   rule: string,
@@ -147,6 +159,20 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'that resolves to a parent folder, however spelled, which would ' +
         'leave the grammar no way to share',
       rule: `${prefix}no-relative-parent-imports`,
+    },
+    {
+      decided: '2026-11-23',
+      entry: extendRuleEntry(readBaselineEntry('no-extraneous-dependencies'), {
+        peerDependencies: true,
+      }),
+      kind: 'relaxation',
+      lesson:
+        'a dependency rule must know who installs what: the package its ' +
+        'dependencies, the consumer its peers',
+      reason:
+        'a peer dependency is one the consumer installs for the package to ' +
+        'use; importing it is why it is declared',
+      rule: `${prefix}no-extraneous-dependencies`,
     },
   ],
 }

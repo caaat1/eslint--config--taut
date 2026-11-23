@@ -186,7 +186,8 @@ await test('a test may import a devDependency, source may not', async () => {
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  const code = "import { ESLint } from 'eslint'\n\nexport const tool = ESLint\n"
+  const code =
+    "import config from 'eslint-config-prettier'\n\nexport { config }\n"
   const found = Object.fromEntries(
     await Promise.all(
       ['probe.js', 'probe.test.js'].map(
