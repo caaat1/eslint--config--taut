@@ -1,7 +1,9 @@
 import type { Linter } from 'eslint'
 
 import packageJson from './package.json' with { type: 'json' }
+import type { DecisionRelaxation } from './src/(decision)/relaxation/type.ts'
 import { buildEnvironmentNodeLayer } from './src/(environment)/node/layer/build/function.ts'
+import { fileCode } from './src/(file)/code/const.ts'
 import { pluginDeMorganLayer } from './src/(plugin)/deMorgan/layer/const.ts'
 import { pluginEslintCommentsLayer } from './src/(plugin)/eslintComments/layer/const.ts'
 import { pluginImportXLayer } from './src/(plugin)/importX/layer/const.ts'
@@ -22,8 +24,23 @@ import { coreLayer } from './src/core/layer/const.ts'
 import { buildProject } from './src/project/build/function.ts'
 import type { Project } from './src/project/type.ts'
 
+const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
+  decided: '2026-11-23',
+  entry: 'off',
+  files: [...fileCode],
+  kind: 'relaxation',
+  lesson:
+    'a presence rule counts comments; the house counts what a comment adds',
+  reason:
+    'the house writes no comment unless a constraint is invisible in the ' +
+    'code; a doc block on every declaration and an overview on every file ' +
+    'would restate what the names and types say, and drift from them',
+}
+
 export const taut: Project = buildProject({
-  decision: [],
+  decision: ['jsdoc/require-file-overview', 'jsdoc/require-jsdoc'].map(
+    (rule): DecisionRelaxation => ({ ...commentAdded, rule })
+  ),
   layer: [
     coreLayer,
     pluginTypescriptEslintLayer,
