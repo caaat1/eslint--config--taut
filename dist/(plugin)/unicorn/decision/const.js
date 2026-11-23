@@ -169,6 +169,15 @@ const byKind = {
     ],
     handover: [
         {
+            by: 'arrow-body-style',
+            decided: '2026-11-23',
+            kind: 'handover',
+            reason: 'arrow-body-style as-needed owns the arrow body; unicorn’s rule ' +
+                'turns a multiline value into a block, which as-needed reports, so ' +
+                'the two leave such an arrow no passing form',
+            rule: `${prefix}consistent-arrow-return-style`,
+        },
+        {
             by: '@typescript-eslint/member-ordering',
             decided,
             files: [...pluginTypescriptEslintFile],

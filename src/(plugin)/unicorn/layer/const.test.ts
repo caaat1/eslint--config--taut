@@ -98,6 +98,36 @@ test('the two relaxations take effect in code', async () => {
   assert.ok(!found.has(`${prefix}prefer-ternary`), 'prefer-ternary still on')
 })
 
+test('arrow-body-style owns the arrow body, multiline values too', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const lintArrow = async (code: string): Promise<Set<string | null>> => {
+    const [result] = await eslint.lintText(code, { filePath: 'a.js' })
+    return new Set((result?.messages ?? []).map(({ ruleId }) => ruleId))
+  }
+  const expression = await lintArrow(
+    'export function pair(values) {\n' +
+      '  return values.map((value) => ({\n' +
+      '    first: value,\n' +
+      '    second: value,\n' +
+      '  }))\n' +
+      '}\n'
+  )
+  const block = await lintArrow(
+    'export function pair(values) {\n' +
+      '  return values.map((value) => {\n' +
+      '    return { first: value, second: value }\n' +
+      '  })\n' +
+      '}\n'
+  )
+  const unicornRule = `${prefix}consistent-arrow-return-style`
+  assert.ok(!expression.has(unicornRule), 'unicorn still asks for a block')
+  assert.ok(!expression.has('arrow-body-style'), 'the expression is reported')
+  assert.ok(block.has('arrow-body-style'), 'the block passes')
+})
+
 test('negated groups expand even when no negation is saved', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
