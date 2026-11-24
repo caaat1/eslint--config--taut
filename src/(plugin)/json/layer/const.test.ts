@@ -181,3 +181,30 @@ await test('each misplacement is reported by its owner', async () => {
     )
   )
 })
+
+await test('VS Code’s keys pass anywhere under .vscode, house keys do not', async () => {
+  const eslint = new ESLint({
+    cwd: process.cwd(),
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const code = '{\n  "statusBar.background": "#3c4e23ff"\n}\n'
+  async function isCasingReported(sample: string): Promise<boolean> {
+    const [result] = await eslint.lintText(code, {
+      filePath: path.join(process.cwd(), sample),
+    })
+    return (result?.messages ?? []).some(
+      ({ ruleId }) => ruleId === `${pluginUnicornNamespace}/key-name-casing`
+    )
+  }
+  assert.deepEqual(
+    {
+      nested: await isCasingReported(
+        path.join('.vscode', 'settings', 'palette.hwb.jsonc')
+      ),
+      outside: await isCasingReported('palette.jsonc'),
+      top: await isCasingReported(path.join('.vscode', 'settings.json')),
+    },
+    { nested: false, outside: true, top: false }
+  )
+})
