@@ -25,22 +25,18 @@ function byModifier(kind: string): readonly string[] {
   ]
 }
 
-// The keys' order is the member order.
-const byKind = {
-  signature: ['signature', 'call-signature'],
-  field: byModifier('field'),
-  staticInitialization: ['static-initialization'],
-  constructor: [
+export const pluginTypescriptEslintMemberOrder: readonly string[] = [
+  ['signature', 'call-signature'],
+  byModifier('field'),
+  ['static-initialization'],
+  [
     'public-constructor',
     'protected-constructor',
     'private-constructor',
     'constructor',
   ],
-  accessor: byModifier('accessor'),
-  get: byModifier('get'),
-  set: byModifier('set'),
-  method: byModifier('method'),
-}
-
-export const pluginTypescriptEslintMemberOrder: readonly string[] =
-  Object.values(byKind).flat()
+  byModifier('accessor'),
+  byModifier('get'),
+  byModifier('set'),
+  byModifier('method'),
+].flat()
