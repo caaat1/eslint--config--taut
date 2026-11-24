@@ -127,6 +127,20 @@ export const taut: Project = buildProject({
         'a split by row kind outgrows the limit again',
       rule: 'max-lines',
     },
+    {
+      decided: '2026-11-24',
+      kind: 'policy',
+      options: [
+        {
+          allowList: {
+            pluginStylisticMaxLenIgnorePattern: true,
+            ruleMaxLen: true,
+          },
+        },
+      ],
+      reason: 'Len is ESLint’s, from the max-len rule these names point at',
+      rule: 'unicorn/name-replacements',
+    },
   ],
   layer: [
     coreLayer,
