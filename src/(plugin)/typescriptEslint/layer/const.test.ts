@@ -14,11 +14,12 @@ import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { readRules } from '../../../rules/read/function.ts'
+import { pluginTypescriptEslintNamespace } from '../namespace/const.ts'
 import { pluginTypescriptEslintReplacement } from '../replacement/const.ts'
 
 import { pluginTypescriptEslintLayer } from './const.ts'
 
-const prefix = '@typescript-eslint/'
+const prefix = `${pluginTypescriptEslintNamespace}/`
 const layer = [coreLayer, pluginTypescriptEslintLayer]
 const config = buildProjectConfig({ decision: [], layer })
 

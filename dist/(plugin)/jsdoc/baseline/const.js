@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-jsdoc';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'jsdoc/';
+import { pluginJsdocNamespace } from "../namespace/const.js";
+const prefix = `${pluginJsdocNamespace}/`;
 const contextDeclaration = [
     'ExportNamedDeclaration[declaration.type="VariableDeclaration"]',
     'Program > VariableDeclaration',
@@ -275,7 +276,7 @@ const atStrictest = {
 export const pluginJsdocBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/jsdoc',
-    plugins: { jsdoc: ensureEslintPlugin(plugin) },
+    plugins: { [pluginJsdocNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

@@ -11,6 +11,7 @@ import { checkDecision } from '../../../../../decision/check/function.ts'
 import { ensureEslintPlugin } from '../../../../../eslint/plugin/ensure/function.ts'
 import type { Layer } from '../../../../../layer/type.ts'
 import { buildProjectConfig } from '../../../../../project/config/build/function.ts'
+import { pluginImportXNamespace } from '../../../namespace/const.ts'
 import type { PluginImportXOrderVariant } from '../../variant/type.ts'
 
 import { buildPluginImportXOrderDecision } from './function.ts'
@@ -18,7 +19,7 @@ import { buildPluginImportXOrderDecision } from './function.ts'
 const registration: Linter.Config = {
   files: [...fileCode],
   languageOptions: { parser },
-  plugins: { 'import-x': ensureEslintPlugin(importX) },
+  plugins: { [pluginImportXNamespace]: ensureEslintPlugin(importX) },
 }
 
 function layersFor(variant: PluginImportXOrderVariant): Layer[] {

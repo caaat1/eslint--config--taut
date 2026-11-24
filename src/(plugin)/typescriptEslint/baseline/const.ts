@@ -6,9 +6,10 @@ import { patternNever } from '../../../(pattern)/never/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
+import { pluginTypescriptEslintNamespace } from '../namespace/const.ts'
 import { buildPluginTypescriptEslintReplacement } from '../replacement/build/function.ts'
 
-const prefix = '@typescript-eslint/'
+const prefix = `${pluginTypescriptEslintNamespace}/`
 
 const withoutOption = [
   'adjacent-overload-signatures',
@@ -297,7 +298,7 @@ export const pluginTypescriptEslintBaseline: Linter.Config = {
   files: [...pluginTypescriptEslintFile],
   languageOptions: { parser, parserOptions: { projectService: true } },
   name: 'taut/baseline/typescript-eslint',
-  plugins: { '@typescript-eslint': ensureEslintPlugin(plugin) },
+  plugins: { [pluginTypescriptEslintNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-security';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'security/';
+import { pluginSecurityNamespace } from "../namespace/const.js";
+const prefix = `${pluginSecurityNamespace}/`;
 const withoutOption = [
     'detect-bidi-characters',
     'detect-buffer-noassert',
@@ -22,6 +23,6 @@ const withoutOption = [
 export const pluginSecurityBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/security',
-    plugins: { security: ensureEslintPlugin(plugin) },
+    plugins: { [pluginSecurityNamespace]: ensureEslintPlugin(plugin) },
     rules: Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
 };

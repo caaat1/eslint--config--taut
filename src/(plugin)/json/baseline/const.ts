@@ -9,12 +9,15 @@ import { fileJson } from '../../../(file)/json/const.ts'
 import { fileJson5 } from '../../../(file)/json5/const.ts'
 import { fileJsonc } from '../../../(file)/jsonc/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginPrettierNamespace } from '../../prettier/namespace/const.ts'
 import { buildPluginUnicornMirror } from '../../unicorn/mirror/build/function.ts'
+import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
+import { pluginJsonNamespace } from '../namespace/const.ts'
 
 const plugins = {
-  json: ensureEslintPlugin(json),
-  prettier: ensureEslintPlugin(prettier),
-  unicorn: ensureEslintPlugin(unicorn),
+  [pluginJsonNamespace]: ensureEslintPlugin(json),
+  [pluginPrettierNamespace]: ensureEslintPlugin(prettier),
+  [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
 }
 
 const ruleOwn: Linter.RulesRecord = {

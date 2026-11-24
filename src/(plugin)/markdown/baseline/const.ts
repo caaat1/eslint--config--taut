@@ -5,9 +5,12 @@ import unicorn from 'eslint-plugin-unicorn'
 
 import { fileMarkdown } from '../../../(file)/markdown/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginPrettierNamespace } from '../../prettier/namespace/const.ts'
 import { buildPluginUnicornMirror } from '../../unicorn/mirror/build/function.ts'
+import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
+import { pluginMarkdownNamespace } from '../namespace/const.ts'
 
-const prefix = 'markdown/'
+const prefix = `${pluginMarkdownNamespace}/`
 
 const definition = {
   allowDefinitions: [],
@@ -47,9 +50,9 @@ export const pluginMarkdownBaseline: Linter.Config = {
   languageOptions: { frontmatter: 'yaml' },
   name: 'taut/baseline/markdown',
   plugins: {
-    markdown: ensureEslintPlugin(markdown),
-    prettier: ensureEslintPlugin(prettier),
-    unicorn: ensureEslintPlugin(unicorn),
+    [pluginMarkdownNamespace]: ensureEslintPlugin(markdown),
+    [pluginPrettierNamespace]: ensureEslintPlugin(prettier),
+    [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
   },
   rules: {
     ...Object.fromEntries(

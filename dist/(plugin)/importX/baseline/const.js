@@ -2,7 +2,8 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import plugin from 'eslint-plugin-import-x';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'import-x/';
+import { pluginImportXNamespace } from "../namespace/const.js";
+const prefix = `${pluginImportXNamespace}/`;
 const withoutOption = [
     'avoid-re-export-all',
     'default',
@@ -102,7 +103,7 @@ const atStrictest = {
 export const pluginImportXBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/import-x',
-    plugins: { 'import-x': ensureEslintPlugin(plugin) },
+    plugins: { [pluginImportXNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

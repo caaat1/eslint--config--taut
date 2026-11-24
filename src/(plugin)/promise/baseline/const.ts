@@ -3,8 +3,9 @@ import plugin from 'eslint-plugin-promise'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginPromiseNamespace } from '../namespace/const.ts'
 
-const prefix = 'promise/'
+const prefix = `${pluginPromiseNamespace}/`
 
 const withoutOption = [
   'avoid-new',
@@ -42,7 +43,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginPromiseBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/promise',
-  plugins: { promise: ensureEslintPlugin(plugin) },
+  plugins: { [pluginPromiseNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

@@ -3,8 +3,9 @@ import type { Linter } from 'eslint'
 
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
+import { pluginUnicornNamespace } from '../namespace/const.ts'
 
-const prefix = 'unicorn/'
+const prefix = `${pluginUnicornNamespace}/`
 
 const withoutOption = [
   'better-dom-traversing',
@@ -382,7 +383,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginUnicornBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/unicorn',
-  plugins: { unicorn: ensureEslintPlugin(plugin) },
+  plugins: { [pluginUnicornNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

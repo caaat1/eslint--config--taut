@@ -11,6 +11,7 @@ import { pluginImportXLayer } from '../../../../(plugin)/importX/layer/const.ts'
 import { pluginNLayer } from '../../../../(plugin)/n/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../../../(plugin)/typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../../../(plugin)/unicorn/layer/const.ts'
+import { pluginUnicornNamespace } from '../../../../(plugin)/unicorn/namespace/const.ts'
 import { coreLayer } from '../../../../core/layer/const.ts'
 import { checkDecision } from '../../../../decision/check/function.ts'
 import type { Layer } from '../../../../layer/type.ts'
@@ -49,7 +50,7 @@ const presence: Readonly<Record<string, () => boolean>> = {
 function listRelaxed(range: string): string[] {
   return buildEnvironmentNodeLayer({ engines: range })
     .decision.map(({ rule }) => rule)
-    .filter((rule) => rule.startsWith('unicorn/'))
+    .filter((rule) => rule.startsWith(`${pluginUnicornNamespace}/`))
 }
 
 async function lintFiles(

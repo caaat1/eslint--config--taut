@@ -4,10 +4,11 @@ import plugin from 'eslint-plugin-unicorn'
 import { fileCodeJs } from '../../../../(file)/(code)/js/const.ts'
 import { readDecisionEntry } from '../../../../decision/entry/read/function.ts'
 import { pluginUnicornLayer } from '../../layer/const.ts'
+import { pluginUnicornNamespace } from '../../namespace/const.ts'
 
 import type { PluginUnicornMirrorBuildSubject } from './subject/type.ts'
 
-const prefix = 'unicorn/'
+const prefix = `${pluginUnicornNamespace}/`
 const languageCode = 'js/js'
 
 function isForCode(

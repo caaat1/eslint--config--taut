@@ -1,6 +1,7 @@
 import { extendRuleEntry } from "../../../../rule/entry/extend/function.js";
+import { pluginTypescriptEslintNamespace } from "../../namespace/const.js";
 import { pluginTypescriptEslintReplacement } from "../const.js";
-const prefix = '@typescript-eslint/';
+const prefix = `${pluginTypescriptEslintNamespace}/`;
 function readCoreEntry(core, base) {
     for (const config of core.baseline) {
         const entry = config.rules?.[base];

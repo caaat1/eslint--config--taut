@@ -8,9 +8,10 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginJsdocBaseline } from '../baseline/const.ts'
+import { pluginJsdocNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-18'
-const prefix = 'jsdoc/'
+const prefix = `${pluginJsdocNamespace}/`
 
 function convention(
   rule: string,

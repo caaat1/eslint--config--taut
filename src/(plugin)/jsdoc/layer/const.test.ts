@@ -19,10 +19,11 @@ import { pluginRegexpLayer } from '../../regexp/layer/const.ts'
 import { pluginSecurityLayer } from '../../security/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginJsdocNamespace } from '../namespace/const.ts'
 
 import { pluginJsdocLayer } from './const.ts'
 
-const prefix = 'jsdoc/'
+const prefix = `${pluginJsdocNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,
@@ -255,7 +256,7 @@ await test('tripwire: checkUsedTypedefs still counts @param as a typedef', async
     overrideConfig: [
       {
         files: ['**/*.js'],
-        plugins: { jsdoc: plugin },
+        plugins: { [pluginJsdocNamespace]: plugin },
         rules: {
           'jsdoc/no-undefined-types': ['error', { checkUsedTypedefs: true }],
         },

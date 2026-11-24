@@ -2,9 +2,10 @@ import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginStylisticBaseline } from "../baseline/const.js";
 import { pluginStylisticMaxLenIgnorePattern } from "../max/len/ignore/pattern/const.js";
+import { pluginStylisticNamespace } from "../namespace/const.js";
 import { pluginStylisticPrettierRule } from "../prettier/rule/const.js";
 const decided = '2026-11-22';
-const prefix = '@stylistic/';
+const prefix = `${pluginStylisticNamespace}/`;
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }

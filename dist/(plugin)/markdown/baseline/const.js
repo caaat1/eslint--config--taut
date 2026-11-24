@@ -3,8 +3,11 @@ import prettier from 'eslint-plugin-prettier';
 import unicorn from 'eslint-plugin-unicorn';
 import { fileMarkdown } from "../../../(file)/markdown/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
+import { pluginPrettierNamespace } from "../../prettier/namespace/const.js";
 import { buildPluginUnicornMirror } from "../../unicorn/mirror/build/function.js";
-const prefix = 'markdown/';
+import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
+import { pluginMarkdownNamespace } from "../namespace/const.js";
+const prefix = `${pluginMarkdownNamespace}/`;
 const definition = {
     allowDefinitions: [],
     allowFootnoteDefinitions: [],
@@ -40,9 +43,9 @@ export const pluginMarkdownBaseline = {
     languageOptions: { frontmatter: 'yaml' },
     name: 'taut/baseline/markdown',
     plugins: {
-        markdown: ensureEslintPlugin(markdown),
-        prettier: ensureEslintPlugin(prettier),
-        unicorn: ensureEslintPlugin(unicorn),
+        [pluginMarkdownNamespace]: ensureEslintPlugin(markdown),
+        [pluginPrettierNamespace]: ensureEslintPlugin(prettier),
+        [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
     },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),

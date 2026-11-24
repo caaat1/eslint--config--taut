@@ -14,6 +14,7 @@ import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginPrettierNamespace } from '../namespace/const.ts'
 import { pluginPrettierOption } from '../option/const.ts'
 
 import { pluginPrettierLayer } from './const.ts'
@@ -61,9 +62,11 @@ async function lintPrettier(
 await test('the layer holds the one prettier rule, and no other', () => {
   assert.deepEqual(
     listLayerRule(pluginPrettierLayer).filter((rule) =>
-      rule.startsWith('prettier/')
+      rule.startsWith(`${pluginPrettierNamespace}/`)
     ),
-    Object.keys(plugin.rules ?? {}).map((name) => `prettier/${name}`)
+    Object.keys(plugin.rules ?? {}).map(
+      (name) => `${pluginPrettierNamespace}/${name}`
+    )
   )
 })
 

@@ -6,9 +6,10 @@ import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginNBaseline } from '../baseline/const.ts'
+import { pluginNNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-23'
-const prefix = 'n/'
+const prefix = `${pluginNNamespace}/`
 
 const globalPreferred = [
   'buffer',

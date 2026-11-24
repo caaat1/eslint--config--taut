@@ -3,8 +3,9 @@ import plugin from 'eslint-plugin-regexp'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginRegexpNamespace } from '../namespace/const.ts'
 
-const prefix = 'regexp/'
+const prefix = `${pluginRegexpNamespace}/`
 
 const withoutOption = [
   'confusing-quantifier',
@@ -125,7 +126,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginRegexpBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/regexp',
-  plugins: { regexp: ensureEslintPlugin(plugin) },
+  plugins: { [pluginRegexpNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

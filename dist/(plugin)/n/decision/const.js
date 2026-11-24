@@ -1,8 +1,9 @@
 import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginNBaseline } from "../baseline/const.js";
+import { pluginNNamespace } from "../namespace/const.js";
 const decided = '2026-11-23';
-const prefix = 'n/';
+const prefix = `${pluginNNamespace}/`;
 const globalPreferred = [
     'buffer',
     'console',

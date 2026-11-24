@@ -2,9 +2,10 @@ import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
+import { pluginRegexpNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-18'
-const prefix = 'regexp/'
+const prefix = `${pluginRegexpNamespace}/`
 
 function convention(
   rule: string,

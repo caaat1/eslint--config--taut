@@ -2,8 +2,9 @@ import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginImportXBaseline } from "../baseline/const.js";
+import { pluginImportXNamespace } from "../namespace/const.js";
 const decided = '2026-11-17';
-const prefix = 'import-x/';
+const prefix = `${pluginImportXNamespace}/`;
 function readBaselineEntry(rule) {
     const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`];
     if (entry === undefined) {

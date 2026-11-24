@@ -2,9 +2,10 @@ import type { Linter } from 'eslint'
 
 import type { Layer } from '../../../../layer/type.ts'
 import { extendRuleEntry } from '../../../../rule/entry/extend/function.ts'
+import { pluginTypescriptEslintNamespace } from '../../namespace/const.ts'
 import { pluginTypescriptEslintReplacement } from '../const.ts'
 
-const prefix = '@typescript-eslint/'
+const prefix = `${pluginTypescriptEslintNamespace}/`
 
 function readCoreEntry(core: Layer, base: string): Linter.RuleEntry {
   for (const config of core.baseline) {

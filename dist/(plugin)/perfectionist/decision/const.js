@@ -4,8 +4,9 @@ import { patternNever } from "../../../(pattern)/never/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginPerfectionistBaseline } from "../baseline/const.js";
+import { pluginPerfectionistNamespace } from "../namespace/const.js";
 const decided = '2026-11-18';
-const prefix = 'perfectionist/';
+const prefix = `${pluginPerfectionistNamespace}/`;
 const memberOrdering = '@typescript-eslint/member-ordering';
 function readBaselineEntry(rule) {
     const entry = pluginPerfectionistBaseline.rules?.[`${prefix}${rule}`];

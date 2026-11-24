@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-n';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'n/';
+import { pluginNNamespace } from "../namespace/const.js";
+const prefix = `${pluginNNamespace}/`;
 const withoutOption = [
     'global-require',
     'no-callback-literal',
@@ -50,7 +51,7 @@ const atStrictest = {
 export const pluginNBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/n',
-    plugins: { n: ensureEslintPlugin(plugin) },
+    plugins: { [pluginNNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

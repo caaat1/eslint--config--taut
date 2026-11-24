@@ -24,11 +24,12 @@ import { pluginRegexpLayer } from '../../regexp/layer/const.ts'
 import { pluginSecurityLayer } from '../../security/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginStylisticNamespace } from '../namespace/const.ts'
 import { pluginStylisticPrettierRule } from '../prettier/rule/const.ts'
 
 import { pluginStylisticLayer } from './const.ts'
 
-const prefix = '@stylistic/'
+const prefix = `${pluginStylisticNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

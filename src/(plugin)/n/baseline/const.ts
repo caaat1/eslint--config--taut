@@ -3,8 +3,9 @@ import plugin from 'eslint-plugin-n'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginNNamespace } from '../namespace/const.ts'
 
-const prefix = 'n/'
+const prefix = `${pluginNNamespace}/`
 
 const withoutOption = [
   'global-require',
@@ -56,7 +57,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginNBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/n',
-  plugins: { n: ensureEslintPlugin(plugin) },
+  plugins: { [pluginNNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

@@ -5,8 +5,9 @@ import { splitRuleEntry } from "../../../rule/entry/split/function.js";
 import { pluginTypescriptEslintBaseline } from "../baseline/const.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
 import { pluginTypescriptEslintMemberOrder } from "../member/order/const.js";
+import { pluginTypescriptEslintNamespace } from "../namespace/const.js";
 const decided = '2026-11-15';
-const prefix = '@typescript-eslint/';
+const prefix = `${pluginTypescriptEslintNamespace}/`;
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }

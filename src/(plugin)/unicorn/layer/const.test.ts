@@ -15,10 +15,11 @@ import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { readRules } from '../../../rules/read/function.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
+import { pluginUnicornNamespace } from '../namespace/const.ts'
 
 import { pluginUnicornLayer } from './const.ts'
 
-const prefix = 'unicorn/'
+const prefix = `${pluginUnicornNamespace}/`
 const layer = [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer]
 const config = buildProjectConfig({ decision: [], layer })
 

@@ -14,10 +14,11 @@ import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginImportXLayer } from '../../importX/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginPromiseNamespace } from '../namespace/const.ts'
 
 import { pluginPromiseLayer } from './const.ts'
 
-const prefix = 'promise/'
+const prefix = `${pluginPromiseNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

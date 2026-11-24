@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-unicorn';
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
 import { fileCode } from "../../../(file)/code/const.js";
-const prefix = 'unicorn/';
+import { pluginUnicornNamespace } from "../namespace/const.js";
+const prefix = `${pluginUnicornNamespace}/`;
 const withoutOption = [
     'better-dom-traversing',
     'consistent-arrow-return-style',
@@ -377,7 +378,7 @@ const atStrictest = {
 export const pluginUnicornBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/unicorn',
-    plugins: { unicorn: ensureEslintPlugin(plugin) },
+    plugins: { [pluginUnicornNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

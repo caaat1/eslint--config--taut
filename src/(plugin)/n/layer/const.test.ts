@@ -15,10 +15,11 @@ import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginImportXLayer } from '../../importX/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginNNamespace } from '../namespace/const.ts'
 
 import { pluginNLayer } from './const.ts'
 
-const prefix = 'n/'
+const prefix = `${pluginNNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

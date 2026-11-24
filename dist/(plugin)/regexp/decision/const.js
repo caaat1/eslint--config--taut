@@ -1,6 +1,7 @@
 import { fileCode } from "../../../(file)/code/const.js";
+import { pluginRegexpNamespace } from "../namespace/const.js";
 const decided = '2026-11-18';
-const prefix = 'regexp/';
+const prefix = `${pluginRegexpNamespace}/`;
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }

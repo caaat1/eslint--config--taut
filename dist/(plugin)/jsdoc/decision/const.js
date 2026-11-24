@@ -3,8 +3,9 @@ import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginJsdocBaseline } from "../baseline/const.js";
+import { pluginJsdocNamespace } from "../namespace/const.js";
 const decided = '2026-11-18';
-const prefix = 'jsdoc/';
+const prefix = `${pluginJsdocNamespace}/`;
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }

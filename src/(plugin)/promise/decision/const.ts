@@ -1,7 +1,8 @@
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
+import { pluginPromiseNamespace } from '../namespace/const.ts'
 
-const prefix = 'promise/'
+const prefix = `${pluginPromiseNamespace}/`
 
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [

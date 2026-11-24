@@ -7,10 +7,11 @@ import { ESLint } from 'eslint'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { buildLayer } from '../../../layer/build/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
+import { pluginEslintCommentsNamespace } from '../namespace/const.ts'
 
 import { pluginEslintCommentsLayer } from './const.ts'
 
-const prefix = '@eslint-community/eslint-comments/'
+const prefix = `${pluginEslintCommentsNamespace}/`
 const config = buildLayer(pluginEslintCommentsLayer)
 
 await test('the layer holds every rule the plugin has, and no other', () => {

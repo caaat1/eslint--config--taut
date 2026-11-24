@@ -19,10 +19,11 @@ import { pluginRegexpLayer } from '../../regexp/layer/const.ts'
 import { pluginSecurityLayer } from '../../security/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginPerfectionistNamespace } from '../namespace/const.ts'
 
 import { pluginPerfectionistLayer } from './const.ts'
 
-const prefix = 'perfectionist/'
+const prefix = `${pluginPerfectionistNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

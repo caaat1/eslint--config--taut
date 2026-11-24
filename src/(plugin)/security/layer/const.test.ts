@@ -12,10 +12,11 @@ import { pluginImportXLayer } from '../../importX/layer/const.ts'
 import { pluginPromiseLayer } from '../../promise/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginSecurityNamespace } from '../namespace/const.ts'
 
 import { pluginSecurityLayer } from './const.ts'
 
-const prefix = 'security/'
+const prefix = `${pluginSecurityNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

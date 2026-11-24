@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-promise';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'promise/';
+import { pluginPromiseNamespace } from "../namespace/const.js";
+const prefix = `${pluginPromiseNamespace}/`;
 const withoutOption = [
     'avoid-new',
     'no-multiple-resolved',
@@ -36,7 +37,7 @@ const atStrictest = {
 export const pluginPromiseBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/promise',
-    plugins: { promise: ensureEslintPlugin(plugin) },
+    plugins: { [pluginPromiseNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

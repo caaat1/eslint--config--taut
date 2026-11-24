@@ -4,8 +4,9 @@ import { Alphabet } from 'eslint-plugin-perfectionist/alphabet'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginPerfectionistNamespace } from '../namespace/const.ts'
 
-const prefix = 'perfectionist/'
+const prefix = `${pluginPerfectionistNamespace}/`
 
 const alphabetCharCode = Alphabet.generateCompleteAlphabet()
   .sortByCharCodeAt()
@@ -70,7 +71,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginPerfectionistBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/perfectionist',
-  plugins: { perfectionist: ensureEslintPlugin(plugin) },
+  plugins: { [pluginPerfectionistNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

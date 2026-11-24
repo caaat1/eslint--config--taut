@@ -2,6 +2,7 @@ import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 import type { Linter } from 'eslint'
 
 import { fileCode } from '../../../(file)/code/const.ts'
+import { pluginEslintCommentsNamespace } from '../namespace/const.ts'
 
 export const pluginEslintCommentsBaseline: readonly Linter.Config[] = [
   {
@@ -14,7 +15,7 @@ export const pluginEslintCommentsBaseline: readonly Linter.Config[] = [
   {
     files: [...fileCode],
     name: 'taut/baseline/eslint-comments',
-    plugins: { '@eslint-community/eslint-comments': plugin },
+    plugins: { [pluginEslintCommentsNamespace]: plugin },
     rules: {
       '@eslint-community/eslint-comments/disable-enable-pair': [
         'error',

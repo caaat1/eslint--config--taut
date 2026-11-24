@@ -2,8 +2,9 @@ import { fileMarkdown } from "../../../(file)/markdown/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
 import { pluginMarkdownBaseline } from "../baseline/const.js";
+import { pluginMarkdownNamespace } from "../namespace/const.js";
 const decided = '2026-11-23';
-const prefix = 'markdown/';
+const prefix = `${pluginMarkdownNamespace}/`;
 const nameFixed = [
     'AGENTS',
     'CHANGELOG',

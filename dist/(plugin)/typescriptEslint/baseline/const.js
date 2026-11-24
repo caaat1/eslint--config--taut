@@ -4,8 +4,9 @@ import { patternNever } from "../../../(pattern)/never/const.js";
 import { coreLayer } from "../../../core/layer/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
+import { pluginTypescriptEslintNamespace } from "../namespace/const.js";
 import { buildPluginTypescriptEslintReplacement } from "../replacement/build/function.js";
-const prefix = '@typescript-eslint/';
+const prefix = `${pluginTypescriptEslintNamespace}/`;
 const withoutOption = [
     'adjacent-overload-signatures',
     'ban-tslint-comment',
@@ -291,7 +292,7 @@ export const pluginTypescriptEslintBaseline = {
     files: [...pluginTypescriptEslintFile],
     languageOptions: { parser, parserOptions: { projectService: true } },
     name: 'taut/baseline/typescript-eslint',
-    plugins: { '@typescript-eslint': ensureEslintPlugin(plugin) },
+    plugins: { [pluginTypescriptEslintNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

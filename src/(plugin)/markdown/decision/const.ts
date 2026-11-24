@@ -7,9 +7,10 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
 import { pluginMarkdownBaseline } from '../baseline/const.ts'
+import { pluginMarkdownNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-23'
-const prefix = 'markdown/'
+const prefix = `${pluginMarkdownNamespace}/`
 
 const nameFixed = [
   'AGENTS',

@@ -7,11 +7,14 @@ import { fileJson } from "../../../(file)/json/const.js";
 import { fileJson5 } from "../../../(file)/json5/const.js";
 import { fileJsonc } from "../../../(file)/jsonc/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
+import { pluginPrettierNamespace } from "../../prettier/namespace/const.js";
 import { buildPluginUnicornMirror } from "../../unicorn/mirror/build/function.js";
+import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
+import { pluginJsonNamespace } from "../namespace/const.js";
 const plugins = {
-    json: ensureEslintPlugin(json),
-    prettier: ensureEslintPlugin(prettier),
-    unicorn: ensureEslintPlugin(unicorn),
+    [pluginJsonNamespace]: ensureEslintPlugin(json),
+    [pluginPrettierNamespace]: ensureEslintPlugin(prettier),
+    [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
 };
 const ruleOwn = {
     'json/no-duplicate-keys': 'error',

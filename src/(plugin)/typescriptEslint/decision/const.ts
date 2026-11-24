@@ -11,9 +11,10 @@ import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
 import { pluginTypescriptEslintMemberOrder } from '../member/order/const.ts'
+import { pluginTypescriptEslintNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-15'
-const prefix = '@typescript-eslint/'
+const prefix = `${pluginTypescriptEslintNamespace}/`
 
 function convention(
   rule: string,

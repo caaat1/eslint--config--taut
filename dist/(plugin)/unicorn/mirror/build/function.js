@@ -2,7 +2,8 @@ import plugin from 'eslint-plugin-unicorn';
 import { fileCodeJs } from "../../../../(file)/(code)/js/const.js";
 import { readDecisionEntry } from "../../../../decision/entry/read/function.js";
 import { pluginUnicornLayer } from "../../layer/const.js";
-const prefix = 'unicorn/';
+import { pluginUnicornNamespace } from "../../namespace/const.js";
+const prefix = `${pluginUnicornNamespace}/`;
 const languageCode = 'js/js';
 function isForCode(files) {
     return (files === undefined ||

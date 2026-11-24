@@ -17,6 +17,8 @@ import { pluginPrettierLayer } from '../../prettier/layer/const.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
+import { pluginJsonNamespace } from '../namespace/const.ts'
 
 import { pluginJsonLayer } from './const.ts'
 
@@ -125,9 +127,9 @@ await test('the layer holds every JSON rule of json and unicorn', () => {
         )
       )
     })
-    .map(([name]) => `unicorn/${name}`)
+    .map(([name]) => `${pluginUnicornNamespace}/${name}`)
   const expected = [
-    ...Object.keys(json.rules).map((name) => `json/${name}`),
+    ...Object.keys(json.rules).map((name) => `${pluginJsonNamespace}/${name}`),
     ...unicornJson,
     'prettier/prettier',
   ].toSorted((left, right) => left.localeCompare(right))

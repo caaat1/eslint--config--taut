@@ -10,9 +10,10 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginUnicornBaseline } from '../baseline/const.ts'
+import { pluginUnicornNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-16'
-const prefix = 'unicorn/'
+const prefix = `${pluginUnicornNamespace}/`
 
 function convention(
   rule: string,

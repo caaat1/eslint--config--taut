@@ -8,9 +8,10 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginImportXBaseline } from '../baseline/const.ts'
+import { pluginImportXNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-17'
-const prefix = 'import-x/'
+const prefix = `${pluginImportXNamespace}/`
 
 function readBaselineEntry(rule: string): Linter.RuleEntry {
   const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`]

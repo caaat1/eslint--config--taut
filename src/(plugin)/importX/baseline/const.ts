@@ -4,8 +4,9 @@ import plugin from 'eslint-plugin-import-x'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginImportXNamespace } from '../namespace/const.ts'
 
-const prefix = 'import-x/'
+const prefix = `${pluginImportXNamespace}/`
 
 const withoutOption = [
   'avoid-re-export-all',
@@ -109,7 +110,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginImportXBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/import-x',
-  plugins: { 'import-x': ensureEslintPlugin(plugin) },
+  plugins: { [pluginImportXNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

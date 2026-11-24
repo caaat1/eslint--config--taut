@@ -4,9 +4,10 @@ import type { Linter } from 'eslint'
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
+import { pluginStylisticNamespace } from '../namespace/const.ts'
 import { pluginStylisticPrettierRule } from '../prettier/rule/const.ts'
 
-const prefix = '@stylistic/'
+const prefix = `${pluginStylisticNamespace}/`
 
 const withoutOption = [
   ...pluginStylisticPrettierRule,
@@ -92,7 +93,7 @@ const atStrictest: Linter.RulesRecord = {
 export const pluginStylisticBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/stylistic',
-  plugins: { '@stylistic': ensureEslintPlugin(plugin) },
+  plugins: { [pluginStylisticNamespace]: ensureEslintPlugin(plugin) },
   rules: {
     ...Object.fromEntries(
       withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])

@@ -17,11 +17,12 @@ import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { readRules } from '../../../rules/read/function.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginImportXNamespace } from '../namespace/const.ts'
 
 import { buildPluginImportXLayer } from './build/function.ts'
 import { pluginImportXLayer } from './const.ts'
 
-const prefix = 'import-x/'
+const prefix = `${pluginImportXNamespace}/`
 
 function layersWith(importX: Layer): Layer[] {
   return [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer, importX]
@@ -166,7 +167,7 @@ await test('tripwire: no-unused-modules is still inert, so its relaxation stands
     cwd,
     overrideConfig: [
       {
-        plugins: { 'import-x': ensureEslintPlugin(plugin) },
+        plugins: { [pluginImportXNamespace]: ensureEslintPlugin(plugin) },
         rules: {
           [`${prefix}no-unused-modules`]: [
             'error',

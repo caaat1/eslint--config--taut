@@ -4,6 +4,7 @@ import { fileJson } from "../../../(file)/json/const.js";
 import { fileJson5 } from "../../../(file)/json5/const.js";
 import { fileJsonc } from "../../../(file)/jsonc/const.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
+import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
 const decided = '2026-11-22';
 const fileJsonAll = [...fileJson, ...fileJsonc, ...fileJson5];
 function handover(rule) {
@@ -14,7 +15,7 @@ function handover(rule) {
         kind: 'handover',
         reason: 'layout has one owner: Prettier formats JSON as it formats code, ' +
             'and this rule either repeats what Prettier prints or contradicts it',
-        rule: `unicorn/${rule}`,
+        rule: `${pluginUnicornNamespace}/${rule}`,
     };
 }
 export const pluginJsonDecision = [

@@ -1,7 +1,8 @@
 import plugin from 'eslint-plugin-regexp';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'regexp/';
+import { pluginRegexpNamespace } from "../namespace/const.js";
+const prefix = `${pluginRegexpNamespace}/`;
 const withoutOption = [
     'confusing-quantifier',
     'control-character-escape',
@@ -119,7 +120,7 @@ const atStrictest = {
 export const pluginRegexpBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/regexp',
-    plugins: { regexp: ensureEslintPlugin(plugin) },
+    plugins: { [pluginRegexpNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

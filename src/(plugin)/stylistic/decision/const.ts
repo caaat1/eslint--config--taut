@@ -8,10 +8,11 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginStylisticBaseline } from '../baseline/const.ts'
 import { pluginStylisticMaxLenIgnorePattern } from '../max/len/ignore/pattern/const.ts'
+import { pluginStylisticNamespace } from '../namespace/const.ts'
 import { pluginStylisticPrettierRule } from '../prettier/rule/const.ts'
 
 const decided = '2026-11-22'
-const prefix = '@stylistic/'
+const prefix = `${pluginStylisticNamespace}/`
 
 function convention(
   rule: string,

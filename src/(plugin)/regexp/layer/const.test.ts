@@ -16,10 +16,11 @@ import { pluginPromiseLayer } from '../../promise/layer/const.ts'
 import { pluginSecurityLayer } from '../../security/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginRegexpNamespace } from '../namespace/const.ts'
 
 import { pluginRegexpLayer } from './const.ts'
 
-const prefix = 'regexp/'
+const prefix = `${pluginRegexpNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

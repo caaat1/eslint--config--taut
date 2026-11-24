@@ -10,7 +10,10 @@ import { ensureEslintPlugin } from '../../../../eslint/plugin/ensure/function.ts
 import { buildProjectConfig } from '../../../../project/config/build/function.ts'
 import { compareRules } from '../../../../rules/compare/function.ts'
 import { readRules } from '../../../../rules/read/function.ts'
+import { pluginJsonNamespace } from '../../../json/namespace/const.ts'
+import { pluginMarkdownNamespace } from '../../../markdown/namespace/const.ts'
 import { pluginUnicornLayer } from '../../layer/const.ts'
+import { pluginUnicornNamespace } from '../../namespace/const.ts'
 
 import { buildPluginUnicornMirror } from './function.ts'
 
@@ -21,9 +24,9 @@ const fileByLanguage: Readonly<Record<string, string>> = {
   'markdown/gfm': 'a.md',
 }
 const plugins = {
-  json: ensureEslintPlugin(json),
-  markdown: ensureEslintPlugin(markdown),
-  unicorn: ensureEslintPlugin(unicorn),
+  [pluginJsonNamespace]: ensureEslintPlugin(json),
+  [pluginMarkdownNamespace]: ensureEslintPlugin(markdown),
+  [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
 }
 
 async function readLanguageRules(

@@ -3,8 +3,9 @@ import plugin from 'eslint-plugin-security'
 
 import { fileCode } from '../../../(file)/code/const.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
+import { pluginSecurityNamespace } from '../namespace/const.ts'
 
-const prefix = 'security/'
+const prefix = `${pluginSecurityNamespace}/`
 
 const withoutOption = [
   'detect-bidi-characters',
@@ -27,7 +28,7 @@ const withoutOption = [
 export const pluginSecurityBaseline: Linter.Config = {
   files: [...fileCode],
   name: 'taut/baseline/security',
-  plugins: { security: ensureEslintPlugin(plugin) },
+  plugins: { [pluginSecurityNamespace]: ensureEslintPlugin(plugin) },
   rules: Object.fromEntries(
     withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])
   ),

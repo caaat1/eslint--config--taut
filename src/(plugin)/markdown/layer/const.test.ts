@@ -17,6 +17,8 @@ import { pluginPrettierLayer } from '../../prettier/layer/const.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
+import { pluginMarkdownNamespace } from '../namespace/const.ts'
 
 import { pluginMarkdownLayer } from './const.ts'
 
@@ -118,9 +120,11 @@ await test('the layer holds every Markdown rule of markdown and unicorn', () => 
         )
       )
     })
-    .map(([name]) => `unicorn/${name}`)
+    .map(([name]) => `${pluginUnicornNamespace}/${name}`)
   const expected = [
-    ...Object.keys(markdown.rules).map((name) => `markdown/${name}`),
+    ...Object.keys(markdown.rules).map(
+      (name) => `${pluginMarkdownNamespace}/${name}`
+    ),
     ...unicornMarkdown,
     'prettier/prettier',
   ].toSorted((left, right) => left.localeCompare(right))

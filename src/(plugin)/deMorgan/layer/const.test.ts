@@ -17,10 +17,11 @@ import { pluginRegexpLayer } from '../../regexp/layer/const.ts'
 import { pluginSecurityLayer } from '../../security/layer/const.ts'
 import { pluginTypescriptEslintLayer } from '../../typescriptEslint/layer/const.ts'
 import { pluginUnicornLayer } from '../../unicorn/layer/const.ts'
+import { pluginDeMorganNamespace } from '../namespace/const.ts'
 
 import { pluginDeMorganLayer } from './const.ts'
 
-const prefix = 'de-morgan/'
+const prefix = `${pluginDeMorganNamespace}/`
 const layer = [
   coreLayer,
   pluginTypescriptEslintLayer,

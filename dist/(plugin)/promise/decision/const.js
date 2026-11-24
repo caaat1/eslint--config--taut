@@ -1,5 +1,6 @@
 import { fileCode } from "../../../(file)/code/const.js";
-const prefix = 'promise/';
+import { pluginPromiseNamespace } from "../namespace/const.js";
+const prefix = `${pluginPromiseNamespace}/`;
 const byKind = {
     convention: [
         {

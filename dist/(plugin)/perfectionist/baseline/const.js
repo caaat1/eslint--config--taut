@@ -2,7 +2,8 @@ import plugin from 'eslint-plugin-perfectionist';
 import { Alphabet } from 'eslint-plugin-perfectionist/alphabet';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-const prefix = 'perfectionist/';
+import { pluginPerfectionistNamespace } from "../namespace/const.js";
+const prefix = `${pluginPerfectionistNamespace}/`;
 const alphabetCharCode = Alphabet.generateCompleteAlphabet()
     .sortByCharCodeAt()
     .getCharacters();
@@ -63,7 +64,7 @@ const atStrictest = {
 export const pluginPerfectionistBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/perfectionist',
-    plugins: { perfectionist: ensureEslintPlugin(plugin) },
+    plugins: { [pluginPerfectionistNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

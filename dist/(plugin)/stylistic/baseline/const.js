@@ -2,8 +2,9 @@ import plugin from '@stylistic/eslint-plugin';
 import { fileCode } from "../../../(file)/code/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
+import { pluginStylisticNamespace } from "../namespace/const.js";
 import { pluginStylisticPrettierRule } from "../prettier/rule/const.js";
-const prefix = '@stylistic/';
+const prefix = `${pluginStylisticNamespace}/`;
 const withoutOption = [
     ...pluginStylisticPrettierRule,
     'exp-jsx-props-style',
@@ -86,7 +87,7 @@ const atStrictest = {
 export const pluginStylisticBaseline = {
     files: [...fileCode],
     name: 'taut/baseline/stylistic',
-    plugins: { '@stylistic': ensureEslintPlugin(plugin) },
+    plugins: { [pluginStylisticNamespace]: ensureEslintPlugin(plugin) },
     rules: {
         ...Object.fromEntries(withoutOption.map((rule) => [`${prefix}${rule}`, 'error'])),
         ...Object.fromEntries(Object.entries(atStrictest).map(([rule, entry]) => [

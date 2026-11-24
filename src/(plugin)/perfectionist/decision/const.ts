@@ -10,9 +10,10 @@ import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginPerfectionistBaseline } from '../baseline/const.ts'
+import { pluginPerfectionistNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-18'
-const prefix = 'perfectionist/'
+const prefix = `${pluginPerfectionistNamespace}/`
 const memberOrdering = '@typescript-eslint/member-ordering'
 
 function readBaselineEntry(rule: string): Linter.RuleEntry {

@@ -4,8 +4,9 @@ import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginUnicornBaseline } from "../baseline/const.js";
+import { pluginUnicornNamespace } from "../namespace/const.js";
 const decided = '2026-11-16';
-const prefix = 'unicorn/';
+const prefix = `${pluginUnicornNamespace}/`;
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule: `${prefix}${rule}` };
 }
