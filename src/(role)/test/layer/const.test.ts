@@ -304,7 +304,10 @@ await test('a test states its numbers literally, in both languages', async () =>
   const found = Object.fromEntries(
     results.map(({ filePath, messages }) => [
       path.basename(filePath),
-      messages.some(({ ruleId }) => ruleId?.endsWith('no-magic-numbers')),
+      messages.some(
+        ({ ruleId }) =>
+          typeof ruleId === 'string' && ruleId.endsWith('no-magic-numbers')
+      ),
     ])
   )
   assert.deepEqual(found, {

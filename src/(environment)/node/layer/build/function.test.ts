@@ -90,9 +90,15 @@ await test('Node’s globals are declared, CommonJS names only in .cjs', async (
       'name.js': 'export const here = __dirname\n',
     }
   )
-  assert.ok(!found['global.js']?.includes('no-undef'), 'process undefined')
-  assert.ok(!found['name.cjs']?.includes('no-undef'), '__dirname undefined')
-  assert.ok(found['name.js']?.includes('no-undef'), '__dirname in ESM')
+  assert.ok(
+    !(found['global.js'] ?? []).includes('no-undef'),
+    'process undefined'
+  )
+  assert.ok(
+    !(found['name.cjs'] ?? []).includes('no-undef'),
+    '__dirname undefined'
+  )
+  assert.ok((found['name.js'] ?? []).includes('no-undef'), '__dirname in ESM')
 })
 
 await test('Node’s own modules may be imported', async () => {
@@ -110,8 +116,8 @@ await test('Node’s own modules may be imported', async () => {
     buildProjectConfig({ decision: [], layer: layerOther }),
     files
   )
-  assert.ok(!withNode['read.js']?.includes(rule), 'still reported')
-  assert.ok(withoutNode['read.js']?.includes(rule), 'never reported')
+  assert.ok(!(withNode['read.js'] ?? []).includes(rule), 'still reported')
+  assert.ok((withoutNode['read.js'] ?? []).includes(rule), 'never reported')
 })
 
 await test('the oldest Node line decides which newer-API rules give way', () => {

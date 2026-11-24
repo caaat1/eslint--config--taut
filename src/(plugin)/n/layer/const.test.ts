@@ -121,8 +121,8 @@ await test('a bin may await at the top level, a library may not', async () => {
     'run.js': 'export async function run() {}\n',
   })
   const rule = `${prefix}no-top-level-await`
-  assert.ok(!found['cli.js']?.includes(rule), 'the bin is reported')
-  assert.ok(found['library.js']?.includes(rule), 'the library passes')
+  assert.ok(!(found['cli.js'] ?? []).includes(rule), 'the bin is reported')
+  assert.ok((found['library.js'] ?? []).includes(rule), 'the library passes')
 })
 
 await test('each convention reports its misplacement', async () => {
@@ -134,7 +134,7 @@ await test('each convention reports its misplacement', async () => {
     'run.js': 'export function run() {}\n',
   })
   for (const [name, { rule }] of Object.entries(misplaced)) {
-    assert.ok(found[name]?.includes(rule), `${name}: ${rule} silent`)
+    assert.ok((found[name] ?? []).includes(rule), `${name}: ${rule} silent`)
   }
 })
 
@@ -156,5 +156,8 @@ await test('typed linting runs with every option valid, no-sync too', async () =
   })
   assert.deepEqual(found['clean.js'], [])
   assert.deepEqual(found['clean.ts'], [])
-  assert.ok(found['read.ts']?.includes(`${prefix}no-sync`), 'no-sync silent')
+  assert.ok(
+    (found['read.ts'] ?? []).includes(`${prefix}no-sync`),
+    'no-sync silent'
+  )
 })
