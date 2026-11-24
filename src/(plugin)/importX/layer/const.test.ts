@@ -161,6 +161,71 @@ await test('source may import a peer, not a devDependency', async () => {
   )
 })
 
+async function makeTypedProject(
+  files: Readonly<Record<string, string>>
+): Promise<string> {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-'))
+  await Promise.all([
+    writeFile(
+      path.join(cwd, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: { module: 'nodenext', noEmit: true, strict: true },
+        include: ['*.ts'],
+      })
+    ),
+    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
+    ...Object.entries(files).map(async ([name, code]) => {
+      await writeFile(path.join(cwd, name), code)
+    }),
+  ])
+  return cwd
+}
+
+await test('type imports count toward max-dependencies in no file', async () => {
+  const names = Array.from({ length: 11 })
+    .keys()
+    .map((index) => `Type${String(index)}`)
+    .toArray()
+  const ending = '\nexport const one = 1\n'
+  const files: Readonly<Record<string, string>> = {
+    'typed.ts':
+      names
+        .map((name) => `import type { ${name} } from './${name}.ts'\n`)
+        .join('') + ending,
+    'valued.js':
+      names.map((name) => `import { ${name} } from './${name}.js'\n`).join('') +
+      ending,
+    'valued.ts':
+      names.map((name) => `import { ${name} } from './${name}.js'\n`).join('') +
+      ending,
+  }
+  const cwd = await makeTypedProject(files)
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersWith(pluginImportXLayer),
+    }),
+    overrideConfigFile: true,
+  })
+  const results = await eslint.lintFiles(Object.keys(files))
+  assert.deepEqual(
+    results.flatMap(({ messages }) =>
+      messages.filter(({ fatal }) => fatal ?? false)
+    ),
+    []
+  )
+  assert.deepEqual(
+    Object.fromEntries(
+      results.map(({ filePath, messages }) => [
+        path.basename(filePath),
+        messages.some(({ ruleId }) => ruleId === `${prefix}max-dependencies`),
+      ])
+    ),
+    { 'typed.ts': false, 'valued.js': true, 'valued.ts': true }
+  )
+})
+
 await test('tripwire: no-unused-modules is still inert, so its relaxation stands', async () => {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-unused-modules-'))
   await Promise.all([
@@ -191,18 +256,9 @@ await test('tripwire: no-unused-modules is still inert, so its relaxation stands
 })
 
 await test('typed linting runs with every option valid', async () => {
-  const cwd = await mkdtemp(path.join(tmpdir(), 'taut-import-x-'))
-  await Promise.all([
-    writeFile(
-      path.join(cwd, 'tsconfig.json'),
-      JSON.stringify({
-        compilerOptions: { module: 'nodenext', noEmit: true, strict: true },
-        include: ['*.ts'],
-      })
-    ),
-    writeFile(path.join(cwd, 'package.json'), '{"type":"module"}\n'),
-    writeFile(path.join(cwd, 'clean.ts'), "export const answer = 'yes'\n"),
-  ])
+  const cwd = await makeTypedProject({
+    'clean.ts': "export const answer = 'yes'\n",
+  })
   const eslint = new ESLint({
     cwd,
     overrideConfig: buildProjectConfig({

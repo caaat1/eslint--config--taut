@@ -153,6 +153,16 @@ export const roleTestDecision: readonly Decision[] = [
     rule: 'import-x/max-dependencies',
   },
   {
+    decided: '2026-11-24',
+    files: [...fileCodeTest],
+    kind: 'measure',
+    options: [{ max: 500 }],
+    reason:
+      'a test file holds one unit’s cases and grows with its behaviour, ' +
+      'one test file per unit',
+    rule: 'max-lines',
+  },
+  {
     ...numberLiteral,
     decided,
     entry: 'off',

@@ -92,6 +92,18 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       maxModuleGraphSizeAllowed: 20,
     }),
     measure('max-dependencies', { ignoreTypeImports: false, max: 10 }),
+    {
+      decided: '2026-11-24',
+      files: [...pluginTypescriptEslintFile],
+      kind: 'measure',
+      options: [{ ignoreTypeImports: true, max: 10 }],
+      reason:
+        'type imports erase at build and the house writes one type per ' +
+        'file, so they count granularity, not coupling; TypeScript files ' +
+        'only, as the rule then counts nothing in JavaScript, whose parser ' +
+        'marks no import kind',
+      rule: `${prefix}max-dependencies`,
+    },
   ],
   policy: [
     policy('no-restricted-paths'),

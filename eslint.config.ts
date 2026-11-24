@@ -115,6 +115,18 @@ export const taut: Project = buildProject({
         'names and indexes, and takes no outside input',
       rule: 'security/detect-object-injection',
     },
+    {
+      decided: '2026-11-24',
+      entry: 'off',
+      files: ['src/**/baseline/const.ts'],
+      kind: 'relaxation',
+      lesson:
+        'a length limit measures code; a table has the length of its data',
+      reason:
+        'a baseline is a rule table as long as its plugin’s rule list, and ' +
+        'a split by row kind outgrows the limit again',
+      rule: 'max-lines',
+    },
   ],
   layer: [
     coreLayer,
