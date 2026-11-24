@@ -1,21 +1,10 @@
-import json from '@eslint/json';
-import prettier from 'eslint-plugin-prettier';
-import unicorn from 'eslint-plugin-unicorn';
 import { fileJsonLock } from "../../../(file)/(json)/lock/const.js";
 import { fileJsoncTool } from "../../../(file)/(jsonc)/tool/const.js";
 import { fileJson } from "../../../(file)/json/const.js";
 import { fileJson5 } from "../../../(file)/json5/const.js";
 import { fileJsonc } from "../../../(file)/jsonc/const.js";
-import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
-import { pluginPrettierNamespace } from "../../prettier/namespace/const.js";
 import { buildPluginUnicornMirror } from "../../unicorn/mirror/build/function.js";
-import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
-import { pluginJsonNamespace } from "../namespace/const.js";
-const plugins = {
-    [pluginJsonNamespace]: ensureEslintPlugin(json),
-    [pluginPrettierNamespace]: ensureEslintPlugin(prettier),
-    [pluginUnicornNamespace]: ensureEslintPlugin(unicorn),
-};
+import { pluginJsonBaselinePlugin } from "./plugin/const.js";
 const ruleOwn = {
     'json/no-duplicate-keys': 'error',
     'json/no-empty-keys': 'error',
@@ -56,7 +45,7 @@ export const pluginJsonBaseline = [
         ignores: [...fileJsoncTool],
         language: 'json/json',
         name: 'taut/baseline/json',
-        plugins,
+        plugins: pluginJsonBaselinePlugin,
         rules: buildRule('json/json'),
     },
     {
@@ -64,14 +53,14 @@ export const pluginJsonBaseline = [
         language: 'json/jsonc',
         languageOptions: { allowTrailingCommas: false },
         name: 'taut/baseline/jsonc',
-        plugins,
+        plugins: pluginJsonBaselinePlugin,
         rules: buildRule('json/jsonc'),
     },
     {
         files: [...fileJson5],
         language: 'json/json5',
         name: 'taut/baseline/json5',
-        plugins,
+        plugins: pluginJsonBaselinePlugin,
         rules: buildRule('json/json5'),
     },
 ];
