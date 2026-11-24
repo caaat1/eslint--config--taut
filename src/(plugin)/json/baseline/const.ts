@@ -29,12 +29,13 @@ const ruleOwn: Linter.RulesRecord = {
   'unicorn/key-name-casing': [
     'error',
     {
-      PascalCase: false,
-      SCREAMING_SNAKE_CASE: false,
+      ...Object.fromEntries(
+        ['PascalCase', 'SCREAMING_SNAKE_CASE', 'kebab-case', 'snake_case'].map(
+          (style) => [style, false]
+        )
+      ),
       camelCase: true,
       ignore: [],
-      'kebab-case': false,
-      snake_case: false,
     },
   ],
   'unicorn/no-loss-of-precision': 'error',

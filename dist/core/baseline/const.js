@@ -143,7 +143,9 @@ const atStrictest = {
         {
             capIsNew: true,
             capIsNewExceptions: [],
+            // eslint-disable-next-line unicorn/no-keyword-prefix -- new-cap’s option
             newIsCap: true,
+            // eslint-disable-next-line unicorn/no-keyword-prefix -- new-cap’s option
             newIsCapExceptions: [],
             properties: true,
         },
