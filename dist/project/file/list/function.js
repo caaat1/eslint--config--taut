@@ -18,8 +18,12 @@ async function walk(root, directory) {
 }
 export async function listProjectFile(eslint, root) {
     const files = await walk(root, '');
-    const ignored = await Promise.all(files.map(async (file) => await eslint.isPathIgnored(path.join(root, file))));
-    return files
-        .filter((_file, index) => !(ignored[index] ?? true))
+    const checked = await Promise.all(files.map(async (file) => ({
+        file,
+        isIgnored: await eslint.isPathIgnored(path.join(root, file)),
+    })));
+    return checked
+        .filter(({ isIgnored }) => !isIgnored)
+        .map(({ file }) => file)
         .toSorted((left, right) => left.localeCompare(right));
 }

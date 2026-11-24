@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-import process from 'node:process'
-
 import { formatProjectDisable } from '../disable/format/function.ts'
 import { listProjectDisable } from '../disable/list/function.ts'
 

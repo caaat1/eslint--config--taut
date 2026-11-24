@@ -27,10 +27,14 @@ export async function listProjectFile(
   root: string
 ): Promise<string[]> {
   const files = await walk(root, '')
-  const ignored = await Promise.all(
-    files.map(async (file) => await eslint.isPathIgnored(path.join(root, file)))
+  const checked = await Promise.all(
+    files.map(async (file) => ({
+      file,
+      isIgnored: await eslint.isPathIgnored(path.join(root, file)),
+    }))
   )
-  return files
-    .filter((_file, index) => !(ignored[index] ?? true))
+  return checked
+    .filter(({ isIgnored }) => !isIgnored)
+    .map(({ file }) => file)
     .toSorted((left, right) => left.localeCompare(right))
 }

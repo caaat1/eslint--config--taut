@@ -68,7 +68,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       checkVariables: 'always',
       ignore: [],
       prefixes: Object.fromEntries(
-        booleanNamePrefix.map((prefix) => [prefix, true])
+        booleanNamePrefix.map((word) => [word, true])
       ),
       wrappers: {},
     }),

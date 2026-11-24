@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import process from 'node:process';
 import { formatProjectDisable } from "../disable/format/function.js";
 import { listProjectDisable } from "../disable/list/function.js";
 import { formatProjectCheck } from "./format/function.js";

@@ -198,7 +198,10 @@ await test('a const module may build its value at load, others may not', async (
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  async function lintModule(file: string, code: string): Promise<boolean> {
+  async function isSideEffectReported(
+    file: string,
+    code: string
+  ): Promise<boolean> {
     const [result] = await eslint.lintText(code, { filePath: file })
     return (result?.messages ?? []).some(
       ({ ruleId }) => ruleId === `${prefix}no-top-level-side-effects`
@@ -210,9 +213,12 @@ await test('a const module may build its value at load, others may not', async (
   const written = 'export const value = 1\nglobalThis.flag = value\n'
   assert.deepEqual(
     {
-      constBuilt: await lintModule('src/record/const.js', built),
-      constWritten: await lintModule('src/record/const.js', written),
-      functionBuilt: await lintModule('src/record/function.js', built),
+      constBuilt: await isSideEffectReported('src/record/const.js', built),
+      constWritten: await isSideEffectReported('src/record/const.js', written),
+      functionBuilt: await isSideEffectReported(
+        'src/record/function.js',
+        built
+      ),
     },
     { constBuilt: false, constWritten: true, functionBuilt: true }
   )

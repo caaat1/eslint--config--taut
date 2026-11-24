@@ -49,7 +49,7 @@ const byKind = {
             checkMethods: 'always',
             checkVariables: 'always',
             ignore: [],
-            prefixes: Object.fromEntries(booleanNamePrefix.map((prefix) => [prefix, true])),
+            prefixes: Object.fromEntries(booleanNamePrefix.map((word) => [word, true])),
             wrappers: {},
         }),
         convention('consistent-conditional-object-spread', 'logical'),
