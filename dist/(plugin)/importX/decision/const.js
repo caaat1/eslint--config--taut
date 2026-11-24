@@ -1,3 +1,5 @@
+import { fileCodeConfigEslint } from "../../../(file)/(code)/(config)/eslint/const.js";
+import { fileCodeIndex } from "../../../(file)/(code)/index/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
@@ -5,10 +7,11 @@ import { pluginImportXBaseline } from "../baseline/const.js";
 import { pluginImportXNamespace } from "../namespace/const.js";
 const decided = '2026-11-17';
 const prefix = `${pluginImportXNamespace}/`;
-function readBaselineEntry(rule) {
-    const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`];
+const ruleExtraneous = `${prefix}no-extraneous-dependencies`;
+function readExtraneousEntry() {
+    const entry = pluginImportXBaseline.rules?.[ruleExtraneous];
     if (entry === undefined) {
-        throw new Error(`${rule}: not in the baseline`);
+        throw new Error(`${ruleExtraneous}: not in the baseline`);
     }
     return entry;
 }
@@ -93,7 +96,7 @@ const byKind = {
         {
             decided: '2026-11-24',
             entry: 'off',
-            files: ['**/index.{js,mjs,cjs,ts,mts,cts}'],
+            files: [...fileCodeIndex],
             kind: 'relaxation',
             lesson: 'a rule against gathering exports has nothing to say where gathering ' +
                 'them is the file’s one job',
@@ -124,7 +127,7 @@ const byKind = {
         {
             decided: '2026-11-24',
             entry: 'off',
-            files: ['**/eslint.config.{js,mjs,cjs,ts,mts,cts}'],
+            files: [...fileCodeConfigEslint],
             kind: 'relaxation',
             lesson: 'a file another tool loads takes the export form that tool reads',
             reason: 'ESLint reads a project’s config from its default export',
@@ -165,7 +168,7 @@ const byKind = {
         },
         {
             decided: '2026-11-23',
-            entry: extendRuleEntry(readBaselineEntry('no-extraneous-dependencies'), {
+            entry: extendRuleEntry(readExtraneousEntry(), {
                 peerDependencies: true,
             }),
             kind: 'relaxation',
@@ -173,7 +176,21 @@ const byKind = {
                 'dependencies, the consumer its peers',
             reason: 'a peer dependency is one the consumer installs for the package to ' +
                 'use; importing it is why it is declared',
-            rule: `${prefix}no-extraneous-dependencies`,
+            rule: ruleExtraneous,
+        },
+        {
+            decided: '2026-11-24',
+            entry: extendRuleEntry(readExtraneousEntry(), {
+                devDependencies: true,
+                peerDependencies: true,
+            }),
+            files: [...fileCodeConfigEslint],
+            kind: 'relaxation',
+            lesson: 'a dependency rule asks who will run the file; for a tool’s ' +
+                'config, that is the developer',
+            reason: 'ESLint loads a project’s config only where the project is ' +
+                'developed, so its devDependencies are installed',
+            rule: ruleExtraneous,
         },
     ],
 };

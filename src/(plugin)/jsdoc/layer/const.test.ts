@@ -241,6 +241,27 @@ await test('fully documented JavaScript passes every layer', async () => {
   assert.deepEqual(await lintProject({ 'shape.mjs': sourceJs }), [])
 })
 
+await test('a file and its exports need no comment', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const [result] = await eslint.lintText(
+    'export function twice(value) {\n  return value * 2\n}\n',
+    { filePath: 'twice.js' }
+  )
+  const presence = new Set([
+    `${prefix}require-file-overview`,
+    `${prefix}require-jsdoc`,
+  ])
+  assert.deepEqual(
+    (result?.messages ?? []).filter(
+      ({ ruleId }) => typeof ruleId === 'string' && presence.has(ruleId)
+    ),
+    []
+  )
+})
+
 await test('tripwire: JS files still lack the TypeScript parser', async () => {
   const eslint = new ESLint({
     overrideConfig: config,

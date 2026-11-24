@@ -133,7 +133,7 @@ await test('the four relaxations take effect in code', async () => {
   }
 })
 
-await test('source may import a peer, not a devDependency', async () => {
+await test('source may import a peer, an ESLint config a devDependency', async () => {
   const eslint = new ESLint({
     overrideConfig: buildProjectConfig({
       decision: [],
@@ -141,24 +141,28 @@ await test('source may import a peer, not a devDependency', async () => {
     }),
     overrideConfigFile: true,
   })
-  async function isReported(code: string): Promise<boolean> {
+  async function isReported(
+    code: string,
+    file = path.join('src', 'probe.js')
+  ): Promise<boolean> {
     const [result] = await eslint.lintText(code, {
-      filePath: path.join(process.cwd(), 'src', 'probe.js'),
+      filePath: path.join(process.cwd(), file),
     })
     return (result?.messages ?? []).some(
       ({ ruleId }) => ruleId === `${prefix}no-extraneous-dependencies`
     )
   }
+  const developmentOnly =
+    "import config from 'eslint-config-prettier'\n\nexport { config }\n"
   assert.deepEqual(
     {
-      devOnly: await isReported(
-        "import config from 'eslint-config-prettier'\n\nexport { config }\n"
-      ),
+      devInConfig: await isReported(developmentOnly, 'eslint.config.js'),
+      devOnly: await isReported(developmentOnly),
       peer: await isReported(
         "import { ESLint } from 'eslint'\n\nexport const tool = ESLint\n"
       ),
     },
-    { devOnly: true, peer: false }
+    { devInConfig: false, devOnly: true, peer: false }
   )
 })
 

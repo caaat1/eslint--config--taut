@@ -194,7 +194,7 @@ await test('a library’s option key is no boolean name of the house', async () 
   assert.deepEqual(listed, booleanNamePrefix, 'unicorn’s prefixes drifted')
 })
 
-await test('a const module may build its value at load, others may not', async () => {
+await test('a const module or an ESLint config may build at load, others not', async () => {
   const eslint = new ESLint({
     overrideConfig: config,
     overrideConfigFile: true,
@@ -214,6 +214,7 @@ await test('a const module may build its value at load, others may not', async (
   const written = 'export const value = 1\nglobalThis.flag = value\n'
   assert.deepEqual(
     {
+      configBuilt: await isSideEffectReported('eslint.config.js', built),
       constBuilt: await isSideEffectReported('src/record/const.js', built),
       constWritten: await isSideEffectReported('src/record/const.js', written),
       functionBuilt: await isSideEffectReported(
@@ -221,7 +222,12 @@ await test('a const module may build its value at load, others may not', async (
         built
       ),
     },
-    { constBuilt: false, constWritten: true, functionBuilt: true }
+    {
+      configBuilt: false,
+      constBuilt: false,
+      constWritten: true,
+      functionBuilt: true,
+    }
   )
 })
 

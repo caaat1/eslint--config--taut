@@ -2,7 +2,6 @@ import type { Linter } from 'eslint'
 
 import packageJson from './package.json' with { type: 'json' }
 import {
-  type DecisionRelaxation,
   type Project,
   buildLayerList,
   buildProject,
@@ -11,16 +10,8 @@ import {
   pluginNNamespace,
   pluginTypescriptEslintFile,
   pluginTypescriptEslintLayer,
-  pluginUnicornLayer,
 } from './src/index.ts'
 
-const ruleSideEffect = 'unicorn/no-top-level-side-effects'
-const sideEffectEntry = pluginUnicornLayer.baseline
-  .map((each) => each.rules?.[ruleSideEffect])
-  .find((entry) => entry !== undefined)
-if (sideEffectEntry === undefined) {
-  throw new Error(`${ruleSideEffect}: not in the unicorn baseline`)
-}
 const ruleReadonly = '@typescript-eslint/prefer-readonly-parameter-types'
 const readonlyRecord = pluginTypescriptEslintLayer.decision.find(
   (decision) => decision.rule === ruleReadonly
@@ -44,38 +35,8 @@ const eslintTypeMutable = [
   'SourceCode',
 ]
 
-const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
-  decided: '2026-11-23',
-  entry: 'off',
-  files: [...fileCode],
-  kind: 'relaxation',
-  lesson:
-    'a presence rule counts comments; the house counts what a comment adds',
-  reason:
-    'the house writes no comment unless a constraint is invisible in the ' +
-    'code; a doc block on every declaration and an overview on every file ' +
-    'would restate what the names and types say, and drift from them',
-}
-
 const taut: Project = buildProject({
   decision: [
-    ...['jsdoc/require-file-overview', 'jsdoc/require-jsdoc'].map(
-      (rule): DecisionRelaxation => ({ ...commentAdded, rule })
-    ),
-    {
-      decided: '2026-11-23',
-      entry: extendRuleEntry(sideEffectEntry, { checkUnknownCalls: false }),
-      files: ['eslint.config.ts'],
-      kind: 'relaxation',
-      lesson:
-        'a file a tool loads for its value is a const module under a fixed ' +
-        'name',
-      reason:
-        'ESLint loads this file for the value it builds at load, the ' +
-        'project’s config from the suite’s layers; the name is ESLint’s, ' +
-        'not a const.ts',
-      rule: ruleSideEffect,
-    },
     {
       decided: '2026-11-23',
       entry: extendRuleEntry(readonlyRecord.entry, {

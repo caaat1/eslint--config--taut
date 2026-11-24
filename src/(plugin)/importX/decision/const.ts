@@ -3,6 +3,8 @@ import type { Linter } from 'eslint'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
+import { fileCodeConfigEslint } from '../../../(file)/(code)/(config)/eslint/const.ts'
+import { fileCodeIndex } from '../../../(file)/(code)/index/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
@@ -13,10 +15,12 @@ import { pluginImportXNamespace } from '../namespace/const.ts'
 const decided = '2026-11-17'
 const prefix = `${pluginImportXNamespace}/`
 
-function readBaselineEntry(rule: string): Linter.RuleEntry {
-  const entry = pluginImportXBaseline.rules?.[`${prefix}${rule}`]
+const ruleExtraneous = `${prefix}no-extraneous-dependencies`
+
+function readExtraneousEntry(): Linter.RuleEntry {
+  const entry = pluginImportXBaseline.rules?.[ruleExtraneous]
   if (entry === undefined) {
-    throw new Error(`${rule}: not in the baseline`)
+    throw new Error(`${ruleExtraneous}: not in the baseline`)
   }
   return entry
 }
@@ -113,7 +117,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     {
       decided: '2026-11-24',
       entry: 'off',
-      files: ['**/index.{js,mjs,cjs,ts,mts,cts}'],
+      files: [...fileCodeIndex],
       kind: 'relaxation',
       lesson:
         'a rule against gathering exports has nothing to say where gathering ' +
@@ -150,7 +154,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     {
       decided: '2026-11-24',
       entry: 'off',
-      files: ['**/eslint.config.{js,mjs,cjs,ts,mts,cts}'],
+      files: [...fileCodeConfigEslint],
       kind: 'relaxation',
       lesson: 'a file another tool loads takes the export form that tool reads',
       reason: 'ESLint reads a project’s config from its default export',
@@ -197,7 +201,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     },
     {
       decided: '2026-11-23',
-      entry: extendRuleEntry(readBaselineEntry('no-extraneous-dependencies'), {
+      entry: extendRuleEntry(readExtraneousEntry(), {
         peerDependencies: true,
       }),
       kind: 'relaxation',
@@ -207,7 +211,23 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       reason:
         'a peer dependency is one the consumer installs for the package to ' +
         'use; importing it is why it is declared',
-      rule: `${prefix}no-extraneous-dependencies`,
+      rule: ruleExtraneous,
+    },
+    {
+      decided: '2026-11-24',
+      entry: extendRuleEntry(readExtraneousEntry(), {
+        devDependencies: true,
+        peerDependencies: true,
+      }),
+      files: [...fileCodeConfigEslint],
+      kind: 'relaxation',
+      lesson:
+        'a dependency rule asks who will run the file; for a tool’s ' +
+        'config, that is the developer',
+      reason:
+        'ESLint loads a project’s config only where the project is ' +
+        'developed, so its devDependencies are installed',
+      rule: ruleExtraneous,
     },
   ],
 }

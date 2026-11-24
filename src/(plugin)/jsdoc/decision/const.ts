@@ -105,6 +105,20 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     policy('require-tags', { tags: [] }),
   ],
   relaxation: [
+    ...['require-file-overview', 'require-jsdoc'].map((rule): Decision => ({
+      decided: '2026-11-24',
+      entry: 'off',
+      kind: 'relaxation',
+      lesson:
+        'a presence rule counts comments; the house counts what a ' +
+        'comment adds',
+      reason:
+        'the house writes no comment unless a constraint is invisible in ' +
+        'the code; a doc block on every declaration and an overview on ' +
+        'every file would restate what the names and types say, and ' +
+        'drift from them',
+      rule: `${prefix}${rule}`,
+    })),
     {
       decided,
       entry: 'off',

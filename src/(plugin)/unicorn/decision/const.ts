@@ -3,7 +3,9 @@ import type { Linter } from 'eslint'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
+import { fileCodeConfigEslint } from '../../../(file)/(code)/(config)/eslint/const.ts'
 import { fileCodeConst } from '../../../(file)/(code)/const/const.ts'
+import { fileCodeIndex } from '../../../(file)/(code)/index/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import type { Decision } from '../../../decision/type.ts'
@@ -211,7 +213,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     {
       decided: '2026-11-24',
       entry: 'off',
-      files: ['**/index.{js,mjs,cjs,ts,mts,cts}'],
+      files: [...fileCodeIndex],
       kind: 'relaxation',
       lesson:
         'a rule against gathering exports has nothing to say where gathering ' +
@@ -226,15 +228,15 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       entry: extendRuleEntry(readBaselineEntry('no-top-level-side-effects'), {
         checkUnknownCalls: false,
       }),
-      files: [...fileCodeConst],
+      files: [...fileCodeConst, ...fileCodeConfigEslint],
       kind: 'relaxation',
       lesson:
         'a rule that cannot see purity treats every call as guilty; where ' +
         'the code is pure by design, let it judge the calls it knows',
       reason:
-        'a const module exists to build its value at load, from pure ' +
-        'helpers the rule cannot see into; its allow list names only ' +
-        'imported functions',
+        'a const module, and a tool’s config under its fixed name, exist ' +
+        'to build their value at load, from pure helpers the rule cannot ' +
+        'see into; its allow list names only imported functions',
       rule: `${prefix}no-top-level-side-effects`,
     },
     {
