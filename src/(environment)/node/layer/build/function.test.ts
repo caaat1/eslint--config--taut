@@ -53,6 +53,10 @@ function listRelaxed(range: string): string[] {
     .filter((rule) => rule.startsWith(`${pluginUnicornNamespace}/`))
 }
 
+function sorted(rules: readonly string[]): string[] {
+  return rules.toSorted((left, right) => left.localeCompare(right))
+}
+
 async function lintFiles(
   config: readonly Linter.Config[],
   files: Readonly<Record<string, string>>
@@ -125,8 +129,6 @@ await test('the oldest Node line decides which newer-API rules give way', () => 
     'unicorn/prefer-promise-try',
     'unicorn/prefer-regexp-escape',
   ]
-  const sorted = (rules: readonly string[]): string[] =>
-    rules.toSorted((left, right) => left.localeCompare(right))
   assert.deepEqual(
     sorted(listRelaxed(engines)),
     sorted([...since24, ...since26])

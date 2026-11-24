@@ -69,7 +69,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       enforceForIfStatements: true,
     }),
     convention('object-shorthand', 'always', {
-      avoidExplicitReturnArrows: true,
+      avoidExplicitReturnArrows: false,
       avoidQuotes: false,
       ignoreConstructors: false,
     }),

@@ -74,9 +74,11 @@ await test('a "falls through" comment no longer excuses a fallthrough', async ()
   assert.ok(found.includes('no-fallthrough'), found.join(', '))
 })
 
+async function counted(code: string): Promise<number> {
+  return (await lint(code)).filter((rule) => rule === 'no-magic-numbers').length
+}
+
 await test('an option’s number and the -1 to 1 idioms are no magic', async () => {
-  const counted = async (code: string): Promise<number> =>
-    (await lint(code)).filter((rule) => rule === 'no-magic-numbers').length
   assert.equal(await counted('export const options = { max: 3 }\n'), 0)
   assert.equal(
     await counted(

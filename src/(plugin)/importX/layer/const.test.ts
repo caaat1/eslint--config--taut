@@ -136,7 +136,7 @@ await test('source may import a peer, not a devDependency', async () => {
     }),
     overrideConfigFile: true,
   })
-  const isReported = async (code: string): Promise<boolean> => {
+  async function isReported(code: string): Promise<boolean> {
     const [result] = await eslint.lintText(code, {
       filePath: path.join(process.cwd(), 'src', 'probe.js'),
     })

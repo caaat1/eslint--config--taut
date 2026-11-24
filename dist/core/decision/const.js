@@ -51,7 +51,7 @@ const byKind = {
             enforceForIfStatements: true,
         }),
         convention('object-shorthand', 'always', {
-            avoidExplicitReturnArrows: true,
+            avoidExplicitReturnArrows: false,
             avoidQuotes: false,
             ignoreConstructors: false,
         }),

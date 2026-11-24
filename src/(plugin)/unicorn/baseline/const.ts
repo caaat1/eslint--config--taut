@@ -366,6 +366,7 @@ const atStrictest: Linter.RulesRecord = {
     'error',
     { checkSetImmediate: true, checkSetTimeout: true },
   ],
+  'prefer-short-arrow-method': ['error', 'always'],
   'prefer-simplified-conditions': ['error', { negatedConditions: 'expand' }],
   'prefer-single-call': ['error', { ignore: [] }],
   'prefer-temporal': [

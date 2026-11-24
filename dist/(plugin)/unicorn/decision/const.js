@@ -60,7 +60,7 @@ const byKind = {
             defaultExport: 'declaration',
             namedExports: 'declaration',
             namedFunctions: 'declaration',
-            objectProperties: 'method',
+            objectProperties: 'arrow-function',
             reassignedVariables: 'arrow-function',
             typedVariables: 'arrow-function',
         }),
@@ -92,7 +92,6 @@ const byKind = {
             onlyIfContainsSeparator: false,
         }),
         convention('operator-assignment', 'always'),
-        convention('prefer-short-arrow-method', 'always'),
         convention('prefer-switch', {
             emptyDefaultCase: 'do-nothing-comment',
             minimumCases: 3,
@@ -211,6 +210,15 @@ const byKind = {
             reason: 'member order has one owner in TypeScript: member-ordering holds ' +
                 'the house order, finer-grained, for interfaces and type literals too',
             rule: `${prefix}consistent-class-member-order`,
+        },
+        {
+            by: `${prefix}consistent-function-style`,
+            decided: '2026-11-24',
+            kind: 'handover',
+            reason: 'consistent-function-style owns the form of an object property’s ' +
+                'function, an arrow; a second rule on the same shape only doubles ' +
+                'its reports',
+            rule: `${prefix}prefer-short-arrow-method`,
         },
     ],
 };

@@ -109,7 +109,7 @@ await test('arrow-body-style owns the arrow body, multiline values too', async (
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  const lintArrow = async (code: string): Promise<Set<string | null>> => {
+  async function lintArrow(code: string): Promise<Set<string | null>> {
     const [result] = await eslint.lintText(code, { filePath: 'a.js' })
     return new Set((result?.messages ?? []).map(({ ruleId }) => ruleId))
   }
@@ -132,6 +132,38 @@ await test('arrow-body-style owns the arrow body, multiline values too', async (
   assert.ok(!expression.has(unicornRule), 'unicorn still asks for a block')
   assert.ok(!expression.has('arrow-body-style'), 'the expression is reported')
   assert.ok(block.has('arrow-body-style'), 'the block passes')
+})
+
+await test('an object property’s function is an arrow, one rule owning it', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const owned = new Set([
+    `${prefix}consistent-function-style`,
+    `${prefix}prefer-short-arrow-method`,
+  ])
+  async function lintProperty(code: string): Promise<(string | null)[]> {
+    const [result] = await eslint.lintText(code, { filePath: 'a.js' })
+    return (result?.messages ?? [])
+      .map(({ ruleId }) => ruleId)
+      .filter((ruleId) => typeof ruleId === 'string' && owned.has(ruleId))
+  }
+  assert.deepEqual(
+    {
+      arrow: await lintProperty(
+        'export const check = {\n  isEmpty: (text) => text.length === 0,\n}\n'
+      ),
+      method: await lintProperty(
+        'export const check = {\n' +
+          '  isEmpty(text) {\n' +
+          '    return text.length === 0\n' +
+          '  },\n' +
+          '}\n'
+      ),
+    },
+    { arrow: [], method: [`${prefix}consistent-function-style`] }
+  )
 })
 
 await test('a library’s option key is no boolean name of the house', async () => {
@@ -161,7 +193,7 @@ await test('a const module may build its value at load, others may not', async (
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  const lintModule = async (file: string, code: string): Promise<boolean> => {
+  async function lintModule(file: string, code: string): Promise<boolean> {
     const [result] = await eslint.lintText(code, { filePath: file })
     return (result?.messages ?? []).some(
       ({ ruleId }) => ruleId === `${prefix}no-top-level-side-effects`
