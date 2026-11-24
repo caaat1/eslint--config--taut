@@ -182,14 +182,18 @@ await test('each misplacement is reported by its owner', async () => {
   )
 })
 
-await test('VS Code’s keys pass anywhere under .vscode, house keys do not', async () => {
+await test('only VS Code’s own files keep dotted keys; a nested file needs none', async () => {
   const eslint = new ESLint({
     cwd: process.cwd(),
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  const code = '{\n  "statusBar.background": "#3c4e23ff"\n}\n'
-  async function isCasingReported(sample: string): Promise<boolean> {
+  const dotted = '{\n  "statusBar.background": "#3c4e23ff"\n}\n'
+  const nested = '{\n  "statusBar": {\n    "background": "#3c4e23ff"\n  }\n}\n'
+  async function isCasingReported(
+    code: string,
+    sample: string
+  ): Promise<boolean> {
     const [result] = await eslint.lintText(code, {
       filePath: path.join(process.cwd(), sample),
     })
@@ -197,14 +201,16 @@ await test('VS Code’s keys pass anywhere under .vscode, house keys do not', as
       ({ ruleId }) => ruleId === `${pluginUnicornNamespace}/key-name-casing`
     )
   }
+  const deeper = path.join('.vscode', 'settings', 'palette.hwb.jsonc')
   assert.deepEqual(
     {
-      nested: await isCasingReported(
-        path.join('.vscode', 'settings', 'palette.hwb.jsonc')
+      dottedDeeper: await isCasingReported(dotted, deeper),
+      nestedDeeper: await isCasingReported(nested, deeper),
+      vscodeOwn: await isCasingReported(
+        dotted,
+        path.join('.vscode', 'settings.json')
       ),
-      outside: await isCasingReported('palette.jsonc'),
-      top: await isCasingReported(path.join('.vscode', 'settings.json')),
     },
-    { nested: false, outside: true, top: false }
+    { dottedDeeper: true, nestedDeeper: false, vscodeOwn: false }
   )
 })
