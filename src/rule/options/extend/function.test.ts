@@ -6,16 +6,16 @@ import { extendRuleEntry } from '../../entry/extend/function.ts'
 import { extendRuleOptions } from './function.ts'
 
 await test('extra options merge into the last options object', () => {
-  assert.deepEqual(extendRuleOptions([{ a: 1 }, { b: 2 }], { c: 3 }), [
-    { a: 1 },
-    { b: 2, c: 3 },
-  ])
+  assert.deepEqual(
+    extendRuleOptions([{ kept: 1 }, { merged: 2 }], { added: 3 }),
+    [{ kept: 1 }, { added: 3, merged: 2 }]
+  )
 })
 
 await test('extra options follow a string option as an object of their own', () => {
-  assert.deepEqual(extendRuleOptions(['always'], { c: 3 }), [
+  assert.deepEqual(extendRuleOptions(['always'], { added: 3 }), [
     'always',
-    { c: 3 },
+    { added: 3 },
   ])
 })
 

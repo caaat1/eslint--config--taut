@@ -6,16 +6,16 @@ import { listLayerRule } from './function.ts'
 await test('a layer’s rules are its baseline’s plus those its settings bring', () => {
   assert.deepEqual(
     listLayerRule({
-      baseline: [{ rules: { b: 'error' } }, { rules: { a: 'error' } }],
+      baseline: [{ rules: { eqeqeq: 'error' } }, { rules: { curly: 'error' } }],
       decision: [
-        { kind: 'convention', options: ['never'], rule: 'c' },
+        { kind: 'convention', options: ['never'], rule: 'yoda' },
         {
           decided: '2026-11-15',
           entry: 'off',
           kind: 'relaxation',
           lesson: 'x',
           reason: 'y',
-          rule: 'a',
+          rule: 'curly',
         },
         {
           decided: '2026-11-15',
@@ -27,6 +27,6 @@ await test('a layer’s rules are its baseline’s plus those its settings bring
         },
       ],
     }),
-    ['a', 'b', 'c']
+    ['curly', 'eqeqeq', 'yoda']
   )
 })

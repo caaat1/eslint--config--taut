@@ -6,36 +6,36 @@ import { compareRules } from './function.ts'
 await test('equal entries in different spellings are no difference', () => {
   assert.deepEqual(
     compareRules(
-      { a: 'error', b: ['warn', { max: 3 }], c: 'off' },
-      { a: 2, b: [1, { max: 3 }] }
+      { curly: 'error', 'max-depth': ['warn', { max: 3 }], yoda: 'off' },
+      { curly: 2, 'max-depth': [1, { max: 3 }] }
     ),
     []
   )
 })
 
 await test('a rule off with options equals a rule left out', () => {
-  assert.deepEqual(compareRules({ a: ['off', { max: 3 }] }, {}), [])
+  assert.deepEqual(compareRules({ 'max-depth': ['off', { max: 3 }] }, {}), [])
 })
 
 await test('reports each differing rule, sorted, with both entries', () => {
   assert.deepEqual(
     compareRules(
-      { a: 'error', b: ['error', { max: 3 }], c: 'error' },
-      { a: 'off', b: ['error', { max: 4 }], c: 'error' }
+      { curly: 'error', 'max-depth': ['error', { max: 3 }], yoda: 'error' },
+      { curly: 'off', 'max-depth': ['error', { max: 4 }], yoda: 'error' }
     ),
     [
-      { actual: 'off', expected: 'error', rule: 'a' },
+      { actual: 'off', expected: 'error', rule: 'curly' },
       {
         actual: ['error', { max: 4 }],
         expected: ['error', { max: 3 }],
-        rule: 'b',
+        rule: 'max-depth',
       },
     ]
   )
 })
 
 await test('reports a rule only one side has on', () => {
-  assert.deepEqual(compareRules({}, { a: 'warn' }), [
-    { actual: 'warn', expected: 'off', rule: 'a' },
+  assert.deepEqual(compareRules({}, { curly: 'warn' }), [
+    { actual: 'warn', expected: 'off', rule: 'curly' },
   ])
 })
