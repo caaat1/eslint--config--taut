@@ -158,16 +158,17 @@ await test('a record a later layer decides again is superseded, not stale', asyn
     { ...layer, decision: [first] },
     { baseline: [], decision: [second] },
   ]
+  const actual = configured(
+    [
+      ...layer.baseline,
+      buildDecisionConfig(first),
+      buildDecisionConfig(second),
+    ],
+    cwd
+  )
   assert.deepEqual(
     await checkDecision({
-      actual: configured(
-        [
-          ...layer.baseline,
-          buildDecisionConfig(first),
-          buildDecisionConfig(second),
-        ],
-        cwd
-      ),
+      actual,
       cwd,
       decision: [],
       files,
@@ -211,12 +212,13 @@ function handOver(by: string): DecisionHandover {
 await test('a hand-over to a rule that is on is owned', async () => {
   const cwd = await makeCwd()
   const handover = handOver('max-params')
+  const actual = configured(
+    [...layer.baseline, buildDecisionConfig(handover)],
+    cwd
+  )
   assert.deepEqual(
     await checkDecision({
-      actual: configured(
-        [...layer.baseline, buildDecisionConfig(handover)],
-        cwd
-      ),
+      actual,
       cwd,
       decision: [handover],
       files,

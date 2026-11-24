@@ -109,13 +109,12 @@ await Promise.all(
   variants.map((variant) =>
     test(`${variant}: its order passes, and the check is clean`, async () => {
       assert.deepEqual(await lintOrder(variant, samples[variant].good), [])
+      const layer = layersFor(variant)
+      const config = buildProjectConfig({ decision: [], layer })
       assert.deepEqual(
         await checkDecision({
           actual: {
-            overrideConfig: buildProjectConfig({
-              decision: [],
-              layer: layersFor(variant),
-            }),
+            overrideConfig: config,
             overrideConfigFile: true,
           },
           cwd: process.cwd(),

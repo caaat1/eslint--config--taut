@@ -166,12 +166,11 @@ await test('Prettier’s Markdown passes every Markdown rule', async () => {
 })
 
 await test('each misplacement is reported by its owner', async () => {
+  const codeByName = Object.fromEntries(
+    Object.entries(misplaced).map(([name, { code }]) => [name, code])
+  )
   assert.deepEqual(
-    await lintMarkdown(
-      Object.fromEntries(
-        Object.entries(misplaced).map(([name, { code }]) => [name, code])
-      )
-    ),
+    await lintMarkdown(codeByName),
     Object.fromEntries(
       Object.entries(misplaced).map(([name, { owner }]) => [name, owner])
     )

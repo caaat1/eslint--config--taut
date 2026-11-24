@@ -171,12 +171,11 @@ await test('Prettier’s JSON passes every JSON rule', async () => {
 })
 
 await test('each misplacement is reported by its owner', async () => {
+  const codeByName = Object.fromEntries(
+    Object.entries(misplaced).map(([name, { code }]) => [name, code])
+  )
   assert.deepEqual(
-    await lintJson(
-      Object.fromEntries(
-        Object.entries(misplaced).map(([name, { code }]) => [name, code])
-      )
-    ),
+    await lintJson(codeByName),
     Object.fromEntries(
       Object.entries(misplaced).map(([name, { owner }]) => [name, owner])
     )

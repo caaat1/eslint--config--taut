@@ -227,12 +227,11 @@ await test('Prettier’s output passes every formatting rule', async () => {
 })
 
 await test('each misplacement is reported by its owner', async () => {
+  const codeByName = Object.fromEntries(
+    Object.entries(misplaced).map(([name, { code }]) => [name, code])
+  )
   assert.deepEqual(
-    await lintFormatting(
-      Object.fromEntries(
-        Object.entries(misplaced).map(([name, { code }]) => [name, code])
-      )
-    ),
+    await lintFormatting(codeByName),
     Object.fromEntries(
       Object.entries(misplaced).map(([name, { owner }]) => [name, owner])
     )
