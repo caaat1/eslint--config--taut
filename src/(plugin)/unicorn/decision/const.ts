@@ -209,6 +209,19 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
   ],
   relaxation: [
     {
+      decided: '2026-11-24',
+      entry: 'off',
+      files: ['**/index.{js,mjs,cjs,ts,mts,cts}'],
+      kind: 'relaxation',
+      lesson:
+        'a rule against gathering exports has nothing to say where gathering ' +
+        'them is the file’s one job',
+      reason:
+        'the house names an entry index, and an entry gathers what its ' +
+        'package or folder exports',
+      rule: `${prefix}no-barrel-files`,
+    },
+    {
       decided: '2026-11-23',
       entry: extendRuleEntry(readBaselineEntry('no-top-level-side-effects'), {
         checkUnknownCalls: false,

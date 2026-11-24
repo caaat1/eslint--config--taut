@@ -3,4 +3,5 @@ export const decisionCheckSample = [
     'a.ts',
     'const.ts',
     'eslint.config.js',
+    'index.js',
 ];

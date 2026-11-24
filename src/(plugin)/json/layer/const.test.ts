@@ -11,6 +11,7 @@ import { format } from 'prettier'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginPrettierLayer } from '../../prettier/layer/const.ts'
@@ -31,9 +32,7 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 const file = [
-  'a.js',
-  'a.ts',
-  'const.ts',
+  ...decisionCheckSample,
   'a.json',
   'a.jsonc',
   'a.json5',

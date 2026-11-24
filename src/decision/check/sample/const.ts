@@ -3,4 +3,5 @@ export const decisionCheckSample: readonly string[] = [
   'a.ts',
   'const.ts',
   'eslint.config.js',
+  'index.js',
 ]
