@@ -14,6 +14,7 @@ const nameFixed = [
     'README',
     'SECURITY',
     'SKILL',
+    'THIRD_PARTY_NOTICES',
 ];
 function convention(rule, ...options) {
     return { kind: 'convention', options, rule };
