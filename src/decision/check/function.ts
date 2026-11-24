@@ -43,12 +43,17 @@ function keepRule(config: Linter.Config, rule: string): Linter.Config {
   return { ...config, rules: { [rule]: entry } }
 }
 
-async function readRuleEach(
-  cwd: string,
-  declared: ProjectBuildSubject,
-  files: readonly string[],
-  rule: string
-): Promise<(Linter.RuleEntry | undefined)[]> {
+async function readRuleEach({
+  cwd,
+  declared,
+  files,
+  rule,
+}: {
+  readonly cwd: string
+  readonly declared: ProjectBuildSubject
+  readonly files: readonly string[]
+  readonly rule: string
+}): Promise<(Linter.RuleEntry | undefined)[]> {
   const eslint = new ESLint({
     cwd,
     overrideConfig: buildProjectConfig(declared).map((config) =>
@@ -85,12 +90,17 @@ function isOn(entry: RuleEntry | undefined): boolean {
   return severity !== 0 && severity !== 'off'
 }
 
-function findUnowned(
-  decision: Decision,
-  files: readonly string[],
-  withIt: readonly Rules[],
-  withoutIt: readonly (RuleEntry | undefined)[]
-): DecisionCheckUnowned[] {
+function findUnowned({
+  decision,
+  files,
+  withIt,
+  withoutIt,
+}: {
+  readonly decision: Decision
+  readonly files: readonly string[]
+  readonly withIt: readonly Rules[]
+  readonly withoutIt: readonly (RuleEntry | undefined)[]
+}): DecisionCheckUnowned[] {
   if (decision.kind !== 'handover') {
     return []
   }
@@ -121,6 +131,18 @@ function isSuperseded(
     )
 }
 
+function listOwned({
+  decision,
+  layer,
+}: DecisionCheckSubject): DecisionCheckOwned[] {
+  return [
+    ...layer.flatMap((each, owner) =>
+      each.decision.map((record) => ({ decision: record, owner }))
+    ),
+    ...decision.map((record) => ({ decision: record, owner: layer.length })),
+  ]
+}
+
 export async function checkDecision(
   subject: DecisionCheckSubject
 ): Promise<DecisionCheck> {
@@ -134,25 +156,17 @@ export async function checkDecision(
       (difference) => ({ difference, file })
     )
   )
-  const owned: DecisionCheckOwned[] = [
-    ...subject.layer.flatMap((each, owner) =>
-      each.decision.map((decision) => ({ decision, owner }))
-    ),
-    ...subject.decision.map((decision) => ({
-      decision,
-      owner: subject.layer.length,
-    })),
-  ]
+  const owned = listOwned(subject)
   const every = owned.map(({ decision }) => decision)
   const rest = await Promise.all(
     every.map(
       async (decision) =>
-        await readRuleEach(
+        await readRuleEach({
           cwd,
-          without(subject, decision),
+          declared: without(subject, decision),
           files,
-          decision.rule
-        )
+          rule: decision.rule,
+        })
     )
   )
   return {
@@ -165,7 +179,12 @@ export async function checkDecision(
     ),
     undecided,
     unowned: every.flatMap((decision, index) =>
-      findUnowned(decision, files, expected, rest[index] ?? [])
+      findUnowned({
+        decision,
+        files,
+        withIt: expected,
+        withoutIt: rest[index] ?? [],
+      })
     ),
   }
 }

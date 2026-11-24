@@ -16,6 +16,19 @@ function describeReason(reason: string): string {
   return reason
 }
 
+function describeRule(
+  rule: string,
+  entries: readonly { readonly disable: ProjectDisable }[]
+): string[] {
+  return [
+    `  ${rule} (${String(entries.length)}):`,
+    ...entries.map(({ disable }) => {
+      const place = `${disable.file}:${String(disable.line)}`
+      return `    ${place} ${describeReason(disable.reason)}`
+    }),
+  ]
+}
+
 export function formatProjectDisable(list: readonly ProjectDisable[]): string {
   if (list.length === 0) {
     return 'inline disables: none\n'
@@ -26,18 +39,13 @@ export function formatProjectDisable(list: readonly ProjectDisable[]): string {
     ),
     ({ rule }) => rule
   )
-  const lines = [`inline disables: ${String(list.length)}`]
   const rules = byRule
     .keys()
     .toArray()
     .toSorted((left, right) => left.localeCompare(right))
-  for (const rule of rules) {
-    const entries = byRule.get(rule) ?? []
-    lines.push(`  ${rule} (${String(entries.length)}):`)
-    for (const { disable } of entries) {
-      const reason = describeReason(disable.reason)
-      lines.push(`    ${disable.file}:${String(disable.line)} ${reason}`)
-    }
-  }
+  const lines = [
+    `inline disables: ${String(list.length)}`,
+    ...rules.flatMap((rule) => describeRule(rule, byRule.get(rule) ?? [])),
+  ]
   return `${lines.join('\n')}\n`
 }

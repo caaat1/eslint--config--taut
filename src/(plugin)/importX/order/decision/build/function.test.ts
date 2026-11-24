@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import * as parser from '@typescript-eslint/parser'
+import { meta, parseForESLint } from '@typescript-eslint/parser'
 import { ESLint, type Linter } from 'eslint'
 import importX from 'eslint-plugin-import-x'
 
@@ -18,7 +18,7 @@ import { buildPluginImportXOrderDecision } from './function.ts'
 
 const registration: Linter.Config = {
   files: [...fileCode],
-  languageOptions: { parser },
+  languageOptions: { parser: { meta, parseForESLint } },
   plugins: { [pluginImportXNamespace]: ensureEslintPlugin(importX) },
 }
 

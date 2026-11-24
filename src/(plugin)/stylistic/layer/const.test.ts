@@ -196,7 +196,7 @@ await test('tripwire: the hand-overs still follow eslint-config-prettier', () =>
       )
       .map(([name]) => name)
   )
-  const listed = Object.keys(prettierConfig.rules ?? {})
+  const listed = Object.keys(prettierConfig.rules)
     .filter((rule) => rule.startsWith(prefix))
     .map((rule) => rule.slice(prefix.length))
     .filter((rule) => live.has(rule))

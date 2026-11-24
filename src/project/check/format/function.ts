@@ -48,24 +48,33 @@ function describeUnowned({ check }: ProjectCheck): string[] {
   })
 }
 
+function describeSection(title: string, body: readonly string[]): string[] {
+  if (body.length === 0) {
+    return []
+  }
+  return [title, ...body]
+}
+
+function describeClean({ check }: ProjectCheck): string[] {
+  const failures =
+    check.undecided.length + check.stale.length + check.unowned.length
+  if (failures > 0) {
+    return []
+  }
+  return ['every change is decided, no record is stale']
+}
+
 export function formatProjectCheck(result: ProjectCheck): string {
   const { check, configFile, files } = result
   const lines = [
     `taut-check: ${configFile}, ${String(files.length)} file(s) checked`,
+    ...describeSection('undecided:', describeUndecided(result)),
+    ...describeSection(
+      'stale:',
+      check.stale.map((stale) => describeStale(stale))
+    ),
+    ...describeSection('unowned:', describeUnowned(result)),
+    ...describeClean(result),
   ]
-  if (check.undecided.length > 0) {
-    lines.push('undecided:', ...describeUndecided(result))
-  }
-  if (check.stale.length > 0) {
-    lines.push('stale:', ...check.stale.map((stale) => describeStale(stale)))
-  }
-  if (check.unowned.length > 0) {
-    lines.push('unowned:', ...describeUnowned(result))
-  }
-  const failures =
-    check.undecided.length + check.stale.length + check.unowned.length
-  if (failures === 0) {
-    lines.push('every change is decided, no record is stale')
-  }
   return `${lines.join('\n')}\n`
 }

@@ -12,7 +12,7 @@ const prefix = `${pluginUnicornNamespace}/`
 const languageCode = 'js/js'
 
 function isForCode(
-  files: readonly (string | readonly string[])[] | undefined
+  files: readonly (readonly string[] | string)[] | undefined
 ): boolean {
   return (
     files === undefined ||

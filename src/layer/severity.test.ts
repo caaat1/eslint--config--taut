@@ -78,7 +78,8 @@ function listBelowError(name: string, layer: Layer): string[] {
 }
 
 await test('each plugin folder holds exactly one layer', async () => {
-  for (const [name, layers] of await readPluginLayer()) {
+  const pluginLayer = await readPluginLayer()
+  for (const [name, layers] of pluginLayer) {
     assert.equal(layers.length, 1, `${name}: ${String(layers.length)} layers`)
   }
 })

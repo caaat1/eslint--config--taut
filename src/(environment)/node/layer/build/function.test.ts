@@ -32,7 +32,7 @@ const layer = [...layerOther, nodeLayer, pluginNLayer]
 
 function hasIteratorMember(member: string): boolean {
   const iterator: unknown = Reflect.get(globalThis, 'Iterator')
-  return typeof iterator === 'function' && member in iterator
+  return typeof iterator === 'function' && Reflect.has(iterator, member)
 }
 
 const presence: Readonly<Record<string, () => boolean>> = {

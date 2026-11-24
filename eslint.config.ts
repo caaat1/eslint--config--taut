@@ -68,7 +68,7 @@ const commentAdded: Omit<DecisionRelaxation, 'rule'> = {
     'would restate what the names and types say, and drift from them',
 }
 
-export const taut: Project = buildProject({
+const taut: Project = buildProject({
   decision: [
     ...['jsdoc/require-file-overview', 'jsdoc/require-jsdoc'].map(
       (rule): DecisionRelaxation => ({ ...commentAdded, rule })
@@ -166,4 +166,5 @@ export const taut: Project = buildProject({
 
 const config: Linter.Config[] = [{ ignores: ['dist/'] }, ...taut.config]
 
+export { taut }
 export default config

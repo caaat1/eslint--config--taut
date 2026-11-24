@@ -50,15 +50,17 @@ await test('each mirrored rule has the entry unicorn gives it in code', async ()
     overrideConfigFile: true,
   })
   const code = await readRules(eslint, 'a.js')
-  for (const [language, file] of Object.entries(fileByLanguage)) {
-    const mirror = buildPluginUnicornMirror({ language })
-    assert.ok(Object.keys(mirror).length > 0, `${language}: nothing mirrored`)
-    const mirrored = await readLanguageRules(language, file)
-    const codePicked: Linter.RulesRecord = Object.fromEntries(
-      Object.entries(code).filter(([rule]) => Object.hasOwn(mirror, rule))
-    )
-    assert.deepEqual(compareRules(codePicked, mirrored), [], language)
-  }
+  await Promise.all(
+    Object.entries(fileByLanguage).map(async ([language, file]) => {
+      const mirror = buildPluginUnicornMirror({ language })
+      assert.ok(Object.keys(mirror).length > 0, `${language}: nothing mirrored`)
+      const mirrored = await readLanguageRules(language, file)
+      const codePicked: Linter.RulesRecord = Object.fromEntries(
+        Object.entries(code).filter(([rule]) => Object.hasOwn(mirror, rule))
+      )
+      assert.deepEqual(compareRules(codePicked, mirrored), [], language)
+    })
+  )
 })
 
 await test('a rule only for code is not mirrored', () => {

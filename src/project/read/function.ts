@@ -17,11 +17,12 @@ function isProject(value: unknown): value is Project {
 }
 
 function readExport(loaded: unknown): Project | undefined {
-  if (!isObject(loaded) || !(projectExport in loaded)) {
+  if (!isObject(loaded)) {
     return undefined
   }
-  if (isProject(loaded[projectExport])) {
-    return loaded[projectExport]
+  const found: unknown = Reflect.get(loaded, projectExport)
+  if (isProject(found)) {
+    return found
   }
   return undefined
 }

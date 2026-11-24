@@ -1,5 +1,5 @@
 import plugin from '@typescript-eslint/eslint-plugin';
-import * as parser from '@typescript-eslint/parser';
+import { meta, parseForESLint } from '@typescript-eslint/parser';
 import { patternNever } from "../../../(pattern)/never/const.js";
 import { coreLayer } from "../../../core/layer/const.js";
 import { ensureEslintPlugin } from "../../../eslint/plugin/ensure/function.js";
@@ -290,7 +290,10 @@ const atStrictest = {
 };
 export const pluginTypescriptEslintBaseline = {
     files: [...pluginTypescriptEslintFile],
-    languageOptions: { parser, parserOptions: { projectService: true } },
+    languageOptions: {
+        parser: { meta, parseForESLint },
+        parserOptions: { projectService: true },
+    },
     name: 'taut/baseline/typescript-eslint',
     plugins: { [pluginTypescriptEslintNamespace]: ensureEslintPlugin(plugin) },
     rules: {

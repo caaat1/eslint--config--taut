@@ -81,8 +81,7 @@ const sample: Readonly<
 
 await test('each sample line runs past the print width', () => {
   const short = Object.entries(sample).filter(
-    ([, { code }]) =>
-      [...code.trimEnd()].length <= pluginPrettierOption.printWidth
+    ([, { code }]) => code.trimEnd().length <= pluginPrettierOption.printWidth
   )
   assert.deepEqual(short, [])
 })
@@ -250,9 +249,10 @@ await test('a test may import beyond the dependency measure', async () => {
     'url',
     'util',
   ]
-  const code =
-    builtin.map((name) => `import ${name} from 'node:${name}'\n`).join('') +
-    `\nexport const count = ${String(builtin.length)}\n`
+  const imports = builtin
+    .map((name) => `import ${name} from 'node:${name}'\n`)
+    .join('')
+  const code = `${imports}\nexport const count = ${String(builtin.length)}\n`
   const found = Object.fromEntries(
     await Promise.all(
       ['deps.js', 'deps.test.js'].map(

@@ -1,5 +1,5 @@
 import plugin from '@typescript-eslint/eslint-plugin'
-import * as parser from '@typescript-eslint/parser'
+import { meta, parseForESLint } from '@typescript-eslint/parser'
 import type { Linter } from 'eslint'
 
 import { patternNever } from '../../../(pattern)/never/const.ts'
@@ -296,7 +296,10 @@ const atStrictest: Linter.RulesRecord = {
 
 export const pluginTypescriptEslintBaseline: Linter.Config = {
   files: [...pluginTypescriptEslintFile],
-  languageOptions: { parser, parserOptions: { projectService: true } },
+  languageOptions: {
+    parser: { meta, parseForESLint },
+    parserOptions: { projectService: true },
+  },
   name: 'taut/baseline/typescript-eslint',
   plugins: { [pluginTypescriptEslintNamespace]: ensureEslintPlugin(plugin) },
   rules: {

@@ -19,11 +19,12 @@ function isProject(value) {
         Array.isArray(value.layer));
 }
 function readExport(loaded) {
-    if (!isObject(loaded) || !(projectExport in loaded)) {
+    if (!isObject(loaded)) {
         return undefined;
     }
-    if (isProject(loaded[projectExport])) {
-        return loaded[projectExport];
+    const found = Reflect.get(loaded, projectExport);
+    if (isProject(found)) {
+        return found;
     }
     return undefined;
 }

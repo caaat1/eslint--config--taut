@@ -21,8 +21,9 @@ const widthStringLine = 120
 const lineNotComment = String.raw`(?!\s*(?:\/\/|\/\*|\*))`
 const backtick = '`'
 const lineHoldingString = `(?=.*['"${backtick}])`
-const patternStringLine =
-  `^${lineNotComment}${lineHoldingString}` + `.{0,${String(widthStringLine)}}$`
+const lineWithinWidth = `.{0,${String(widthStringLine)}}$`
+const lineStart = `^${lineNotComment}${lineHoldingString}`
+const patternStringLine = `${lineStart}${lineWithinWidth}`
 
 const lessonInputOwn =
   'a guard against untrusted input guards nothing where every input is the ' +

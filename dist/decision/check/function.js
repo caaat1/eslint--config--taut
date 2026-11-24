@@ -22,7 +22,7 @@ function keepRule(config, rule) {
     }
     return { ...config, rules: { [rule]: entry } };
 }
-async function readRuleEach(cwd, declared, files, rule) {
+async function readRuleEach({ cwd, declared, files, rule, }) {
     const eslint = new ESLint({
         cwd,
         overrideConfig: buildProjectConfig(declared).map((config) => keepRule(config, rule)),
@@ -49,7 +49,7 @@ function isOn(entry) {
     const [severity] = splitRuleEntry(entry);
     return severity !== 0 && severity !== 'off';
 }
-function findUnowned(decision, files, withIt, withoutIt) {
+function findUnowned({ decision, files, withIt, withoutIt, }) {
     if (decision.kind !== 'handover') {
         return [];
     }
@@ -71,6 +71,12 @@ function isSuperseded(owned, index) {
         .slice(index + 1)
         .some(({ decision, owner }) => owner !== current.owner && decision.rule === current.decision.rule);
 }
+function listOwned({ decision, layer, }) {
+    return [
+        ...layer.flatMap((each, owner) => each.decision.map((record) => ({ decision: record, owner }))),
+        ...decision.map((record) => ({ decision: record, owner: layer.length })),
+    ];
+}
 export async function checkDecision(subject) {
     const { actual, cwd, files } = subject;
     const [expected, found] = await Promise.all([
@@ -78,18 +84,22 @@ export async function checkDecision(subject) {
         readEach(actual, files),
     ]);
     const undecided = files.flatMap((file, index) => compareRules(expected[index] ?? {}, found[index] ?? {}).map((difference) => ({ difference, file })));
-    const owned = [
-        ...subject.layer.flatMap((each, owner) => each.decision.map((decision) => ({ decision, owner }))),
-        ...subject.decision.map((decision) => ({
-            decision,
-            owner: subject.layer.length,
-        })),
-    ];
+    const owned = listOwned(subject);
     const every = owned.map(({ decision }) => decision);
-    const rest = await Promise.all(every.map(async (decision) => await readRuleEach(cwd, without(subject, decision), files, decision.rule)));
+    const rest = await Promise.all(every.map(async (decision) => await readRuleEach({
+        cwd,
+        declared: without(subject, decision),
+        files,
+        rule: decision.rule,
+    })));
     return {
         stale: every.filter((decision, index) => isDeepStrictEqual(rest[index], expected.map((rules) => rules[decision.rule])) && !isSuperseded(owned, index)),
         undecided,
-        unowned: every.flatMap((decision, index) => findUnowned(decision, files, expected, rest[index] ?? [])),
+        unowned: every.flatMap((decision, index) => findUnowned({
+            decision,
+            files,
+            withIt: expected,
+            withoutIt: rest[index] ?? [],
+        })),
     };
 }

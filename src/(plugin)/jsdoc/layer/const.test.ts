@@ -14,6 +14,7 @@ import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
+import { readRules } from '../../../rules/read/function.ts'
 import { pluginDeMorganLayer } from '../../deMorgan/layer/const.ts'
 import { pluginImportXLayer } from '../../importX/layer/const.ts'
 import { pluginPromiseLayer } from '../../promise/layer/const.ts'
@@ -188,14 +189,16 @@ function readSeverity(
   return level
 }
 
-function readParserName(entry: Linter.Config | undefined): string | undefined {
-  const parser: unknown = entry?.languageOptions?.['parser']
-  if (!isObject(parser) || !('meta' in parser)) {
-    return undefined
+function readParserName(entry: unknown): string | undefined {
+  let found = entry
+  for (const key of ['languageOptions', 'parser', 'meta', 'name']) {
+    if (!isObject(found)) {
+      return undefined
+    }
+    found = Reflect.get(found, key)
   }
-  const { meta } = parser
-  if (isObject(meta) && 'name' in meta && typeof meta.name === 'string') {
-    return meta.name
+  if (typeof found === 'string') {
+    return found
   }
   return undefined
 }
@@ -240,13 +243,15 @@ await test('tripwire: JS files still lack the TypeScript parser', async () => {
     overrideConfig: config,
     overrideConfigFile: true,
   })
-  const [forJs, forTs]: (Linter.Config | undefined)[] = await Promise.all([
-    eslint.calculateConfigForFile('a.js'),
-    eslint.calculateConfigForFile('a.ts'),
+  const forJs: unknown = await eslint.calculateConfigForFile('a.js')
+  const forTs: unknown = await eslint.calculateConfigForFile('a.ts')
+  const [rulesJs, rulesTs] = await Promise.all([
+    readRules(eslint, 'a.js'),
+    readRules(eslint, 'a.ts'),
   ])
   const rule = `${prefix}no-unnecessary-type-assertion`
-  assert.equal(readSeverity(forJs?.rules?.[rule]), 0)
-  assert.equal(readSeverity(forTs?.rules?.[rule]), 2)
+  assert.equal(readSeverity(rulesJs[rule]), 0)
+  assert.equal(readSeverity(rulesTs[rule]), 2)
   assert.equal(readParserName(forTs), 'typescript-eslint/parser')
   assert.notEqual(
     readParserName(forJs),
