@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import { ESLint } from 'eslint'
+import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-unicorn'
 
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
+import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
@@ -31,11 +32,14 @@ function isForCode(languages: readonly string[] | undefined): boolean {
   )
 }
 
-function severity(entry: RuleEntry | undefined): unknown {
-  if (Array.isArray(entry)) {
-    return entry.at(0)
+function severity(
+  entry: RuleEntry | undefined
+): Linter.RuleSeverity | undefined {
+  if (entry === undefined) {
+    return undefined
   }
-  return entry
+  const [level] = splitRuleEntry(entry)
+  return level
 }
 
 await test('the layer holds every live unicorn rule for code, and no other', () => {

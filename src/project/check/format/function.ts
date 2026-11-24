@@ -22,7 +22,9 @@ function describeUndecided({ check }: ProjectCheck): string[] {
     if (first === undefined) {
       return []
     }
-    const { actual, expected, rule } = first.difference
+    const {
+      difference: { actual, expected, rule },
+    } = first
     const files = group.map(({ file }) => file).join(', ')
     return [
       `  ${rule}: expected ${JSON.stringify(expected)}, ` +

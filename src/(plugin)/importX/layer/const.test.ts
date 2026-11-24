@@ -4,10 +4,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import { ESLint } from 'eslint'
+import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-import-x'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { ensureEslintPlugin } from '../../../eslint/plugin/ensure/function.ts'
@@ -28,11 +29,14 @@ function layersWith(importX: Layer): Layer[] {
   return [coreLayer, pluginTypescriptEslintLayer, pluginUnicornLayer, importX]
 }
 
-function severity(entry: RuleEntry | undefined): unknown {
-  if (Array.isArray(entry)) {
-    return entry.at(0)
+function severity(
+  entry: RuleEntry | undefined
+): Linter.RuleSeverity | undefined {
+  if (entry === undefined) {
+    return undefined
   }
-  return entry
+  const [level] = splitRuleEntry(entry)
+  return level
 }
 
 await test('the layer holds every live import-x rule, and no other', () => {
@@ -50,8 +54,8 @@ await test('the layer holds every live import-x rule, and no other', () => {
 })
 
 await Promise.all(
-  (['groups', 'byName'] as const).map((importOrder) =>
-    test(`with import order ${importOrder}, the layers pass the check`, async () => {
+  (['groups', 'byName'] as const).map(async (importOrder) => {
+    await test(`with import order ${importOrder}, the layers pass the check`, async () => {
       const layer = layersWith(buildPluginImportXLayer({ importOrder }))
       assert.deepEqual(
         await checkDecision({
@@ -67,7 +71,7 @@ await Promise.all(
         { stale: [], undecided: [], unowned: [] }
       )
     })
-  )
+  })
 )
 
 await test('type-import style: import-x’s for JS, handed over in TypeScript', async () => {

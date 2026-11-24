@@ -106,7 +106,7 @@ function isSuperseded(
   owned: readonly DecisionCheckOwned[],
   index: number
 ): boolean {
-  const current = owned[index]
+  const current = owned.at(index)
   if (current === undefined) {
     return false
   }

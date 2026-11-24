@@ -6,15 +6,15 @@ import { test } from 'node:test'
 
 import { checkProject } from './function.ts'
 
-const buildUrl = new URL('../build/function.ts', import.meta.url).href
-const layerUrl = new URL(
+const { href: buildUrl } = new URL('../build/function.ts', import.meta.url)
+const { href: layerUrl } = new URL(
   '../../(plugin)/eslintComments/layer/const.ts',
   import.meta.url
-).href
-const markdownUrl = new URL(
+)
+const { href: markdownUrl } = new URL(
   '../../(plugin)/markdown/layer/const.ts',
   import.meta.url
-).href
+)
 
 const head =
   `import { buildProject } from '${buildUrl}'\n` +

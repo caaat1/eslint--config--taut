@@ -106,8 +106,8 @@ const variants: readonly PluginImportXOrderVariant[] = [
 ]
 
 await Promise.all(
-  variants.map((variant) =>
-    test(`${variant}: its order passes, and the check is clean`, async () => {
+  variants.map(async (variant) => {
+    await test(`${variant}: its order passes, and the check is clean`, async () => {
       assert.deepEqual(await lintOrder(variant, samples[variant].good), [])
       const layer = layersFor(variant)
       const config = buildProjectConfig({ decision: [], layer })
@@ -120,20 +120,20 @@ await Promise.all(
           cwd: process.cwd(),
           decision: [],
           files: ['a.js', 'a.ts', 'const.ts'],
-          layer: layersFor(variant),
+          layer,
         }),
         { stale: [], undecided: [], unowned: [] }
       )
     })
-  )
+  })
 )
 
 await Promise.all(
-  (['byName', 'groups', 'typesApart'] as const).map((variant) =>
-    test(`${variant}: an import out of its order is reported`, async () => {
+  (['byName', 'groups', 'typesApart'] as const).map(async (variant) => {
+    await test(`${variant}: an import out of its order is reported`, async () => {
       assert.notDeepEqual(await lintOrder(variant, samples[variant].bad), [])
     })
-  )
+  })
 )
 
 await test('byName leaves the names inside braces to perfectionist', async () => {

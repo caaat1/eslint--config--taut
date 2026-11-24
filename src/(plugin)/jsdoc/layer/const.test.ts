@@ -9,6 +9,7 @@ import plugin from 'eslint-plugin-jsdoc'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { isObject } from '../../../object/is/function.ts'
+import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
@@ -177,20 +178,23 @@ async function lintProject(
   )
 }
 
-function readSeverity(entry: RuleEntry | undefined): unknown {
-  if (Array.isArray(entry)) {
-    return entry.at(0)
+function readSeverity(
+  entry: RuleEntry | undefined
+): Linter.RuleSeverity | undefined {
+  if (entry === undefined) {
+    return undefined
   }
-  return entry
+  const [level] = splitRuleEntry(entry)
+  return level
 }
 
-function readParserName(entry: Linter.Config | undefined): unknown {
+function readParserName(entry: Linter.Config | undefined): string | undefined {
   const parser: unknown = entry?.languageOptions?.['parser']
   if (!isObject(parser) || !('meta' in parser)) {
     return undefined
   }
   const { meta } = parser
-  if (isObject(meta) && 'name' in meta) {
+  if (isObject(meta) && 'name' in meta && typeof meta.name === 'string') {
     return meta.name
   }
   return undefined

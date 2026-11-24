@@ -60,7 +60,7 @@ function findUnowned(decision, files, withIt, withoutIt) {
     });
 }
 function isSuperseded(owned, index) {
-    const current = owned[index];
+    const current = owned.at(index);
     if (current === undefined) {
         return false;
     }

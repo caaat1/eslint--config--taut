@@ -13,6 +13,7 @@ import { roleTestLayer } from '../(role)/test/layer/const.ts'
 import { coreLayer } from '../core/layer/const.ts'
 import { isObject } from '../object/is/function.ts'
 import { buildProjectConfig } from '../project/config/build/function.ts'
+import { splitRuleEntry } from '../rule/entry/split/function.ts'
 
 import type { Layer } from './type.ts'
 
@@ -49,7 +50,7 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
   )
   return new Map(
     folders.map((name, index) => {
-      const module = modules[index]
+      const module = modules.at(index)
       if (isObject(module)) {
         return [name, Object.values(module).filter(isLayer)]
       }
@@ -58,11 +59,9 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
   )
 }
 
-function readSeverity(entry: Linter.RuleEntry): unknown {
-  if (Array.isArray(entry)) {
-    return entry.at(0)
-  }
-  return entry
+function readSeverity(entry: Linter.RuleEntry): Linter.RuleSeverity {
+  const [level] = splitRuleEntry(entry)
+  return level
 }
 
 function listBelowError(name: string, layer: Layer): string[] {
