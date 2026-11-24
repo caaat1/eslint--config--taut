@@ -12,4 +12,15 @@ export const environmentNodeDecision = [
             'of code bound for a browser',
         rule: 'import-x/no-nodejs-modules',
     },
+    {
+        decided: '2026-11-24',
+        entry: 'off',
+        files: [...fileCode],
+        kind: 'relaxation',
+        lesson: 'a bundler’s rule belongs where the bundler runs; Node loads each ' +
+            'module by its path, with no chunk to name',
+        reason: 'the leading comment names a webpack chunk, and Node splits no ' +
+            'chunks',
+        rule: 'import-x/dynamic-import-chunkname',
+    },
 ];

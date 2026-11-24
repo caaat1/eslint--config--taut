@@ -122,6 +122,17 @@ export const roleTestDecision = [
     },
     {
         decided: '2026-11-24',
+        entry: 'off',
+        files: [...fileCodeTest],
+        kind: 'relaxation',
+        lesson: 'a path known only at run time is a risk where it comes from ' +
+            'outside; a test walks its own tree',
+        reason: 'a test may load every module of a folder it walks, to hold a ' +
+            'fact about each',
+        rule: 'import-x/no-dynamic-require',
+    },
+    {
+        decided: '2026-11-24',
         files: [...fileCodeTest],
         kind: 'measure',
         options: [{ max: 500 }],

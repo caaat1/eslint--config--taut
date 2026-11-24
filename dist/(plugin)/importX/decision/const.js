@@ -111,6 +111,15 @@ const byKind = {
             rule: `${prefix}no-named-export`,
         },
         {
+            decided: '2026-11-24',
+            entry: 'off',
+            files: ['**/eslint.config.{js,mjs,cjs,ts,mts,cts}'],
+            kind: 'relaxation',
+            lesson: 'a file another tool loads takes the export form that tool reads',
+            reason: 'ESLint reads a project’s config from its default export',
+            rule: `${prefix}no-default-export`,
+        },
+        {
             decided,
             entry: 'off',
             kind: 'relaxation',

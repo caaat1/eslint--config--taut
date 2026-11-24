@@ -14,6 +14,7 @@ import { coreLayer } from './const.ts'
 const config = buildLayer(coreLayer)
 
 await test('the layer holds every live core rule, and no other', () => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- no replacement
   const live = [...builtinRules]
     .filter(([, rule]) => rule.meta?.deprecated === undefined)
     .map(([id]) => id)

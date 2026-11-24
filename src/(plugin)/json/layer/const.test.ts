@@ -61,6 +61,7 @@ const misplaced: Readonly<
     owner: ['json/sort-keys'],
   },
   'insecure.json': {
+    // eslint-disable-next-line unicorn/prefer-https -- the sample it must flag
     code: '{ "homepage": "http://example.com" }\n',
     owner: ['unicorn/prefer-https'],
   },

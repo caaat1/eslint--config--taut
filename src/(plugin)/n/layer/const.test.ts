@@ -98,7 +98,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts', 'a.cjs', 'const.ts'],
+      files: ['a.js', 'a.ts', 'a.cjs', 'const.ts', 'eslint.config.js'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

@@ -64,9 +64,9 @@ const formattedSample: Readonly<Record<string, string>> = {
     '   carries on to a second line */\nconsole.log(1)\n',
   'hex.ts': 'export const mask = 0XABCDEF\n',
   'jsdocAdjacent.ts':
-    '/**\n * Repeats a label once more.\n */\n' +
-    'export function twice(label: string): string {\n' +
-    '  return `${label}${label}`\n}\n',
+    '/**\n * Shouts a label.\n */\n' +
+    'export function shout(label: string): string {\n' +
+    '  return label.toUpperCase()\n}\n',
   'longImport.ts': `import { someName } from '${far}/const.ts'\n\nexport { someName }\n`,
   'members.ts':
     'export class Holder {\n  public size = 1\n\n  public count = 2\n\n' +
@@ -178,7 +178,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts', 'const.ts'],
+      files: ['a.js', 'a.ts', 'const.ts', 'eslint.config.js'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

@@ -11,6 +11,7 @@ import { pluginJsdocLayer } from './src/(plugin)/jsdoc/layer/const.ts'
 import { pluginJsonLayer } from './src/(plugin)/json/layer/const.ts'
 import { pluginMarkdownLayer } from './src/(plugin)/markdown/layer/const.ts'
 import { pluginNLayer } from './src/(plugin)/n/layer/const.ts'
+import { pluginNNamespace } from './src/(plugin)/n/namespace/const.ts'
 import { pluginPerfectionistLayer } from './src/(plugin)/perfectionist/layer/const.ts'
 import { pluginPrettierLayer } from './src/(plugin)/prettier/layer/const.ts'
 import { pluginPromiseLayer } from './src/(plugin)/promise/layer/const.ts'
@@ -141,6 +142,27 @@ const taut: Project = buildProject({
       reason: 'Len is ESLint’s, from the max-len rule these names point at',
       rule: 'unicorn/name-replacements',
     },
+    {
+      decided: '2026-11-24',
+      entry: 'off',
+      files: ['src/project/read/function.ts'],
+      kind: 'relaxation',
+      lesson: 'a module whose job is to load by path cannot name it ahead',
+      reason: 'taut-check loads the project’s config from the path it is given',
+      rule: 'import-x/no-dynamic-require',
+    },
+    {
+      decided: '2026-11-24',
+      entry: 'off',
+      files: ['src/project/file/list/function.ts'],
+      kind: 'relaxation',
+      lesson:
+        'a path from outside is a risk only where outside input reaches it',
+      reason:
+        'the file lister walks the project taut-check was started in, by the ' +
+        'paths that project’s own tree gives',
+      rule: 'security/detect-non-literal-fs-filename',
+    },
   ],
   layer: [
     coreLayer,
@@ -164,7 +186,24 @@ const taut: Project = buildProject({
   ],
 })
 
-const config: Linter.Config[] = [{ ignores: ['dist/'] }, ...taut.config]
+const config: Linter.Config[] = [
+  { ignores: ['dist/'] },
+  ...taut.config,
+  {
+    name: 'taut/project/bin',
+    settings: {
+      [pluginNNamespace]: {
+        convertPath: [
+          {
+            exclude: ['src/**/*.test.ts'],
+            include: ['src/**/*.ts'],
+            replace: [String.raw`^src/(.+)\.ts$`, 'dist/$1.js'],
+          },
+        ],
+      },
+    },
+  },
+]
 
 export { taut }
 export default config

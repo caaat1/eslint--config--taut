@@ -119,7 +119,7 @@ await Promise.all(
           },
           cwd: process.cwd(),
           decision: [],
-          files: ['a.js', 'a.ts', 'const.ts'],
+          files: ['a.js', 'a.ts', 'const.ts', 'eslint.config.js'],
           layer,
         }),
         { stale: [], undecided: [], unowned: [] }
