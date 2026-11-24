@@ -79,12 +79,12 @@ const atStrictest: Linter.RulesRecord = {
     {
       allowConciseArrowFunctionExpressionsStartingWithVoid: false,
       allowDirectConstAssertionInArrowFunctions: false,
-      allowedNames: [],
       allowExpressions: false,
       allowFunctionsWithoutTypeParameters: false,
       allowHigherOrderFunctions: false,
       allowIIFEs: false,
       allowTypedFunctionExpressions: false,
+      allowedNames: [],
     },
   ],
   'explicit-member-accessibility': [
@@ -96,10 +96,10 @@ const atStrictest: Linter.RulesRecord = {
     {
       allowArgumentsExplicitlyTypedAsAny: false,
       allowDirectConstAssertionInArrowFunctions: false,
-      allowedNames: [],
       allowHigherOrderFunctions: false,
       allowOverloadFunctions: false,
       allowTypedFunctionExpressions: false,
+      allowedNames: [],
     },
   ],
   'method-signature-style': ['error', 'property'],

@@ -136,6 +136,9 @@ const sources = {
     'export function doubled(values: readonly number[]): number[] {\n' +
     '  return values.map((value) => value * 2)\n}\n',
   'clean.ts': "export const answer = 'yes'\n",
+  'index.ts':
+    "const label: Record<string, string> = { key: 'value' }\n" +
+    "export const found = label['key']\n",
   'magic.ts':
     'export const options = { max: 3 }\n' +
     'export function hours(days: number): number {\n' +
@@ -145,15 +148,6 @@ const sources = {
   'mutableParameter.ts':
     'export function first(values: number[]): number | undefined {\n' +
     '  return values.at(0)\n}\n',
-  'readonlyCallback.ts':
-    'export function starts(text: string): number[] {\n' +
-    '  return [...text.matchAll(/a/gv)].map((match) => match.index)\n}\n',
-  'untyped.ts':
-    'const twice = (value: number) => value * 2\n' +
-    'export const four: number = twice(2)\n',
-  'index.ts':
-    "const label: Record<string, string> = { key: 'value' }\n" +
-    "export const found = label['key']\n",
   'plain.ts':
     'export function size(value: string): string {\n' +
     '  switch (value) {\n' +
@@ -166,6 +160,9 @@ const sources = {
     'export async function settle(): Promise<void> {\n' +
     '  void Promise.resolve()\n' +
     '}\n',
+  'readonlyCallback.ts':
+    'export function starts(text: string): number[] {\n' +
+    '  return [...text.matchAll(/a/gv)].map((match) => match.index)\n}\n',
   'switch.ts':
     "export function name(value: 'a' | 'b'): string {\n" +
     '  switch (value) {\n' +
@@ -177,6 +174,9 @@ const sources = {
     "      return 'none'\n" +
     '  }\n' +
     '}\n',
+  'untyped.ts':
+    'const twice = (value: number) => value * 2\n' +
+    'export const four: number = twice(2)\n',
 }
 
 async function lintTyped(): Promise<Map<string, string[]>> {

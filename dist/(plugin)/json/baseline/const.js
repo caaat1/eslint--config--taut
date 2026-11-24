@@ -36,12 +36,12 @@ const ruleOwn = {
     'unicorn/key-name-casing': [
         'error',
         {
-            camelCase: true,
-            'kebab-case': false,
             PascalCase: false,
             SCREAMING_SNAKE_CASE: false,
-            snake_case: false,
+            camelCase: true,
             ignore: [],
+            'kebab-case': false,
+            snake_case: false,
         },
     ],
     'unicorn/no-loss-of-precision': 'error',

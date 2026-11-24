@@ -132,17 +132,17 @@ const misordered: Readonly<
       "  ((value: string) => 'a')\n",
     owner: [],
   },
-  'classKinds.ts': {
-    code:
-      'export class Holder {\n  public read(): number {\n' +
-      '    return this.size\n  }\n\n  public readonly size = 1\n}\n',
-    owner: ['@typescript-eslint/member-ordering'],
-  },
   'classKinds.mjs': {
     code:
       'export class Holder {\n  read() {\n    return this.size\n  }\n\n' +
       '  size = 1\n}\n',
     owner: ['unicorn/consistent-class-member-order'],
+  },
+  'classKinds.ts': {
+    code:
+      'export class Holder {\n  public read(): number {\n' +
+      '    return this.size\n  }\n\n  public readonly size = 1\n}\n',
+    owner: ['@typescript-eslint/member-ordering'],
   },
   'declarators.ts': {
     code: 'export const zeta = 1, alpha = 2\n',
@@ -164,18 +164,18 @@ const misordered: Readonly<
       'export const both = [join, stat]\n',
     owner: [],
   },
+  'interfaceKinds.ts': {
+    code:
+      'export interface Holder {\n  read(): number\n' +
+      '  readonly size: number\n}\n',
+    owner: ['@typescript-eslint/member-ordering'],
+  },
   'intersection.ts': {
     code:
       'type Zeta = { readonly zeta: number }\n' +
       'type Alpha = { readonly alpha: number }\n' +
       'export type Both = Zeta & Alpha\n',
     owner: [`${prefix}sort-intersection-types`],
-  },
-  'interfaceKinds.ts': {
-    code:
-      'export interface Holder {\n  read(): number\n' +
-      '  readonly size: number\n}\n',
-    owner: ['@typescript-eslint/member-ordering'],
   },
   'literal.ts': {
     code: 'export const value = { zeta: 1, alpha: 2 }\n',

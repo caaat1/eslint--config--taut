@@ -121,6 +121,38 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     convention('switch-case-braces', 'always'),
     convention('text-encoding-identifier-case', { withDash: false }),
   ],
+  handover: [
+    {
+      by: 'arrow-body-style',
+      decided: '2026-11-23',
+      kind: 'handover',
+      reason:
+        'arrow-body-style as-needed owns the arrow body; unicorn’s rule ' +
+        'turns a multiline value into a block, which as-needed reports, so ' +
+        'the two leave such an arrow no passing form',
+      rule: `${prefix}consistent-arrow-return-style`,
+    },
+    {
+      by: '@typescript-eslint/member-ordering',
+      decided,
+      files: [...pluginTypescriptEslintFile],
+      kind: 'handover',
+      reason:
+        'member order has one owner in TypeScript: member-ordering holds ' +
+        'the house order, finer-grained, for interfaces and type literals too',
+      rule: `${prefix}consistent-class-member-order`,
+    },
+    {
+      by: `${prefix}consistent-function-style`,
+      decided: '2026-11-24',
+      kind: 'handover',
+      reason:
+        'consistent-function-style owns the form of an object property’s ' +
+        'function, an arrow; a second rule on the same shape only doubles ' +
+        'its reports',
+      rule: `${prefix}prefer-short-arrow-method`,
+    },
+  ],
   measure: [
     measure('max-nested-calls', { max: 3 }),
     measure('no-unnecessary-parameters', { minimumCallCount: 2 }),
@@ -216,38 +248,6 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'no-ternary and prefer-ternary together forbid every way to write ' +
         'a two-way choice; the house writes choices as explicit ifs',
       rule: `${prefix}prefer-ternary`,
-    },
-  ],
-  handover: [
-    {
-      by: 'arrow-body-style',
-      decided: '2026-11-23',
-      kind: 'handover',
-      reason:
-        'arrow-body-style as-needed owns the arrow body; unicorn’s rule ' +
-        'turns a multiline value into a block, which as-needed reports, so ' +
-        'the two leave such an arrow no passing form',
-      rule: `${prefix}consistent-arrow-return-style`,
-    },
-    {
-      by: '@typescript-eslint/member-ordering',
-      decided,
-      files: [...pluginTypescriptEslintFile],
-      kind: 'handover',
-      reason:
-        'member order has one owner in TypeScript: member-ordering holds ' +
-        'the house order, finer-grained, for interfaces and type literals too',
-      rule: `${prefix}consistent-class-member-order`,
-    },
-    {
-      by: `${prefix}consistent-function-style`,
-      decided: '2026-11-24',
-      kind: 'handover',
-      reason:
-        'consistent-function-style owns the form of an object property’s ' +
-        'function, an arrow; a second rule on the same shape only doubles ' +
-        'its reports',
-      rule: `${prefix}prefer-short-arrow-method`,
     },
   ],
 }

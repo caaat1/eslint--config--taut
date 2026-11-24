@@ -152,8 +152,8 @@ const atStrictest = {
             checkGetters: true,
             checkSetters: true,
             contexts: ['any'],
-            exemptedBy: [],
             exemptNoArguments: false,
+            exemptedBy: [],
         },
     ],
     'require-file-overview': [
