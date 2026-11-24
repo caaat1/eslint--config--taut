@@ -1,9 +1,6 @@
+import { isObject } from "../../../object/is/function.js";
 function isEslintPlugin(value) {
-    return (typeof value === 'object' &&
-        value !== null &&
-        'rules' in value &&
-        typeof value.rules === 'object' &&
-        value.rules !== null);
+    return isObject(value) && 'rules' in value && isObject(value.rules);
 }
 export function ensureEslintPlugin(value) {
     if (!isEslintPlugin(value)) {

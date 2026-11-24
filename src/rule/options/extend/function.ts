@@ -1,5 +1,7 @@
+import { isObject } from '../../../object/is/function.ts'
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
+  return isObject(value) && !Array.isArray(value)
 }
 
 export function extendRuleOptions(

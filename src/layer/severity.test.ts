@@ -11,6 +11,7 @@ import { buildPluginImportXLayer } from '../(plugin)/importX/layer/build/functio
 import type { PluginImportXOrderVariant } from '../(plugin)/importX/order/variant/type.ts'
 import { roleTestLayer } from '../(role)/test/layer/const.ts'
 import { coreLayer } from '../core/layer/const.ts'
+import { isObject } from '../object/is/function.ts'
 import { buildProjectConfig } from '../project/config/build/function.ts'
 
 import type { Layer } from './type.ts'
@@ -26,8 +27,7 @@ const importOrderLayer: Readonly<Record<PluginImportXOrderVariant, Layer>> = {
 
 function isLayer(value: unknown): value is Layer {
   return (
-    typeof value === 'object' &&
-    value !== null &&
+    isObject(value) &&
     'baseline' in value &&
     Array.isArray(value.baseline) &&
     'decision' in value &&
@@ -50,7 +50,7 @@ async function readPluginLayer(): Promise<Map<string, Layer[]>> {
   return new Map(
     folders.map((name, index) => {
       const module = modules[index]
-      if (typeof module === 'object' && module !== null) {
+      if (isObject(module)) {
         return [name, Object.values(module).filter(isLayer)]
       }
       return [name, []]

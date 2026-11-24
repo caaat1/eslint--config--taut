@@ -9,6 +9,7 @@ import plugin from '@typescript-eslint/eslint-plugin'
 import { ESLint, type Linter } from 'eslint'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import { isObject } from '../../../object/is/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
@@ -34,13 +35,7 @@ function split(entry: RuleEntry | undefined): readonly unknown[] {
 }
 
 function hasAll(outer: unknown, inner: unknown): boolean {
-  if (
-    typeof outer === 'object' &&
-    outer !== null &&
-    typeof inner === 'object' &&
-    inner !== null &&
-    !Array.isArray(inner)
-  ) {
+  if (isObject(outer) && isObject(inner) && !Array.isArray(inner)) {
     return Object.entries(inner).every(([key, value]) =>
       isDeepStrictEqual(Reflect.get(outer, key), value)
     )

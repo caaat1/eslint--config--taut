@@ -1,5 +1,6 @@
+import { isObject } from "../../../object/is/function.js";
 function isPlainObject(value) {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
+    return isObject(value) && !Array.isArray(value);
 }
 export function extendRuleOptions(options, extra) {
     if (Object.keys(extra).length === 0) {

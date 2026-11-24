@@ -2,6 +2,7 @@ import path from 'node:path'
 
 import { ESLint } from 'eslint'
 
+import { isObject } from '../../../object/is/function.ts'
 import type { ProjectDisableParsed } from '../parsed/type.ts'
 import { projectDisableRule } from '../rule/const.ts'
 import type { ProjectDisable } from '../type.ts'
@@ -13,8 +14,7 @@ const ruleId = `${plugin}/inline-disable`
 
 function isParsed(value: unknown): value is ProjectDisableParsed {
   return (
-    typeof value === 'object' &&
-    value !== null &&
+    isObject(value) &&
     'reason' in value &&
     typeof value.reason === 'string' &&
     'rule' in value &&

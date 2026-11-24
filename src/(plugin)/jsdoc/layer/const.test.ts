@@ -8,6 +8,7 @@ import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-jsdoc'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import { isObject } from '../../../object/is/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
@@ -185,11 +186,11 @@ function readSeverity(entry: RuleEntry | undefined): unknown {
 
 function readParserName(entry: Linter.Config | undefined): unknown {
   const parser: unknown = entry?.languageOptions?.['parser']
-  if (typeof parser !== 'object' || parser === null || !('meta' in parser)) {
+  if (!isObject(parser) || !('meta' in parser)) {
     return undefined
   }
   const { meta } = parser
-  if (typeof meta === 'object' && meta !== null && 'name' in meta) {
+  if (isObject(meta) && 'name' in meta) {
     return meta.name
   }
   return undefined

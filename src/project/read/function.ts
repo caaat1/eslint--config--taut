@@ -1,12 +1,12 @@
 import { pathToFileURL } from 'node:url'
 
+import { isObject } from '../../object/is/function.ts'
 import { projectExport } from '../export/const.ts'
 import type { Project } from '../type.ts'
 
 function isProject(value: unknown): value is Project {
   return (
-    typeof value === 'object' &&
-    value !== null &&
+    isObject(value) &&
     'config' in value &&
     Array.isArray(value.config) &&
     'decision' in value &&
@@ -17,11 +17,7 @@ function isProject(value: unknown): value is Project {
 }
 
 function readExport(loaded: unknown): Project | undefined {
-  if (
-    typeof loaded !== 'object' ||
-    loaded === null ||
-    !(projectExport in loaded)
-  ) {
+  if (!isObject(loaded) || !(projectExport in loaded)) {
     return undefined
   }
   if (isProject(loaded[projectExport])) {

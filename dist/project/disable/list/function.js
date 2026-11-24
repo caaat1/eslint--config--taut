@@ -1,11 +1,11 @@
 import path from 'node:path';
 import { ESLint } from 'eslint';
+import { isObject } from "../../../object/is/function.js";
 import { projectDisableRule } from "../rule/const.js";
 const plugin = 'taut-report';
 const ruleId = `${plugin}/inline-disable`;
 function isParsed(value) {
-    return (typeof value === 'object' &&
-        value !== null &&
+    return (isObject(value) &&
         'reason' in value &&
         typeof value.reason === 'string' &&
         'rule' in value &&

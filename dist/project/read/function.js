@@ -7,10 +7,10 @@ var __rewriteRelativeImportExtension = (this && this.__rewriteRelativeImportExte
     return path;
 };
 import { pathToFileURL } from 'node:url';
+import { isObject } from "../../object/is/function.js";
 import { projectExport } from "../export/const.js";
 function isProject(value) {
-    return (typeof value === 'object' &&
-        value !== null &&
+    return (isObject(value) &&
         'config' in value &&
         Array.isArray(value.config) &&
         'decision' in value &&
@@ -19,9 +19,7 @@ function isProject(value) {
         Array.isArray(value.layer));
 }
 function readExport(loaded) {
-    if (typeof loaded !== 'object' ||
-        loaded === null ||
-        !(projectExport in loaded)) {
+    if (!isObject(loaded) || !(projectExport in loaded)) {
         return undefined;
     }
     if (isProject(loaded[projectExport])) {

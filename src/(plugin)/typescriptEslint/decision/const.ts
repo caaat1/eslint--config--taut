@@ -5,6 +5,7 @@ import type { DecisionRelaxation } from '../../../(decision)/relaxation/type.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreDecision } from '../../../core/decision/const.ts'
 import type { Decision } from '../../../decision/type.ts'
+import { isObject } from '../../../object/is/function.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
@@ -43,7 +44,7 @@ function readCoreRelaxation(rule: string): DecisionRelaxation {
 
 function readOptions(entry: RuleEntry): Readonly<Record<string, unknown>> {
   const [, options] = splitRuleEntry(entry)
-  if (typeof options === 'object' && options !== null) {
+  if (isObject(options)) {
     return Object.fromEntries(Object.entries(options))
   }
   return {}
@@ -99,6 +100,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         selector: ['objectLiteralMethod', 'objectLiteralProperty'],
       },
       {
+        // eslint-disable-next-line unicorn/no-null -- null skips format checks
         format: null,
         modifiers: ['requiresQuotes'],
         selector: ['objectLiteralMethod', 'objectLiteralProperty'],

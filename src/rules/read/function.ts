@@ -1,7 +1,9 @@
 import type { ESLint, Linter } from 'eslint'
 
+import { isObject } from '../../object/is/function.ts'
+
 function isRulesRecord(value: unknown): value is Linter.RulesRecord {
-  return typeof value === 'object' && value !== null
+  return isObject(value)
 }
 
 export async function readRules(
@@ -9,7 +11,7 @@ export async function readRules(
   file: string
 ): Promise<Linter.RulesRecord> {
   const config: unknown = await eslint.calculateConfigForFile(file)
-  if (typeof config !== 'object' || config === null || !('rules' in config)) {
+  if (!isObject(config) || !('rules' in config)) {
     return {}
   }
   if (isRulesRecord(config.rules)) {

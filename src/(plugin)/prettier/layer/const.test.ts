@@ -54,7 +54,10 @@ async function lintPrettier(
   const results = await eslint.lintFiles(['*.ts'])
   return results.flatMap(({ filePath, messages }) =>
     messages
-      .filter(({ ruleId }) => ruleId === 'prettier/prettier' || ruleId === null)
+      .filter(
+        ({ fatal, ruleId }) =>
+          ruleId === 'prettier/prettier' || (fatal ?? false)
+      )
       .map(({ line }) => `${path.basename(filePath)}:${String(line)}`)
   )
 }
