@@ -186,9 +186,10 @@ await test('a library’s option key is no boolean name of the house', async () 
     found.map(({ line }) => line),
     [2]
   )
-  const [, ...listed] = [
-    ...(found.at(0)?.message ?? '').matchAll(/`([^`]+)`/gv),
-  ].map(([, name]) => name)
+  const [, ...listed] = (found.at(0)?.message ?? '')
+    .matchAll(/`([^`]+)`/gv)
+    .map(([, name]) => name)
+    .toArray()
   assert.deepEqual(listed, booleanNamePrefix, 'unicorn’s prefixes drifted')
 })
 

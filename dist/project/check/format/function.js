@@ -10,17 +10,22 @@ function describeStale(decision) {
 }
 function describeUndecided({ check }) {
     const byChange = Map.groupBy(check.undecided, ({ difference }) => JSON.stringify([difference.rule, difference.expected, difference.actual]));
-    return [...byChange.values()].flatMap((group) => {
+    return byChange
+        .values()
+        .flatMap((group) => {
         const [first] = group;
         if (first === undefined) {
             return [];
         }
         const { difference: { actual, expected, rule }, } = first;
         const files = group.map(({ file }) => file).join(', ');
-        return (`  ${rule}: expected ${JSON.stringify(expected)}, ` +
-            `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
-            `file(s): ${files}`);
-    });
+        return [
+            `  ${rule}: expected ${JSON.stringify(expected)}, ` +
+                `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
+                `file(s): ${files}`,
+        ];
+    })
+        .toArray();
 }
 function describeUnowned({ check }) {
     const byHandover = Map.groupBy(check.unowned, ({ decision }) => decision);

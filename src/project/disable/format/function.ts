@@ -27,9 +27,10 @@ export function formatProjectDisable(list: readonly ProjectDisable[]): string {
     ({ rule }) => rule
   )
   const lines = [`inline disables: ${String(list.length)}`]
-  const rules = [...byRule.keys()].toSorted((left, right) =>
-    left.localeCompare(right)
-  )
+  const rules = byRule
+    .keys()
+    .toArray()
+    .toSorted((left, right) => left.localeCompare(right))
   for (const rule of rules) {
     const entries = byRule.get(rule) ?? []
     lines.push(`  ${rule} (${String(entries.length)}):`)
