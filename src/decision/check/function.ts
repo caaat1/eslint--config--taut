@@ -57,7 +57,10 @@ async function readRuleEach(
     overrideConfigFile: true,
   })
   return await Promise.all(
-    files.map(async (file) => (await readRules(eslint, file))[rule])
+    files.map(async (file) => {
+      const rules = await readRules(eslint, file)
+      return rules[rule]
+    })
   )
 }
 
@@ -96,7 +99,7 @@ function findUnowned(
       isOn(withoutIt[index]) && !isOn(withIt[index]?.[decision.rule])
     const isOwned = isOn(withIt[index]?.[decision.by])
     if (isHandedOver && !isOwned) {
-      return [{ decision, file }]
+      return { decision, file }
     }
     return []
   })

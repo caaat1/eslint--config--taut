@@ -79,14 +79,16 @@ await test('prefer-range’s relaxation takes effect: only obscure runs pass', a
 
 await test('the escape conventions agree with unicorn’s', async () => {
   assert.deepEqual(await lintPattern(String.raw`/\u{A9}\u{1F60A}/v`), [])
-  assert.deepEqual((await lintPattern(String.raw`/\xA9/v`)).toSorted(), [
-    `${prefix}hexadecimal-escape`,
-    'unicorn/prefer-unicode-code-point-escapes',
-  ])
-  assert.deepEqual((await lintPattern(String.raw`/\u{1f60a}/v`)).toSorted(), [
-    `${prefix}letter-case`,
-    'unicorn/escape-case',
-  ])
+  const hexadecimal = await lintPattern(String.raw`/\xA9/v`)
+  assert.deepEqual(
+    hexadecimal.toSorted((left, right) => left.localeCompare(right)),
+    [`${prefix}hexadecimal-escape`, 'unicorn/prefer-unicode-code-point-escapes']
+  )
+  const lowercase = await lintPattern(String.raw`/\u{1f60a}/v`)
+  assert.deepEqual(
+    lowercase.toSorted((left, right) => left.localeCompare(right)),
+    [`${prefix}letter-case`, 'unicorn/escape-case']
+  )
 })
 
 await test('typed linting runs with every option valid', async () => {

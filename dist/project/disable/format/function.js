@@ -17,7 +17,8 @@ export function formatProjectDisable(list) {
     }
     const byRule = Map.groupBy(list.flatMap((disable) => listRule(disable).map((rule) => ({ disable, rule }))), ({ rule }) => rule);
     const lines = [`inline disables: ${String(list.length)}`];
-    for (const rule of [...byRule.keys()].toSorted()) {
+    const rules = [...byRule.keys()].toSorted((left, right) => left.localeCompare(right));
+    for (const rule of rules) {
         const entries = byRule.get(rule) ?? [];
         lines.push(`  ${rule} (${String(entries.length)}):`);
         for (const { disable } of entries) {

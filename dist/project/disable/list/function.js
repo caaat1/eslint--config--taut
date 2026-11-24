@@ -33,13 +33,11 @@ export async function listProjectDisable({ cwd, files, }) {
         if (!isParsed(parsed)) {
             return [];
         }
-        return [
-            {
-                file: path.relative(cwd, filePath).split(path.sep).join('/'),
-                line,
-                reason: parsed.reason,
-                rule: parsed.rule,
-            },
-        ];
+        return {
+            file: path.relative(cwd, filePath).split(path.sep).join('/'),
+            line,
+            reason: parsed.reason,
+            rule: parsed.rule,
+        };
     }));
 }

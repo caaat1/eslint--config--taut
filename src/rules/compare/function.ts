@@ -41,6 +41,6 @@ export function compareRules(
       if (isDeepStrictEqual(normalize(want), normalize(have))) {
         return []
       }
-      return [{ actual: have, expected: want, rule }]
+      return { actual: have, expected: want, rule }
     })
 }

@@ -37,7 +37,8 @@ function isLayer(value: unknown): value is Layer {
 }
 
 async function readPluginLayer(): Promise<Map<string, Layer[]>> {
-  const folders = (await readdir(pluginRoot, { withFileTypes: true }))
+  const entries = await readdir(pluginRoot, { withFileTypes: true })
+  const folders = entries
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => name)
   const modules = await Promise.all(

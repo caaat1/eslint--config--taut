@@ -17,11 +17,9 @@ function describeUndecided({ check }) {
         }
         const { difference: { actual, expected, rule }, } = first;
         const files = group.map(({ file }) => file).join(', ');
-        return [
-            `  ${rule}: expected ${JSON.stringify(expected)}, ` +
-                `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
-                `file(s): ${files}`,
-        ];
+        return (`  ${rule}: expected ${JSON.stringify(expected)}, ` +
+            `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
+            `file(s): ${files}`);
     });
 }
 function describeUnowned({ check }) {
@@ -41,7 +39,7 @@ export function formatProjectCheck(result) {
         lines.push('undecided:', ...describeUndecided(result));
     }
     if (check.stale.length > 0) {
-        lines.push('stale:', ...check.stale.map(describeStale));
+        lines.push('stale:', ...check.stale.map((stale) => describeStale(stale)));
     }
     if (check.unowned.length > 0) {
         lines.push('unowned:', ...describeUnowned(result));

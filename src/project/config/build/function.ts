@@ -8,5 +8,8 @@ export function buildProjectConfig({
   decision,
   layer,
 }: ProjectBuildSubject): Linter.Config[] {
-  return [...layer.flatMap(buildLayer), ...decision.map(buildDecisionConfig)]
+  return [
+    ...layer.flatMap((each) => buildLayer(each)),
+    ...decision.map((record) => buildDecisionConfig(record)),
+  ]
 }

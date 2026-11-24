@@ -26,11 +26,11 @@ function describeUndecided({ check }: ProjectCheck): string[] {
       difference: { actual, expected, rule },
     } = first
     const files = group.map(({ file }) => file).join(', ')
-    return [
+    return (
       `  ${rule}: expected ${JSON.stringify(expected)}, ` +
-        `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
-        `file(s): ${files}`,
-    ]
+      `found ${JSON.stringify(actual)} in ${String(group.length)} ` +
+      `file(s): ${files}`
+    )
   })
 }
 
@@ -54,7 +54,7 @@ export function formatProjectCheck(result: ProjectCheck): string {
     lines.push('undecided:', ...describeUndecided(result))
   }
   if (check.stale.length > 0) {
-    lines.push('stale:', ...check.stale.map(describeStale))
+    lines.push('stale:', ...check.stale.map((stale) => describeStale(stale)))
   }
   if (check.unowned.length > 0) {
     lines.push('unowned:', ...describeUnowned(result))
