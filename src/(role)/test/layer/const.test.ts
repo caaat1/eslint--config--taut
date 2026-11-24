@@ -20,6 +20,7 @@ import { pluginTypescriptEslintLayer } from '../../../(plugin)/typescriptEslint/
 import { pluginUnicornLayer } from '../../../(plugin)/unicorn/layer/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 
 import { roleTestLayer } from './const.ts'
@@ -324,14 +325,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: [
-        'a.js',
-        'a.test.js',
-        'a.ts',
-        'a.test.ts',
-        'const.ts',
-        'eslint.config.js',
-      ],
+      files: [...decisionCheckSample, 'a.test.js', 'a.test.ts'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

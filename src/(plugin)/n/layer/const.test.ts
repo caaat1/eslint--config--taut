@@ -10,6 +10,7 @@ import plugin from 'eslint-plugin-n'
 import { buildEnvironmentNodeLayer } from '../../../(environment)/node/layer/build/function.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginImportXLayer } from '../../importX/layer/const.ts'
@@ -98,7 +99,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts', 'a.cjs', 'const.ts', 'eslint.config.js'],
+      files: [...decisionCheckSample, 'a.cjs'],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

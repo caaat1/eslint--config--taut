@@ -8,6 +8,7 @@ import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-import-x'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
@@ -65,7 +66,7 @@ await Promise.all(
           },
           cwd: process.cwd(),
           decision: [],
-          files: ['a.js', 'a.ts', 'const.ts', 'eslint.config.js'],
+          files: [...decisionCheckSample],
           layer,
         }),
         { stale: [], undecided: [], unowned: [] }

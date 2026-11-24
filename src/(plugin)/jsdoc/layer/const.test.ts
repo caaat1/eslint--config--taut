@@ -8,6 +8,7 @@ import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-jsdoc'
 
 import { coreLayer } from '../../../core/layer/const.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { isObject } from '../../../object/is/function.ts'
 import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
 import type { RuleEntry } from '../../../rule/entry/type.ts'
@@ -225,7 +226,7 @@ await test('the layers pass the check, no record stale or unowned', async () => 
       actual: { overrideConfig: config, overrideConfigFile: true },
       cwd: process.cwd(),
       decision: [],
-      files: ['a.js', 'a.ts', 'const.ts', 'eslint.config.js'],
+      files: [...decisionCheckSample],
       layer,
     }),
     { stale: [], undecided: [], unowned: [] }

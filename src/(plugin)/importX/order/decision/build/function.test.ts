@@ -8,6 +8,7 @@ import importX from 'eslint-plugin-import-x'
 import { fileCode } from '../../../../../(file)/code/const.ts'
 import { coreLayer } from '../../../../../core/layer/const.ts'
 import { checkDecision } from '../../../../../decision/check/function.ts'
+import { decisionCheckSample } from '../../../../../decision/check/sample/const.ts'
 import { ensureEslintPlugin } from '../../../../../eslint/plugin/ensure/function.ts'
 import type { Layer } from '../../../../../layer/type.ts'
 import { buildProjectConfig } from '../../../../../project/config/build/function.ts'
@@ -119,7 +120,7 @@ await Promise.all(
           },
           cwd: process.cwd(),
           decision: [],
-          files: ['a.js', 'a.ts', 'const.ts', 'eslint.config.js'],
+          files: [...decisionCheckSample],
           layer,
         }),
         { stale: [], undecided: [], unowned: [] }

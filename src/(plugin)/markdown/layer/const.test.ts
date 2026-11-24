@@ -11,6 +11,7 @@ import { format } from 'prettier'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { checkDecision } from '../../../decision/check/function.ts'
+import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { pluginPrettierLayer } from '../../prettier/layer/const.ts'
@@ -30,14 +31,7 @@ const layer = [
   pluginMarkdownLayer,
 ]
 const config = buildProjectConfig({ decision: [], layer })
-const file = [
-  'a.js',
-  'a.ts',
-  'a.md',
-  'README.md',
-  'const.ts',
-  'eslint.config.js',
-]
+const file = [...decisionCheckSample, 'a.md', 'README.md']
 const languageMarkdown = new Set(['markdown/commonmark', 'markdown/gfm'])
 
 const formattedSample: Readonly<Record<string, string>> = {
