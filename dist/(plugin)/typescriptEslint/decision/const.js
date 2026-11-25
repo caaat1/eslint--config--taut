@@ -77,7 +77,11 @@ const byKind = {
             // eslint-disable-next-line unicorn/no-null -- null skips format checks
             format: null,
             modifiers: ['requiresQuotes'],
-            selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+            selector: [
+                'objectLiteralMethod',
+                'objectLiteralProperty',
+                'typeProperty',
+            ],
         }, {
             format: ['PascalCase'],
             prefix: [...booleanNamePrefix],

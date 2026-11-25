@@ -160,6 +160,12 @@ const sources = {
     'export async function settle(): Promise<void> {\n' +
     '  void Promise.resolve()\n' +
     '}\n',
+  'quoted.ts':
+    'export type Init = {\n' +
+    "  readonly 'disabled.background'?: string\n" +
+    "  readonly 'Plain'?: string\n" +
+    '}\n' +
+    "export const init: Init = { 'disabled.background': 'grey' }\n",
   'readonlyCallback.ts':
     'export function starts(text: string): number[] {\n' +
     '  return [...text.matchAll(/a/gv)].map((match) => match.index)\n}\n',
@@ -255,4 +261,13 @@ await test('a declared boolean field needs a prefix, in types and classes', asyn
   )
   assert.equal(unprefixed.length, 2)
   assert.ok(!(found.get('booleanPrefixed.ts') ?? []).includes(naming))
+})
+
+await test('a name that needs quotes is outside naming, in types too', async () => {
+  const found = await lintTyped()
+  const naming = `${prefix}naming-convention`
+  const reported = (found.get('quoted.ts') ?? []).filter(
+    (rule) => rule === naming
+  )
+  assert.equal(reported.length, 1, 'only the needlessly quoted name')
 })

@@ -103,7 +103,11 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         // eslint-disable-next-line unicorn/no-null -- null skips format checks
         format: null,
         modifiers: ['requiresQuotes'],
-        selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+        selector: [
+          'objectLiteralMethod',
+          'objectLiteralProperty',
+          'typeProperty',
+        ],
       },
       {
         format: ['PascalCase'],
