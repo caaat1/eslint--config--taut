@@ -269,3 +269,34 @@ await test('typed linting runs with every option valid', async () => {
     []
   )
 })
+
+await test('NaN and Infinity are written as the globals, by one rule', async () => {
+  const eslint = new ESLint({
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  const owned = new Set([
+    `${prefix}prefer-global-number-constants`,
+    `${prefix}prefer-number-properties`,
+  ])
+  async function lintNumber(code: string): Promise<(string | null)[]> {
+    const [result] = await eslint.lintText(code, { filePath: 'a.js' })
+    return (result?.messages ?? [])
+      .map(({ ruleId }) => ruleId)
+      .filter((ruleId) => typeof ruleId === 'string' && owned.has(ruleId))
+  }
+  assert.deepEqual(
+    {
+      global: await lintNumber('export const top = Infinity\n'),
+      isNaN: await lintNumber('export const bad = isNaN(1)\n'),
+      property: await lintNumber(
+        'export const top = Number.POSITIVE_INFINITY\n'
+      ),
+    },
+    {
+      global: [],
+      isNaN: [`${prefix}prefer-number-properties`],
+      property: [`${prefix}prefer-global-number-constants`],
+    }
+  )
+})

@@ -212,6 +212,22 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
   relaxation: [
     {
       decided: '2026-11-24',
+      entry: extendRuleEntry(readBaselineEntry('prefer-number-properties'), {
+        checkInfinity: false,
+        checkNaN: false,
+      }),
+      kind: 'relaxation',
+      lesson:
+        'two rules asking for opposite spellings leave no passing form; ' +
+        'each spelling has one owner',
+      reason:
+        'prefer-global-number-constants owns NaN and Infinity, written as ' +
+        'the globals; this rule keeps the functions, such as Number.isNaN ' +
+        'and Number.parseInt',
+      rule: `${prefix}prefer-number-properties`,
+    },
+    {
+      decided: '2026-11-24',
       entry: 'off',
       files: [...fileCodeIndex],
       kind: 'relaxation',

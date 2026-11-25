@@ -93,3 +93,21 @@ await test('an option’s number and the -1 to 1 idioms are no magic', async () 
     1
   )
 })
+
+await test('a getter alone passes; a setter alone is reported', async () => {
+  const getter = await lint(
+    'export class Box {\n  get size() {\n    return this.width\n  }\n\n' +
+      '  width = 1\n}\n'
+  )
+  const setter = await lint(
+    'export class Box {\n  set size(value) {\n    this.width = value\n  }\n\n' +
+      '  width = 1\n}\n'
+  )
+  assert.deepEqual(
+    {
+      getter: getter.includes('accessor-pairs'),
+      setter: setter.includes('accessor-pairs'),
+    },
+    { getter: false, setter: true }
+  )
+})

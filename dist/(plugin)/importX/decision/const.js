@@ -1,4 +1,5 @@
 import { fileCodeConfigEslint } from "../../../(file)/(code)/(config)/eslint/const.js";
+import { fileCodeJsCommonJs } from "../../../(file)/(code)/(js)/commonJs/const.js";
 import { fileCodeIndex } from "../../../(file)/(code)/index/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
@@ -93,6 +94,18 @@ const byKind = {
         policy('prefer-namespace-import', { patterns: [] }),
     ],
     relaxation: [
+        {
+            decided: '2026-11-24',
+            entry: ['error', { commonjs: false }],
+            files: fileCode.filter((glob) => !fileCodeJsCommonJs.includes(glob)),
+            kind: 'relaxation',
+            lesson: 'a check that crashes on code it should pass over reports itself, ' +
+                'not the code; keep it where it has something to check',
+            reason: 'import-x 4.18.1 resolves the first argument of every destructured ' +
+                'call before it sees whether the call is require, and a non-literal ' +
+                'argument crashes the resolver; only a CommonJS file can call require',
+            rule: `${prefix}named`,
+        },
         {
             decided: '2026-11-24',
             entry: 'off',

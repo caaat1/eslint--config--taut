@@ -4,6 +4,7 @@ import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCodeConfigEslint } from '../../../(file)/(code)/(config)/eslint/const.ts'
+import { fileCodeJsCommonJs } from '../../../(file)/(code)/(js)/commonJs/const.ts'
 import { fileCodeIndex } from '../../../(file)/(code)/index/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
@@ -114,6 +115,20 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     policy('prefer-namespace-import', { patterns: [] }),
   ],
   relaxation: [
+    {
+      decided: '2026-11-24',
+      entry: ['error', { commonjs: false }],
+      files: fileCode.filter((glob) => !fileCodeJsCommonJs.includes(glob)),
+      kind: 'relaxation',
+      lesson:
+        'a check that crashes on code it should pass over reports itself, ' +
+        'not the code; keep it where it has something to check',
+      reason:
+        'import-x 4.18.1 resolves the first argument of every destructured ' +
+        'call before it sees whether the call is require, and a non-literal ' +
+        'argument crashes the resolver; only a CommonJS file can call require',
+      rule: `${prefix}named`,
+    },
     {
       decided: '2026-11-24',
       entry: 'off',

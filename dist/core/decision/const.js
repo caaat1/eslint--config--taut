@@ -111,6 +111,18 @@ const byKind = {
     ],
     relaxation: [
         {
+            decided: '2026-11-24',
+            entry: extendRuleEntry(readBaselineEntry('accessor-pairs'), {
+                getWithoutSet: false,
+            }),
+            kind: 'relaxation',
+            lesson: 'a pair rule guards the half that misleads: a value written that ' +
+                'nobody can read back',
+            reason: 'a getter alone is how a read-only property is written; a setter ' +
+                'without a getter is still reported',
+            rule: 'accessor-pairs',
+        },
+        {
             decided: '2026-11-23',
             entry: extendRuleEntry(readBaselineEntry('no-magic-numbers'), {
                 detectObjects: false,

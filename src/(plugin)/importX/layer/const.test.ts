@@ -278,3 +278,38 @@ await test('typed linting runs with every option valid', async () => {
     []
   )
 })
+
+await test('a destructured call lints in ESM; the CommonJS crash still stands', async () => {
+  const eslint = new ESLint({
+    overrideConfig: buildProjectConfig({
+      decision: [],
+      layer: layersWith(pluginImportXLayer),
+    }),
+    overrideConfigFile: true,
+  })
+  const body =
+    'function make(value) {\n  return { value }\n}\n\nconst input = 1\n'
+  async function isCrashed(code: string, file: string): Promise<boolean> {
+    const [result] = await eslint.lintText(code, {
+      filePath: path.join(process.cwd(), 'src', file),
+    })
+    return (result?.messages ?? []).some(
+      ({ message, ruleId }) =>
+        ruleId === `${prefix}named` && message.startsWith('Resolve error')
+    )
+  }
+  assert.deepEqual(
+    {
+      commonJs: await isCrashed(
+        `${body}const { value } = make(input)\n\nmodule.exports = value\n`,
+        'probe.cjs'
+      ),
+      esm: await isCrashed(
+        `${body}export const { value } = make(input)\n`,
+        'probe.js'
+      ),
+    },
+    { commonJs: true, esm: false },
+    'when commonJs no longer crashes, import-x fixed named: drop its relaxation'
+  )
+})
