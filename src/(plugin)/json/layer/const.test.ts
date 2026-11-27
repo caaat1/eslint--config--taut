@@ -214,3 +214,26 @@ await test('only VS Code’s own files keep dotted keys; a nested file needs non
     { dottedDeeper: true, nestedDeeper: false, vscodeOwn: false }
   )
 })
+
+await test('a $schema key passes in any JSON file; other keys keep camelCase', async () => {
+  const eslint = new ESLint({
+    cwd: process.cwd(),
+    overrideConfig: config,
+    overrideConfigFile: true,
+  })
+  async function isCasingReported(code: string): Promise<boolean> {
+    const [result] = await eslint.lintText(code, {
+      filePath: path.join(process.cwd(), 'stats', 'config.json'),
+    })
+    return (result?.messages ?? []).some(
+      ({ ruleId }) => ruleId === `${pluginUnicornNamespace}/key-name-casing`
+    )
+  }
+  assert.deepEqual(
+    {
+      dollarOther: await isCasingReported('{\n  "$id": "a"\n}\n'),
+      schema: await isCasingReported('{\n  "$schema": "a.json"\n}\n'),
+    },
+    { dollarOther: true, schema: false }
+  )
+})
