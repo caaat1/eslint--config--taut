@@ -25,5 +25,5 @@
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["eslint.config.ts", "src"]
+  "include": ["(tool)", "eslint.config.ts", "src"]
 }

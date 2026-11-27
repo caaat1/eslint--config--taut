@@ -1,0 +1,42 @@
+{
+  "arrowParens": "always",
+  "bracketSameLine": false,
+  "bracketSpacing": true,
+  "embeddedLanguageFormatting": "auto",
+  "endOfLine": "lf",
+  "experimentalOperatorPosition": "end",
+  "experimentalTernaries": false,
+  "jsxSingleQuote": false,
+  "objectWrap": "preserve",
+  "printWidth": 80,
+  "quoteProps": "as-needed",
+  "semi": false,
+  "singleAttributePerLine": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "useTabs": false,
+  "overrides": [
+    {
+      "files": [
+        "**/*.json",
+        "**/*.jsonc",
+        "**/tsconfig*.json",
+        "**/jsconfig*.json",
+        "**/.vscode/*.json",
+        "**/*.json5"
+      ],
+      "options": {
+        "trailingComma": "none"
+      }
+    },
+    {
+      "files": [
+        "**/*.md"
+      ],
+      "options": {
+        "proseWrap": "preserve"
+      }
+    }
+  ]
+}

@@ -69,17 +69,19 @@ it.
 taut runs Prettier inside ESLint with its own options and never reads a
 project's Prettier config. Prettier run on its own (its CLI, an editor
 extension) finds no config and falls back to its defaults, which
-disagree. Give it taut's options in `prettier.config.ts`:
+disagree. Give it taut's options with one key in `package.json`:
 
-```ts
-import { pluginPrettierConfig } from '@fibber/eslint-config-taut/prettier'
-
-export default pluginPrettierConfig
+```json
+{
+  "prettier": "@fibber/eslint-config-taut/prettier.json"
+}
 ```
 
-The `./prettier` entry loads only the options, none of ESLint's
-plugins. A test holds it equal to what ESLint applies to each kind of
-file.
+The build writes `prettier.json` from `pluginPrettierConfig`, the
+options with their JSON and Markdown overrides. Tests hold the shipped
+file equal to it, and what Prettier resolves from it equal to what
+ESLint applies to each kind of file. Being data, it needs no config
+code in the project, and so no lint exception.
 
 ## Decisions
 
