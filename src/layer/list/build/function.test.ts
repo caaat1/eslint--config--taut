@@ -14,7 +14,7 @@ const engines = '>=22.0.0'
 
 await test('the list starts at core and ends with the test role', () => {
   const list = buildLayerList({ engines })
-  assert.equal(list.length, 18)
+  assert.equal(list.length, 19)
   assert.equal(list.at(0), coreLayer)
   assert.equal(list.at(-1), roleTestLayer)
 })

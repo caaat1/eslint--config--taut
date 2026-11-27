@@ -11,5 +11,6 @@ export { pluginPromiseLayer } from "./promise/layer/const.js";
 export { pluginRegexpLayer } from "./regexp/layer/const.js";
 export { pluginSecurityLayer } from "./security/layer/const.js";
 export { pluginStylisticLayer } from "./stylistic/layer/const.js";
+export { pluginTautLayer } from "./taut/layer/const.js";
 export { pluginTypescriptEslintLayer } from "./typescriptEslint/layer/const.js";
 export { pluginUnicornLayer } from "./unicorn/layer/const.js";

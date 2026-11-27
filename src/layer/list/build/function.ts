@@ -13,6 +13,7 @@ import {
   pluginRegexpLayer,
   pluginSecurityLayer,
   pluginStylisticLayer,
+  pluginTautLayer,
   pluginTypescriptEslintLayer,
   pluginUnicornLayer,
 } from '../../../(plugin)/index.ts'
@@ -44,6 +45,7 @@ export function buildLayerList({
     pluginStylisticLayer,
     pluginJsonLayer,
     pluginMarkdownLayer,
+    pluginTautLayer,
     roleTestLayer,
   ]
 }

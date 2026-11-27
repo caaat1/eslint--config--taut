@@ -34,6 +34,29 @@ const eslintTypeMutable = [
   'Severity',
   'SourceCode',
 ]
+const typescriptTypeMutable = [
+  'BaseType',
+  'IntersectionType',
+  'Node',
+  'ObjectType',
+  'Type',
+  'TypeChecker',
+  'TypeVariable',
+]
+const typescriptEstreeTypeMutable = [
+  'ClassDeclarationWithName',
+  'ClassDeclarationWithOptionalName',
+  'ClassElement',
+  'ClassExpression',
+  'MethodDefinitionComputedName',
+  'MethodDefinitionNonComputedName',
+  'PropertyDefinitionComputedName',
+  'PropertyDefinitionNonComputedName',
+  'TSAbstractMethodDefinitionComputedName',
+  'TSAbstractMethodDefinitionNonComputedName',
+  'TSAbstractPropertyDefinitionComputedName',
+  'TSAbstractPropertyDefinitionNonComputedName',
+]
 
 const taut: Project = buildProject({
   decision: [
@@ -42,6 +65,16 @@ const taut: Project = buildProject({
       entry: extendRuleEntry(readonlyRecord.entry, {
         allow: [
           { from: 'package', name: eslintTypeMutable, package: 'eslint' },
+          {
+            from: 'package',
+            name: typescriptTypeMutable,
+            package: 'typescript',
+          },
+          {
+            from: 'package',
+            name: typescriptEstreeTypeMutable,
+            package: '@typescript-eslint/types',
+          },
         ],
       }),
       files: [...pluginTypescriptEslintFile],
@@ -49,7 +82,9 @@ const taut: Project = buildProject({
       lesson: 'readonly can reach only as deep as the types the code owns',
       reason:
         'ESLint’s own types are mutable, and taut passes them where ESLint ' +
-        'expects them mutable, so they cannot be wrapped',
+        'expects them mutable, so they cannot be wrapped; so are ' +
+        'TypeScript’s compiler types and typescript-eslint’s syntax tree, ' +
+        'which taut’s own rules read (added 2026-11-27)',
       rule: ruleReadonly,
     },
     {

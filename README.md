@@ -18,6 +18,12 @@ taken on it:
 - formatting: Prettier inside ESLint, with ESLint Stylistic for what
   Prettier leaves
 - JSON, JSONC, JSON5 and Markdown
+- taut's own rules, under `taut/`, for what TypeScript leaves open in
+  class hierarchies: `no-visibility-widening` (a member keeps the
+  narrowest visibility an ancestor declares), `no-readonly-widening` (a
+  property keeps an ancestor's `readonly`) and `no-override-for-abstract`
+  (`override` only replaces a concrete member, never implements an
+  abstract one)
 - a role for test files
 
 A later layer may decide again what an earlier one set, so the order
