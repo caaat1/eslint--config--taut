@@ -88,16 +88,21 @@ code in the project, and so no lint exception.
 A project's `decision` list holds its records. Each names a rule, may
 scope itself to `files`, and is one of six kinds:
 
-| Kind         | What it does                                      | Carries                   |
-| ------------ | ------------------------------------------------- | ------------------------- |
-| `relaxation` | sets a rule below its strictest                   | the entry, reason, lesson |
-| `tightening` | sets a rule above the baseline                    | the entry, reason, lesson |
-| `convention` | picks one of a rule's equally strict styles       | the options               |
-| `measure`    | sets a size limit                                 | the options, reason       |
-| `policy`     | fills a rule's project-specific list              | the options, reason       |
-| `handover`   | turns a rule off because another one owns its job | the owner, reason         |
+| Kind         | What it does                                      | Carries                      |
+| ------------ | ------------------------------------------------- | ---------------------------- |
+| `relaxation` | sets a rule below its strictest                   | the entry, reason, lesson    |
+| `tightening` | sets a rule above the baseline                    | the entry, reason, lesson    |
+| `convention` | picks one of a rule's equally strict styles       | the options, reason when due |
+| `measure`    | sets a size limit                                 | the options, reason          |
+| `policy`     | fills a rule's project-specific list              | the options, reason          |
+| `handover`   | turns a rule off because another one owns its job | the owner, reason            |
 
-Every record but a convention is dated with `decided`.
+Every record but a convention is dated with `decided`. A convention
+carries a `reason`, dated with `decided`, when its style departs from
+the rule's documented default or costs something lasting; a pick
+between styles that cost nothing carries only its options. No test can
+tell a departure: many plugins publish no defaults, or publish them
+incompletely, so the reason is the author's to give.
 
 ```ts
 {

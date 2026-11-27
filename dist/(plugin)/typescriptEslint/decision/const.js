@@ -48,7 +48,18 @@ const byKind = {
         convention('class-literal-property-style', 'fields'),
         convention('consistent-generic-constructors', 'constructor'),
         convention('consistent-indexed-object-style', 'record'),
-        convention('consistent-type-definitions', 'type'),
+        {
+            decided: '2026-11-27',
+            kind: 'convention',
+            options: ['type'],
+            reason: 'only a type alias states every shape: unions, tuples, primitives, ' +
+                'mapped and conditional types; with `interface` object shapes ' +
+                'become interfaces and the rest stays types, two styles. ' +
+                'It gives up polymorphic `this`, which a generic self parameter ' +
+                'stands in for, and declaration merging, which a disable on the ' +
+                'line allows where a global type must grow',
+            rule: `${prefix}consistent-type-definitions`,
+        },
         convention('consistent-type-exports', {
             fixMixedExportsWithInlineTypeSpecifier: true,
         }),
