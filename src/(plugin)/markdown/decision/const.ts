@@ -8,6 +8,7 @@ import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
 import { pluginMarkdownBaseline } from '../baseline/const.ts'
 import { pluginMarkdownNamespace } from '../namespace/const.ts'
+import { pluginMarkdownPrettierOverride } from '../prettier/override/const.ts'
 
 const decided = '2026-11-23'
 const prefix = `${pluginMarkdownNamespace}/`
@@ -56,7 +57,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     convention(`${prefix}no-multiple-h1`),
     convention(
       'prettier/prettier',
-      { ...pluginPrettierOption, proseWrap: 'preserve' },
+      { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options },
       { usePrettierrc: false }
     ),
   ],

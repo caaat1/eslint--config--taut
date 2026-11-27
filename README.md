@@ -64,6 +64,23 @@ eslint --flag unstable_native_nodejs_ts_config .
 Export the project as `taut`, beside the config: the check below reads
 it.
 
+### Prettier outside ESLint
+
+taut runs Prettier inside ESLint with its own options and never reads a
+project's Prettier config. Prettier run on its own (its CLI, an editor
+extension) finds no config and falls back to its defaults, which
+disagree. Give it taut's options in `prettier.config.ts`:
+
+```ts
+import { pluginPrettierConfig } from '@fibber/eslint-config-taut/prettier'
+
+export default pluginPrettierConfig
+```
+
+The `./prettier` entry loads only the options, none of ESLint's
+plugins. A test holds it equal to what ESLint applies to each kind of
+file.
+
 ## Decisions
 
 A project's `decision` list holds its records. Each names a rule, may

@@ -43,6 +43,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./prettier": {
+      "types": "./dist/(plugin)/prettier/config/const.d.ts",
+      "default": "./dist/(plugin)/prettier/config/const.js"
     }
   },
   "files": [

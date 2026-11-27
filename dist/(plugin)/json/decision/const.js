@@ -4,6 +4,7 @@ import { fileJson } from "../../../(file)/json/const.js";
 import { fileJson5 } from "../../../(file)/json5/const.js";
 import { fileJsonc } from "../../../(file)/jsonc/const.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
+import { pluginJsonPrettierOverride } from "../prettier/override/const.js";
 import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
 const decided = '2026-11-22';
 const fileJsonAll = [...fileJson, ...fileJsonc, ...fileJson5];
@@ -29,7 +30,7 @@ export const pluginJsonDecision = [
         files: fileJsonAll,
         kind: 'convention',
         options: [
-            { ...pluginPrettierOption, trailingComma: 'none' },
+            { ...pluginPrettierOption, ...pluginJsonPrettierOverride.options },
             { usePrettierrc: false },
         ],
         rule: 'prettier/prettier',

@@ -3,6 +3,7 @@ import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
 import { pluginMarkdownBaseline } from "../baseline/const.js";
 import { pluginMarkdownNamespace } from "../namespace/const.js";
+import { pluginMarkdownPrettierOverride } from "../prettier/override/const.js";
 const decided = '2026-11-23';
 const prefix = `${pluginMarkdownNamespace}/`;
 const nameFixed = [
@@ -40,7 +41,7 @@ const byKind = {
         convention(`${prefix}fenced-code-meta`, 'never'),
         convention(`${prefix}heading-increment`),
         convention(`${prefix}no-multiple-h1`),
-        convention('prettier/prettier', { ...pluginPrettierOption, proseWrap: 'preserve' }, { usePrettierrc: false }),
+        convention('prettier/prettier', { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options }, { usePrettierrc: false }),
     ],
     policy: [
         policy(`${prefix}fenced-code-language`, { required: [] }),

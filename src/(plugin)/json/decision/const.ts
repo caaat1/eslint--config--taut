@@ -6,6 +6,7 @@ import { fileJson5 } from '../../../(file)/json5/const.ts'
 import { fileJsonc } from '../../../(file)/jsonc/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { pluginPrettierOption } from '../../prettier/option/const.ts'
+import { pluginJsonPrettierOverride } from '../prettier/override/const.ts'
 import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
 
 const decided = '2026-11-22'
@@ -35,7 +36,7 @@ export const pluginJsonDecision: readonly Decision[] = [
     files: fileJsonAll,
     kind: 'convention',
     options: [
-      { ...pluginPrettierOption, trailingComma: 'none' },
+      { ...pluginPrettierOption, ...pluginJsonPrettierOverride.options },
       { usePrettierrc: false },
     ],
     rule: 'prettier/prettier',

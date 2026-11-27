@@ -31,6 +31,7 @@ export { pluginNLayer } from "./(plugin)/n/layer/const.js";
 export { pluginNNamespace } from "./(plugin)/n/namespace/const.js";
 export { pluginPerfectionistLayer } from "./(plugin)/perfectionist/layer/const.js";
 export { pluginPerfectionistNamespace } from "./(plugin)/perfectionist/namespace/const.js";
+export { pluginPrettierConfig } from "./(plugin)/prettier/config/const.js";
 export { pluginPrettierLayer } from "./(plugin)/prettier/layer/const.js";
 export { pluginPrettierNamespace } from "./(plugin)/prettier/namespace/const.js";
 export { pluginPromiseLayer } from "./(plugin)/promise/layer/const.js";
