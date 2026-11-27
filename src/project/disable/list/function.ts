@@ -3,6 +3,7 @@ import path from 'node:path'
 import { ESLint } from 'eslint'
 
 import { isObject } from '../../../object/is/function.ts'
+import { projectEslintFlag } from '../../eslint/flag/const.ts'
 import type { ProjectDisableParsed } from '../parsed/type.ts'
 import { projectDisableRule } from '../rule/const.ts'
 import type { ProjectDisable } from '../type.ts'
@@ -28,6 +29,7 @@ export async function listProjectDisable({
 }: ProjectDisableListSubject): Promise<ProjectDisable[]> {
   const eslint = new ESLint({
     cwd,
+    flags: [...projectEslintFlag],
     overrideConfig: [
       {
         plugins: {

@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { ESLint } from 'eslint';
 import { isObject } from "../../../object/is/function.js";
+import { projectEslintFlag } from "../../eslint/flag/const.js";
 import { projectDisableRule } from "../rule/const.js";
 const plugin = 'taut-report';
 const ruleId = `${plugin}/inline-disable`;
@@ -14,6 +15,7 @@ function isParsed(value) {
 export async function listProjectDisable({ cwd, files, }) {
     const eslint = new ESLint({
         cwd,
+        flags: [...projectEslintFlag],
         overrideConfig: [
             {
                 plugins: {

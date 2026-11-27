@@ -32,12 +32,15 @@ const head =
   '  }],\n' +
   '})\n'
 
-async function makeProject(config: string): Promise<string> {
+async function makeProject(
+  config: string,
+  configName = 'eslint.config.mjs'
+): Promise<string> {
   const root = await mkdtemp(path.join(tmpdir(), 'taut-project-'))
   await mkdir(path.join(root, 'src'))
   await mkdir(path.join(root, 'tool'))
   await Promise.all([
-    writeFile(path.join(root, 'eslint.config.mjs'), config),
+    writeFile(path.join(root, configName), config),
     writeFile(path.join(root, 'src/a.js'), 'export const a = 1\n'),
     writeFile(path.join(root, 'tool/b.js'), 'export const b = 1\n'),
   ])
@@ -93,6 +96,16 @@ await test('only the project’s own decisions can be stale', async () => {
     check.stale.map(({ files, rule }) => [rule, files]),
     [['@eslint-community/eslint-comments/disable-enable-pair', ['docs/**']]]
   )
+})
+
+await test('a TypeScript config loads with no flag set by the caller', async () => {
+  const root = await makeProject(
+    `${head}const config: unknown[] = [...taut.config]\nexport default config\n`,
+    'eslint.config.ts'
+  )
+  const { check, configFile } = await checkProject(root)
+  assert.deepEqual(check, { stale: [], undecided: [], unowned: [] })
+  assert.equal(path.basename(configFile), 'eslint.config.ts')
 })
 
 await test('a config without the named export is refused', async () => {

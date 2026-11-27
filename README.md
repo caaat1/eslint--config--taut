@@ -140,10 +140,13 @@ It also lists every inline `eslint-disable-next-line` with its reason,
 the one directive the layers allow.
 
 ```sh
-ESLINT_FLAGS=unstable_native_nodejs_ts_config npx taut-check
+npx taut-check
 ```
 
-`checkProject` is the same check as a function.
+The check loads an `eslint.config.ts` itself, passing ESLint the
+`unstable_native_nodejs_ts_config` flag, so it needs no environment
+variable and runs alike from any shell, npm scripts on Windows
+included. `checkProject` is the same check as a function.
 
 ## Exports
 
