@@ -1,5 +1,10 @@
 import type { Linter } from 'eslint'
 
+import {
+  decisionConventionReasonMixed,
+  decisionConventionReasonStrictest,
+  decisionConventionReasonStyle,
+} from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
@@ -58,21 +63,33 @@ function policy(rule: string, ...options: readonly unknown[]): DecisionPolicy {
 
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [
-    convention('consistent-type-specifier-style', 'prefer-inline'),
-    convention('extensions', 'always', {
-      checkTypeImports: true,
-      ignorePackages: true,
-    }),
+    {
+      ...convention('consistent-type-specifier-style', 'prefer-inline'),
+      ...decisionConventionReasonStyle,
+    },
+    {
+      ...convention('extensions', 'always', {
+        checkTypeImports: true,
+        ignorePackages: true,
+      }),
+      ...decisionConventionReasonStrictest,
+    },
     convention('first', 'disable-absolute-first'),
-    convention('newline-after-import', {
-      considerComments: true,
-      count: 1,
-      exactCount: true,
-    }),
-    convention('no-duplicates', {
-      considerQueryString: true,
-      'prefer-inline': true,
-    }),
+    {
+      ...convention('newline-after-import', {
+        considerComments: true,
+        count: 1,
+        exactCount: true,
+      }),
+      ...decisionConventionReasonStrictest,
+    },
+    {
+      ...convention('no-duplicates', {
+        considerQueryString: true,
+        'prefer-inline': true,
+      }),
+      ...decisionConventionReasonMixed,
+    },
   ],
   handover: [
     {

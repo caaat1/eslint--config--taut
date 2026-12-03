@@ -1,7 +1,5 @@
-import { fileJson } from "../../../../(file)/json/const.js";
-import { fileJson5 } from "../../../../(file)/json5/const.js";
-import { fileJsonc } from "../../../../(file)/jsonc/const.js";
+import { pluginJsonFile } from "../../file/const.js";
 export const pluginJsonPrettierOverride = {
-    files: [...fileJson, ...fileJsonc, ...fileJson5],
+    files: [...pluginJsonFile],
     options: { trailingComma: 'none' },
 };

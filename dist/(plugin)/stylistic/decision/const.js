@@ -1,3 +1,4 @@
+import { decisionConventionReasonStrictest } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginStylisticBaseline } from "../baseline/const.js";
@@ -37,18 +38,27 @@ function readBaselineEntry(rule) {
 }
 const byKind = {
     convention: [
-        convention('line-comment-position', {
-            applyDefaultIgnorePatterns: false,
-            position: 'above',
-        }),
-        convention('lines-between-class-members', 'always', {
-            exceptAfterOverload: false,
-            exceptAfterSingleLine: false,
-        }),
-        convention('spaced-comment', 'always', {
-            block: { balanced: true, exceptions: [], markers: [] },
-            line: { exceptions: [], markers: [] },
-        }),
+        {
+            ...convention('line-comment-position', {
+                applyDefaultIgnorePatterns: false,
+                position: 'above',
+            }),
+            ...decisionConventionReasonStrictest,
+        },
+        {
+            ...convention('lines-between-class-members', 'always', {
+                exceptAfterOverload: false,
+                exceptAfterSingleLine: false,
+            }),
+            ...decisionConventionReasonStrictest,
+        },
+        {
+            ...convention('spaced-comment', 'always', {
+                block: { balanced: true, exceptions: [], markers: [] },
+                line: { exceptions: [], markers: [] },
+            }),
+            ...decisionConventionReasonStrictest,
+        },
     ],
     handover: pluginStylisticPrettierRule.map((rule) => handover(rule)),
     policy: [policy('padding-line-between-statements')],

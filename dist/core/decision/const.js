@@ -1,3 +1,4 @@
+import { decisionConventionReasonMixed, decisionConventionReasonStrictest, decisionConventionReasonStyle, } from "../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../(file)/code/const.js";
 import { extendRuleEntry } from "../../rule/entry/extend/function.js";
 import { coreBaseline } from "../baseline/const.js";
@@ -39,25 +40,40 @@ const byKind = {
         }),
         convention('consistent-this', 'that'),
         convention('dot-notation', { allowKeywords: true }),
-        convention('func-style', 'declaration', {
-            allowArrowFunctions: false,
-            allowTypeAnnotation: true,
-        }),
-        convention('grouped-accessor-pairs', 'getBeforeSet', {
-            enforceForTSTypes: true,
-        }),
+        {
+            ...convention('func-style', 'declaration', {
+                allowArrowFunctions: false,
+                allowTypeAnnotation: true,
+            }),
+            decided: '2026-11-16',
+            reason: `${decisionConventionReasonStyle.reason}; arrows stay only for a ` +
+                'variable typed as a whole function, which a declaration cannot ' +
+                'express',
+        },
+        {
+            ...convention('grouped-accessor-pairs', 'getBeforeSet', {
+                enforceForTSTypes: true,
+            }),
+            ...decisionConventionReasonMixed,
+        },
         convention('init-declarations', 'always'),
-        convention('logical-assignment-operators', 'always', {
-            enforceForIfStatements: true,
-        }),
+        {
+            ...convention('logical-assignment-operators', 'always', {
+                enforceForIfStatements: true,
+            }),
+            ...decisionConventionReasonStrictest,
+        },
         convention('object-shorthand', 'always', {
             avoidExplicitReturnArrows: false,
             avoidQuotes: false,
             ignoreConstructors: false,
         }),
-        convention('one-var', 'never'),
+        { ...convention('one-var', 'never'), ...decisionConventionReasonStyle },
         convention('operator-assignment', 'always'),
-        convention('require-unicode-regexp', { requireFlag: 'v' }),
+        {
+            ...convention('require-unicode-regexp', { requireFlag: 'v' }),
+            ...decisionConventionReasonStrictest,
+        },
         convention('sort-imports', {
             allowSeparatedGroups: false,
             ignoreCase: false,

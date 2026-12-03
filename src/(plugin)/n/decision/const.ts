@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { decisionConventionReasonStyle } from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
@@ -53,7 +54,10 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     ),
     convention('exports-style', 'module.exports', { allowBatchAssign: false }),
     convention('file-extension-in-import', 'always'),
-    convention('handle-callback-err', '^(?:error|.+Error)$'),
+    {
+      ...convention('handle-callback-err', '^(?:error|.+Error)$'),
+      ...decisionConventionReasonStyle,
+    },
   ],
   policy: [
     policy({

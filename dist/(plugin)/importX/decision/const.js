@@ -1,3 +1,4 @@
+import { decisionConventionReasonMixed, decisionConventionReasonStrictest, decisionConventionReasonStyle, } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCodeConfigEslint } from "../../../(file)/(code)/(config)/eslint/const.js";
 import { fileCodeJsCommonJs } from "../../../(file)/(code)/(js)/commonJs/const.js";
 import { fileCodeIndex } from "../../../(file)/(code)/index/const.js";
@@ -39,21 +40,33 @@ function policy(rule, ...options) {
 }
 const byKind = {
     convention: [
-        convention('consistent-type-specifier-style', 'prefer-inline'),
-        convention('extensions', 'always', {
-            checkTypeImports: true,
-            ignorePackages: true,
-        }),
+        {
+            ...convention('consistent-type-specifier-style', 'prefer-inline'),
+            ...decisionConventionReasonStyle,
+        },
+        {
+            ...convention('extensions', 'always', {
+                checkTypeImports: true,
+                ignorePackages: true,
+            }),
+            ...decisionConventionReasonStrictest,
+        },
         convention('first', 'disable-absolute-first'),
-        convention('newline-after-import', {
-            considerComments: true,
-            count: 1,
-            exactCount: true,
-        }),
-        convention('no-duplicates', {
-            considerQueryString: true,
-            'prefer-inline': true,
-        }),
+        {
+            ...convention('newline-after-import', {
+                considerComments: true,
+                count: 1,
+                exactCount: true,
+            }),
+            ...decisionConventionReasonStrictest,
+        },
+        {
+            ...convention('no-duplicates', {
+                considerQueryString: true,
+                'prefer-inline': true,
+            }),
+            ...decisionConventionReasonMixed,
+        },
     ],
     handover: [
         {

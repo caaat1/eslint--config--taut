@@ -3,15 +3,13 @@ import type { Linter } from 'eslint'
 import type { DecisionHandover } from '../../../(decision)/handover/type.ts'
 import { fileJsonPackage } from '../../../(file)/(json)/package/const.ts'
 import { fileJsoncTool } from '../../../(file)/(jsonc)/tool/const.ts'
-import { fileJson } from '../../../(file)/json/const.ts'
-import { fileJson5 } from '../../../(file)/json5/const.ts'
-import { fileJsonc } from '../../../(file)/jsonc/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
-import { pluginJsonBaseline } from '../baseline/const.ts'
-import { pluginPrettierOption } from '../../prettier/option/const.ts'
-import { pluginJsonPrettierOverride } from '../prettier/override/const.ts'
 import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
+import { pluginJsonBaseline } from '../baseline/const.ts'
+import { pluginJsonFile } from '../file/const.ts'
+
+import { pluginJsonDecisionConvention } from './convention/const.ts'
 
 const decided = '2026-11-22'
 const ruleCasing = 'unicorn/key-name-casing'
@@ -25,13 +23,12 @@ function readCasingEntry(): Linter.RuleEntry {
   }
   return entry
 }
-const fileJsonAll = [...fileJson, ...fileJsonc, ...fileJson5]
 
 function handover(rule: string): DecisionHandover {
   return {
     by: 'prettier/prettier',
     decided,
-    files: fileJsonAll,
+    files: [...pluginJsonFile],
     kind: 'handover',
     reason:
       'layout has one owner: Prettier formats JSON as it formats code, ' +
@@ -41,21 +38,7 @@ function handover(rule: string): DecisionHandover {
 }
 
 export const pluginJsonDecision: readonly Decision[] = [
-  {
-    files: fileJsonAll,
-    kind: 'convention',
-    options: [{ form: 'NFC' }],
-    rule: 'json/no-unnormalized-keys',
-  },
-  {
-    files: fileJsonAll,
-    kind: 'convention',
-    options: [
-      { ...pluginPrettierOption, ...pluginJsonPrettierOverride.options },
-      { usePrettierrc: false },
-    ],
-    rule: 'prettier/prettier',
-  },
+  ...pluginJsonDecisionConvention,
   handover('comma-spacing'),
   handover('indent'),
   {
@@ -63,7 +46,7 @@ export const pluginJsonDecision: readonly Decision[] = [
     entry: extendRuleEntry(readCasingEntry(), {
       ignore: [String.raw`^\$schema$`],
     }),
-    files: fileJsonAll,
+    files: [...pluginJsonFile],
     kind: 'relaxation',
     lesson:
       'a naming rule governs the names the house chooses, not the names ' +

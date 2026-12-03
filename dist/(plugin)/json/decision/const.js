@@ -1,13 +1,10 @@
 import { fileJsonPackage } from "../../../(file)/(json)/package/const.js";
 import { fileJsoncTool } from "../../../(file)/(jsonc)/tool/const.js";
-import { fileJson } from "../../../(file)/json/const.js";
-import { fileJson5 } from "../../../(file)/json5/const.js";
-import { fileJsonc } from "../../../(file)/jsonc/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
-import { pluginJsonBaseline } from "../baseline/const.js";
-import { pluginPrettierOption } from "../../prettier/option/const.js";
-import { pluginJsonPrettierOverride } from "../prettier/override/const.js";
 import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
+import { pluginJsonBaseline } from "../baseline/const.js";
+import { pluginJsonFile } from "../file/const.js";
+import { pluginJsonDecisionConvention } from "./convention/const.js";
 const decided = '2026-11-22';
 const ruleCasing = 'unicorn/key-name-casing';
 function readCasingEntry() {
@@ -19,12 +16,11 @@ function readCasingEntry() {
     }
     return entry;
 }
-const fileJsonAll = [...fileJson, ...fileJsonc, ...fileJson5];
 function handover(rule) {
     return {
         by: 'prettier/prettier',
         decided,
-        files: fileJsonAll,
+        files: [...pluginJsonFile],
         kind: 'handover',
         reason: 'layout has one owner: Prettier formats JSON as it formats code, ' +
             'and this rule either repeats what Prettier prints or contradicts it',
@@ -32,21 +28,7 @@ function handover(rule) {
     };
 }
 export const pluginJsonDecision = [
-    {
-        files: fileJsonAll,
-        kind: 'convention',
-        options: [{ form: 'NFC' }],
-        rule: 'json/no-unnormalized-keys',
-    },
-    {
-        files: fileJsonAll,
-        kind: 'convention',
-        options: [
-            { ...pluginPrettierOption, ...pluginJsonPrettierOverride.options },
-            { usePrettierrc: false },
-        ],
-        rule: 'prettier/prettier',
-    },
+    ...pluginJsonDecisionConvention,
     handover('comma-spacing'),
     handover('indent'),
     {
@@ -54,7 +36,7 @@ export const pluginJsonDecision = [
         entry: extendRuleEntry(readCasingEntry(), {
             ignore: [String.raw `^\$schema$`],
         }),
-        files: fileJsonAll,
+        files: [...pluginJsonFile],
         kind: 'relaxation',
         lesson: 'a naming rule governs the names the house chooses, not the names ' +
             'it has to quote',

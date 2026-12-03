@@ -1,3 +1,4 @@
+import { decisionConventionReasonStrictest } from '../../../(decision)/convention/(reason)/index.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
 import type { Decision } from '../../../decision/type.ts'
 import { pluginPromiseNamespace } from '../namespace/const.ts'
@@ -10,6 +11,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       kind: 'convention',
       options: [{ rejectPattern: '^reject$', resolvePattern: '^resolve$' }],
       rule: `${prefix}param-names`,
+      ...decisionConventionReasonStrictest,
     },
   ],
   relaxation: [

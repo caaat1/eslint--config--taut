@@ -1,3 +1,4 @@
+import { decisionConventionReasonStyle } from '../../../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../../../(decision)/convention/type.ts'
 import type { DecisionHandover } from '../../../../../(decision)/handover/type.ts'
 import { fileCode } from '../../../../../(file)/code/const.ts'
@@ -22,6 +23,7 @@ function orderBy(
     kind: 'convention',
     options: [{ alphabetize: { order: 'ignore' }, ...options }],
     rule: order,
+    ...decisionConventionReasonStyle,
   }
 }
 
@@ -45,17 +47,24 @@ export function buildPluginImportXOrderDecision(
     byName: [
       orderBy({ groups: bySource, 'newlines-between': 'always' }),
       {
+        decided: '2026-12-03',
         files: [...fileCode],
         kind: 'convention',
         options: [
           {
             allowSeparatedGroups: true,
-            ignoreCase: true,
+            ignoreCase: false,
             ignoreDeclarationSort: false,
             ignoreMemberSort: true,
             memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
           },
         ],
+        reason:
+          'byName sorts the imports inside each group import-x/order makes; ' +
+          'the groups stand apart by blank lines, so sorting starts again ' +
+          'after each, and the names inside braces belong to perfectionist, ' +
+          'which sorts them as it sorts every list; letter case counts, as ' +
+          'in every other order the house keeps',
         rule: 'sort-imports',
       },
     ],

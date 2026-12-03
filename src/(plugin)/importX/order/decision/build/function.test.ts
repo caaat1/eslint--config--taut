@@ -137,6 +137,15 @@ await Promise.all(
   })
 )
 
+await test('byName counts letter case, capitals first', async () => {
+  const capitalFirst =
+    "import { Beta } from './b.js'\nimport { alpha } from './a.js'\n"
+  const capitalLast =
+    "import { alpha } from './a.js'\nimport { Beta } from './b.js'\n"
+  assert.deepEqual(await lintOrder('byName', capitalFirst), [])
+  assert.notDeepEqual(await lintOrder('byName', capitalLast), [])
+})
+
 await test('byName leaves the names inside braces to perfectionist', async () => {
   assert.deepEqual(
     await lintOrder('byName', "import { zeta, alpha } from './x.js'\n"),

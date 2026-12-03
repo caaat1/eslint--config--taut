@@ -1,3 +1,4 @@
+import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCodeJs } from "../../../(file)/(code)/js/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { patternNever } from "../../../(pattern)/never/const.js";
@@ -42,7 +43,10 @@ const byKind = {
         convention('sort-enums', { sortByValue: 'ifNumericEnum' }),
         convention('sort-named-exports', { groups: [], ignoreAlias: false }),
         convention('sort-named-imports', { groups: [], ignoreAlias: false }),
-        convention('sort-union-types', { groups: ['unknown', 'nullish'] }),
+        {
+            ...convention('sort-union-types', { groups: ['unknown', 'nullish'] }),
+            ...decisionConventionReasonStyle,
+        },
     ],
     handover: [
         handover({

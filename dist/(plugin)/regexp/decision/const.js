@@ -1,3 +1,4 @@
+import { decisionConventionReasonStrictest, decisionConventionReasonStyle, } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { pluginRegexpNamespace } from "../namespace/const.js";
 const decided = '2026-11-18';
@@ -16,15 +17,27 @@ function measure(rule, ...options) {
 }
 const byKind = {
     convention: [
-        convention('hexadecimal-escape', 'never'),
-        convention('letter-case', {
-            caseInsensitive: 'lowercase',
-            controlEscape: 'uppercase',
-            hexadecimalEscape: 'uppercase',
-            unicodeEscape: 'uppercase',
-        }),
-        convention('match-any', { allows: ['dotAll'] }),
-        convention('prefer-d', { insideCharacterClass: 'd' }),
+        {
+            ...convention('hexadecimal-escape', 'never'),
+            ...decisionConventionReasonStyle,
+        },
+        {
+            ...convention('letter-case', {
+                caseInsensitive: 'lowercase',
+                controlEscape: 'uppercase',
+                hexadecimalEscape: 'uppercase',
+                unicodeEscape: 'uppercase',
+            }),
+            ...decisionConventionReasonStyle,
+        },
+        {
+            ...convention('match-any', { allows: ['dotAll'] }),
+            ...decisionConventionReasonStrictest,
+        },
+        {
+            ...convention('prefer-d', { insideCharacterClass: 'd' }),
+            ...decisionConventionReasonStrictest,
+        },
         convention('sort-character-class-elements', {
             order: [
                 String.raw `\s`,
@@ -37,11 +50,14 @@ const byKind = {
             ],
         }),
         convention('unicode-escape', 'unicodeCodePointEscape'),
-        convention('unicode-property', {
-            generalCategory: 'never',
-            key: 'long',
-            property: { binary: 'long', generalCategory: 'long', script: 'long' },
-        }),
+        {
+            ...convention('unicode-property', {
+                generalCategory: 'never',
+                key: 'long',
+                property: { binary: 'long', generalCategory: 'long', script: 'long' },
+            }),
+            ...decisionConventionReasonStyle,
+        },
     ],
     measure: [measure('prefer-character-class', { minAlternatives: 3 })],
     relaxation: [

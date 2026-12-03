@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { decisionConventionReasonStyle } from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionHandover } from '../../../(decision)/handover/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
@@ -67,7 +68,10 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
     convention('sort-enums', { sortByValue: 'ifNumericEnum' }),
     convention('sort-named-exports', { groups: [], ignoreAlias: false }),
     convention('sort-named-imports', { groups: [], ignoreAlias: false }),
-    convention('sort-union-types', { groups: ['unknown', 'nullish'] }),
+    {
+      ...convention('sort-union-types', { groups: ['unknown', 'nullish'] }),
+      ...decisionConventionReasonStyle,
+    },
   ],
   handover: [
     handover({

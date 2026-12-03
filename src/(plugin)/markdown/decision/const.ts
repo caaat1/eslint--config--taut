@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { decisionConventionReasonStyle } from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileMarkdown } from '../../../(file)/markdown/const.ts'
@@ -52,14 +53,20 @@ function readBaselineEntry(rule: string): Linter.RuleEntry {
 
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [
-    convention(`${prefix}fenced-code-meta`, 'never'),
+    {
+      ...convention(`${prefix}fenced-code-meta`, 'never'),
+      ...decisionConventionReasonStyle,
+    },
     convention(`${prefix}heading-increment`),
     convention(`${prefix}no-multiple-h1`),
-    convention(
-      'prettier/prettier',
-      { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options },
-      { usePrettierrc: false }
-    ),
+    {
+      ...convention(
+        'prettier/prettier',
+        { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options },
+        { usePrettierrc: false }
+      ),
+      ...decisionConventionReasonStyle,
+    },
   ],
   policy: [
     policy(`${prefix}fenced-code-language`, { required: [] }),

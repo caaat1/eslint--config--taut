@@ -4,11 +4,9 @@ import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginJsdocBaseline } from "../baseline/const.js";
 import { pluginJsdocNamespace } from "../namespace/const.js";
+import { pluginJsdocDecisionConvention } from "./convention/const.js";
 const decided = '2026-11-18';
 const prefix = `${pluginJsdocNamespace}/`;
-function convention(rule, ...options) {
-    return { kind: 'convention', options, rule: `${prefix}${rule}` };
-}
 function policy(rule, ...options) {
     return {
         decided,
@@ -31,58 +29,7 @@ const typeInCode = {
         'and drift, and no-types forbids it',
 };
 const byKind = {
-    convention: [
-        convention('check-line-alignment', 'never', {
-            preserveMainDescriptionPostDelimiter: false,
-        }),
-        convention('escape-inline-tags', {
-            allowedInlineTags: [],
-            enableFixer: false,
-            fixType: 'backslash',
-        }),
-        convention('multiline-blocks', {
-            noFinalLineText: true,
-            noMultilineBlocks: false,
-            noSingleLineBlocks: true,
-            noZeroLineText: true,
-            singleLineTags: [],
-        }),
-        convention('normalize-see-links', {
-            canonicalForm: 'pipe',
-            enableFixer: true,
-            wrapBareUrls: true,
-        }),
-        convention('prefer-import-tag', {
-            enableFixer: true,
-            exemptTypedefs: false,
-            outputType: 'named-import',
-        }),
-        convention('require-asterisk-prefix', 'always'),
-        convention('require-description', {
-            checkConstructors: true,
-            checkGetters: true,
-            checkSetters: true,
-            contexts: ['any'],
-            descriptionStyle: 'body',
-            exemptedBy: [],
-        }),
-        convention('sort-tags', {
-            alphabetizeExtras: true,
-            linesBetween: 0,
-            reportIntraTagGroupSpacing: true,
-            reportTagGroupSpacing: true,
-        }),
-        convention('tag-lines', 'never', { endLines: 0, startLines: 1 }),
-        convention('text-escaping', { escapeHTML: true, escapeMarkdown: false }),
-        convention('ts-method-signature-style', 'property', { enableFixer: true }),
-        convention('type-formatting', {
-            arrayBrackets: 'square',
-            methodQuotes: 'single',
-            objectFieldSeparator: 'comma',
-            objectTypeBracketSpacing: ' ',
-            stringQuotes: 'single',
-        }),
-    ],
+    convention: pluginJsdocDecisionConvention,
     policy: [
         policy('match-name', { match: [] }),
         policy('no-missing-syntax', { contexts: [] }),

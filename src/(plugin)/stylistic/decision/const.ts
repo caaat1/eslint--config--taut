@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 
+import { decisionConventionReasonStrictest } from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionHandover } from '../../../(decision)/handover/type.ts'
 import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
@@ -53,18 +54,27 @@ function readBaselineEntry(rule: string): Linter.RuleEntry {
 
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [
-    convention('line-comment-position', {
-      applyDefaultIgnorePatterns: false,
-      position: 'above',
-    }),
-    convention('lines-between-class-members', 'always', {
-      exceptAfterOverload: false,
-      exceptAfterSingleLine: false,
-    }),
-    convention('spaced-comment', 'always', {
-      block: { balanced: true, exceptions: [], markers: [] },
-      line: { exceptions: [], markers: [] },
-    }),
+    {
+      ...convention('line-comment-position', {
+        applyDefaultIgnorePatterns: false,
+        position: 'above',
+      }),
+      ...decisionConventionReasonStrictest,
+    },
+    {
+      ...convention('lines-between-class-members', 'always', {
+        exceptAfterOverload: false,
+        exceptAfterSingleLine: false,
+      }),
+      ...decisionConventionReasonStrictest,
+    },
+    {
+      ...convention('spaced-comment', 'always', {
+        block: { balanced: true, exceptions: [], markers: [] },
+        line: { exceptions: [], markers: [] },
+      }),
+      ...decisionConventionReasonStrictest,
+    },
   ],
   handover: pluginStylisticPrettierRule.map((rule) => handover(rule)),
   policy: [policy('padding-line-between-statements')],

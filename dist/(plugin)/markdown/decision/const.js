@@ -1,3 +1,4 @@
+import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileMarkdown } from "../../../(file)/markdown/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
@@ -38,10 +39,16 @@ function readBaselineEntry(rule) {
 }
 const byKind = {
     convention: [
-        convention(`${prefix}fenced-code-meta`, 'never'),
+        {
+            ...convention(`${prefix}fenced-code-meta`, 'never'),
+            ...decisionConventionReasonStyle,
+        },
         convention(`${prefix}heading-increment`),
         convention(`${prefix}no-multiple-h1`),
-        convention('prettier/prettier', { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options }, { usePrettierrc: false }),
+        {
+            ...convention('prettier/prettier', { ...pluginPrettierOption, ...pluginMarkdownPrettierOverride.options }, { usePrettierrc: false }),
+            ...decisionConventionReasonStyle,
+        },
     ],
     policy: [
         policy(`${prefix}fenced-code-language`, { required: [] }),

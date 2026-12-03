@@ -1,5 +1,9 @@
 import type { Linter } from 'eslint'
 
+import {
+  decisionConventionReasonMixed,
+  decisionConventionReasonStyle,
+} from '../../../(decision)/convention/(reason)/index.ts'
 import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
 import type { DecisionRelaxation } from '../../../(decision)/relaxation/type.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
@@ -60,6 +64,40 @@ function mirrorCoreRelaxation(rule: string): DecisionRelaxation {
   }
 }
 
+const namingConventionOption: readonly unknown[] = [
+  {
+    format: ['camelCase'],
+    leadingUnderscore: 'forbid',
+    selector: 'default',
+    trailingUnderscore: 'forbid',
+  },
+  { format: ['camelCase', 'PascalCase'], selector: 'import' },
+  {
+    format: ['camelCase', 'UPPER_CASE'],
+    leadingUnderscore: 'forbid',
+    selector: 'variable',
+    trailingUnderscore: 'forbid',
+  },
+  { format: ['PascalCase'], selector: 'typeLike' },
+  { format: ['PascalCase'], prefix: ['T_'], selector: 'typeParameter' },
+  {
+    format: ['camelCase', 'PascalCase'],
+    selector: ['objectLiteralMethod', 'objectLiteralProperty'],
+  },
+  {
+    // eslint-disable-next-line unicorn/no-null -- null skips format checks
+    format: null,
+    modifiers: ['requiresQuotes'],
+    selector: ['objectLiteralMethod', 'objectLiteralProperty', 'typeProperty'],
+  },
+  {
+    format: ['PascalCase'],
+    prefix: [...booleanNamePrefix],
+    selector: ['classProperty', 'parameterProperty', 'typeProperty'],
+    types: ['boolean'],
+  },
+]
+
 const byKind: Readonly<Record<string, readonly Decision[]>> = {
   convention: [
     convention('array-type', { default: 'array', readonly: 'array' }),
@@ -79,57 +117,32 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'line allows where a global type must grow',
       rule: `${prefix}consistent-type-definitions`,
     },
-    convention('consistent-type-exports', {
-      fixMixedExportsWithInlineTypeSpecifier: true,
-    }),
-    convention('consistent-type-imports', {
-      disallowTypeAnnotations: true,
-      fixStyle: 'inline-type-imports',
-      prefer: 'type-imports',
-    }),
+    {
+      ...convention('consistent-type-exports', {
+        fixMixedExportsWithInlineTypeSpecifier: true,
+      }),
+      ...decisionConventionReasonStyle,
+    },
+    {
+      ...convention('consistent-type-imports', {
+        disallowTypeAnnotations: true,
+        fixStyle: 'inline-type-imports',
+        prefer: 'type-imports',
+      }),
+      ...decisionConventionReasonStyle,
+    },
     convention('member-ordering', {
       default: { memberTypes: [...pluginTypescriptEslintMemberOrder] },
     }),
-    convention(
-      'naming-convention',
-      {
-        format: ['camelCase'],
-        leadingUnderscore: 'forbid',
-        selector: 'default',
-        trailingUnderscore: 'forbid',
-      },
-      { format: ['camelCase', 'PascalCase'], selector: 'import' },
-      {
-        format: ['camelCase', 'UPPER_CASE'],
-        leadingUnderscore: 'forbid',
-        selector: 'variable',
-        trailingUnderscore: 'forbid',
-      },
-      { format: ['PascalCase'], selector: 'typeLike' },
-      { format: ['PascalCase'], prefix: ['T_'], selector: 'typeParameter' },
-      {
-        format: ['camelCase', 'PascalCase'],
-        selector: ['objectLiteralMethod', 'objectLiteralProperty'],
-      },
-      {
-        // eslint-disable-next-line unicorn/no-null -- null skips format checks
-        format: null,
-        modifiers: ['requiresQuotes'],
-        selector: [
-          'objectLiteralMethod',
-          'objectLiteralProperty',
-          'typeProperty',
-        ],
-      },
-      {
-        format: ['PascalCase'],
-        prefix: [...booleanNamePrefix],
-        selector: ['classProperty', 'parameterProperty', 'typeProperty'],
-        types: ['boolean'],
-      }
-    ),
+    {
+      ...convention('naming-convention', ...namingConventionOption),
+      ...decisionConventionReasonMixed,
+    },
     convention('parameter-properties', { allow: [], prefer: 'class-property' }),
-    convention('return-await', 'always'),
+    {
+      ...convention('return-await', 'always'),
+      ...decisionConventionReasonStyle,
+    },
   ],
   handover: [
     {

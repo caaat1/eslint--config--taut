@@ -1,3 +1,4 @@
+import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginNBaseline } from "../baseline/const.js";
@@ -33,7 +34,10 @@ const byKind = {
         ...globalPreferred.map((name) => convention(`prefer-global/${name}`, 'always')),
         convention('exports-style', 'module.exports', { allowBatchAssign: false }),
         convention('file-extension-in-import', 'always'),
-        convention('handle-callback-err', '^(?:error|.+Error)$'),
+        {
+            ...convention('handle-callback-err', '^(?:error|.+Error)$'),
+            ...decisionConventionReasonStyle,
+        },
     ],
     policy: [
         policy({

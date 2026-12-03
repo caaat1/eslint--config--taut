@@ -1,3 +1,4 @@
+import { decisionConventionReasonStrictest } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { pluginPromiseNamespace } from "../namespace/const.js";
 const prefix = `${pluginPromiseNamespace}/`;
@@ -7,6 +8,7 @@ const byKind = {
             kind: 'convention',
             options: [{ rejectPattern: '^reject$', resolvePattern: '^resolve$' }],
             rule: `${prefix}param-names`,
+            ...decisionConventionReasonStrictest,
         },
     ],
     relaxation: [
