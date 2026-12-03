@@ -98,8 +98,8 @@ const byKind = {
                 ignorePattern: pluginStylisticMaxLenIgnorePattern,
             }),
             kind: 'relaxation',
-            lesson: 'exempt the token that cannot break, never the kind of line around ' +
-                'it',
+            lesson: 'exempt what the formatter cannot break, a single token or a class ' +
+                'head it keeps whole, never a line for merely being long',
             reason: 'Module paths: a module path is a single string the language will ' +
                 'not split, and Prettier keeps it on the line that names it; the ' +
                 'pattern exempts exactly the lines that end in one. URLs in ' +
@@ -114,7 +114,11 @@ const byKind = {
                 'of letters in a string or a comment gets no pass, since the line ' +
                 'can still be split around it; a probe over kelp-loom found no line ' +
                 'that this threshold lets through while still too long without ' +
-                'the identifier.',
+                'the identifier. Class heads: Prettier keeps a class head with an ' +
+                'extends clause on one line up to its base’s type arguments, so a ' +
+                'long base name forced an alias of the base class; the pattern ' +
+                'exempts such a head, and the line that resumes one after its own ' +
+                'type parameters (> extends …).',
             rule: `${prefix}max-len`,
         },
         {

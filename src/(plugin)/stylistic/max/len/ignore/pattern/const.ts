@@ -22,8 +22,17 @@ const patternIdentifierLong = [
   `(?!${identifierPart})`,
 ].join('')
 
+const modifierExport = String.raw`(?:export\s+(?:default\s+)?)?`
+const modifierAbstract = String.raw`(?:abstract\s+)?`
+const headOfClass = String.raw`class\s+[\w$]+\s+extends\s`
+const patternClassHead = [
+  String.raw`^\s*${modifierExport}${modifierAbstract}${headOfClass}`,
+  String.raw`^\s*>\s+extends\s`,
+].join('|')
+
 export const pluginStylisticMaxLenIgnorePattern: string = [
   patternModulePath,
   patternUrlInComment,
   patternIdentifierLong,
+  patternClassHead,
 ].join('|')

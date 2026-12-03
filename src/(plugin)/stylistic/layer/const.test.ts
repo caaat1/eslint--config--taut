@@ -58,6 +58,15 @@ const nameBelowHalf = 'n'.repeat(widthHalf - 1)
 const mapTyped = ': ReadonlyMap<string, number> = new Map<string, number>()\n'
 
 const formattedSample: Readonly<Record<string, string>> = {
+  'classHead.ts':
+    'class CharacterDataBlueprintBase<T> {\n  public readonly kind?: T\n}\n\n' +
+    'export class CharacterDataCommentBlueprint extends ' +
+    'CharacterDataBlueprintBase<Comment> {}\n',
+  'classHeadAfterParameters.ts':
+    'class CharacterDataBlueprintBaseClassLonger<T> {\n  public readonly kind?: T\n}\n\n' +
+    'export class CharacterDataSomeBlueprint<\n' +
+    '  T_CharacterDataNodeOfSomeKindThere extends CharacterData,\n' +
+    '> extends CharacterDataBlueprintBaseClassLonger<T_CharacterDataNodeOfSomeKindThere> {}\n',
   'commentAtStart.ts':
     'export function run(value: number): number {\n' +
     '  // the first step comes first\n' +
