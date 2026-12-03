@@ -101,7 +101,7 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
       rule: `${prefix}lines-around-comment`,
     },
     {
-      decided,
+      decided: '2026-12-03',
       entry: extendRuleEntry(readBaselineEntry('max-len'), {
         ignorePattern: pluginStylisticMaxLenIgnorePattern,
       }),
@@ -114,7 +114,17 @@ const byKind: Readonly<Record<string, readonly Decision[]>> = {
         'not split, and Prettier keeps it on the line that names it; the ' +
         'pattern exempts exactly the lines that end in one. URLs in ' +
         'comments: a URL cannot be split without breaking the link, and a ' +
-        'comment has no other way to hold it.',
+        'comment has no other way to hold it. Long identifiers: a name ' +
+        'derived from its path grows with the path, the house places by ' +
+        'meaning and never trades placement for name length, and Prettier ' +
+        'has already broken every line it could, so the only push left ' +
+        'would be to shorten the name; the pattern exempts a line holding, ' +
+        'in code before any string or comment, an identifier of at least ' +
+        'half the print width, a length no ordinary name reaches; a run ' +
+        'of letters in a string or a comment gets no pass, since the line ' +
+        'can still be split around it; a probe over kelp-loom found no line ' +
+        'that this threshold lets through while still too long without ' +
+        'the identifier.',
       rule: `${prefix}max-len`,
     },
     {

@@ -51,6 +51,11 @@ const far =
   '../../../../some/very/long/folder/path/to/a/module/deep/below/even/deeper'
 const url =
   'https://example.com/a/very/long/path/to/some/documentation/page#with-anchor'
+const nameLong = 'pathDerivedNameOfTheKindTheFolderGrammarSpellsOutInFull'
+const widthHalf = pluginPrettierOption.printWidth / 2
+const nameAtHalf = 'n'.repeat(widthHalf)
+const nameBelowHalf = 'n'.repeat(widthHalf - 1)
+const mapTyped = ': ReadonlyMap<string, number> = new Map<string, number>()\n'
 
 const formattedSample: Readonly<Record<string, string>> = {
   'commentAtStart.ts':
@@ -69,6 +74,7 @@ const formattedSample: Readonly<Record<string, string>> = {
     'export function shout(label: string): string {\n' +
     '  return label.toUpperCase()\n}\n',
   'longImport.ts': `import { someName } from '${far}/const.ts'\n\nexport { someName }\n`,
+  'longName.ts': `export const ${nameLong}: ReadonlyMap<string, number> = new Map()\n`,
   'members.ts':
     'export class Holder {\n  public size = 1\n\n  public count = 2\n\n' +
     '  public read(): number {\n    return this.size + this.count\n  }\n}\n',
@@ -100,6 +106,22 @@ const misplaced: Readonly<
   'membersTogether.ts': {
     code: 'export class Holder {\n  public size = 1\n  public count = 2\n}\n',
     owner: [`${prefix}lines-between-class-members`],
+  },
+  'nameAtHalf.ts': {
+    code: `export const ${nameAtHalf}${mapTyped}`,
+    owner: ['prettier/prettier'],
+  },
+  'nameBelowHalf.ts': {
+    code: `export const ${nameBelowHalf}${mapTyped}`,
+    owner: [`${prefix}max-len`, 'prettier/prettier'],
+  },
+  'nameInComment.ts': {
+    code: `// ${nameAtHalf} runs on past the eighty columns of a line\nexport const value = 1\n`,
+    owner: [`${prefix}max-len`],
+  },
+  'nameInString.ts': {
+    code: `export const message =\n  '${nameAtHalf} runs on past the eighty columns of a line'\n`,
+    owner: [`${prefix}max-len`],
   },
   'plainTemplate.ts': {
     code: 'export const word = `plain`\n',
