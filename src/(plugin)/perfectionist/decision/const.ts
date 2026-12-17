@@ -37,12 +37,12 @@ function handover({
   files,
   reason,
   rule,
-}: {
-  readonly by: string
-  readonly files: readonly string[]
-  readonly reason: string
-  readonly rule: string
-}): DecisionHandover {
+}: Readonly<{
+  by: string
+  files: readonly string[]
+  reason: string
+  rule: string
+}>): DecisionHandover {
   return {
     by,
     decided,

@@ -18,7 +18,7 @@ function describeReason(reason: string): string {
 
 function describeRule(
   rule: string,
-  entries: readonly { readonly disable: ProjectDisable }[]
+  entries: readonly Readonly<{ disable: ProjectDisable }>[]
 ): string[] {
   return [
     `  ${rule} (${String(entries.length)}):`,

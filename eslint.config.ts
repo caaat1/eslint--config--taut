@@ -56,6 +56,18 @@ const typescriptEstreeTypeMutable = [
   'TSAbstractMethodDefinitionNonComputedName',
   'TSAbstractPropertyDefinitionComputedName',
   'TSAbstractPropertyDefinitionNonComputedName',
+  'TSCallSignatureDeclaration',
+  'TSConstructSignatureDeclaration',
+  'TSIndexSignature',
+  'TSIntersectionType',
+  'TSMappedType',
+  'TSMethodSignatureComputedName',
+  'TSMethodSignatureNonComputedName',
+  'TSPropertySignatureComputedName',
+  'TSPropertySignatureNonComputedName',
+  'TSTypeLiteral',
+  'TSTypeReference',
+  'TSUnionType',
 ]
 
 const taut: Project = buildProject({

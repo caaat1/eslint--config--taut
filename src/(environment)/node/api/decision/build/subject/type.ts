@@ -1,3 +1,3 @@
-export type EnvironmentNodeApiDecisionBuildSubject = {
-  readonly line: number
-}
+export type EnvironmentNodeApiDecisionBuildSubject = Readonly<{
+  line: number
+}>

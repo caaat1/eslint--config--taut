@@ -1,4 +1,4 @@
-export type DecisionConventionJudgeSubject = {
-    readonly defaults: readonly unknown[];
-    readonly options: readonly unknown[];
-};
+export type DecisionConventionJudgeSubject = Readonly<{
+    defaults: readonly unknown[];
+    options: readonly unknown[];
+}>;

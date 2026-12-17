@@ -1,4 +1,4 @@
-export type ProjectDisableListSubject = {
-  readonly cwd: string
-  readonly files: readonly string[]
-}
+export type ProjectDisableListSubject = Readonly<{
+  cwd: string
+  files: readonly string[]
+}>

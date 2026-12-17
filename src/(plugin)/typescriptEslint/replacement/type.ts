@@ -1,4 +1,4 @@
-export type PluginTypescriptEslintReplacement = {
-  readonly base: string
-  readonly extra?: Readonly<Record<string, unknown>>
-}
+export type PluginTypescriptEslintReplacement = Readonly<{
+  base: string
+  extra?: Readonly<Record<string, unknown>>
+}>

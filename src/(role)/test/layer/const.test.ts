@@ -60,7 +60,7 @@ const far =
   '/and/further/below'
 
 const sample: Readonly<
-  Record<string, { readonly code: string; readonly isReported: boolean }>
+  Record<string, Readonly<{ code: string; isReported: boolean }>>
 > = {
   'comment.test.js': {
     code:

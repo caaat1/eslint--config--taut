@@ -53,7 +53,7 @@ const formattedSample: Readonly<Record<string, string>> = {
 }
 
 const misplaced: Readonly<
-  Record<string, { readonly code: string; readonly owner: readonly string[] }>
+  Record<string, Readonly<{ code: string; owner: readonly string[] }>>
 > = {
   'caseOrder.json': {
     code: '{ "ab": 1, "aB": 2 }\n',
@@ -88,7 +88,7 @@ const misplaced: Readonly<
 
 async function lintJson(
   files: Readonly<Record<string, string>>
-): Promise<Record<string, string[]>> {
+): Promise<Readonly<Record<string, string[]>>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-json-'))
   await Promise.all(
     Object.entries(files).map(async ([name, text]) => {

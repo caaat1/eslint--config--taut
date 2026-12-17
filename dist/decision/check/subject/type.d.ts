@@ -1,10 +1,10 @@
 import type { ESLint } from 'eslint';
 import type { Decision } from '../../type.ts';
 import type { Layer } from '../../../layer/type.ts';
-export type DecisionCheckSubject = {
-    readonly actual: ESLint.Options;
-    readonly cwd: string;
-    readonly decision: readonly Decision[];
-    readonly files: readonly string[];
-    readonly layer: readonly Layer[];
-};
+export type DecisionCheckSubject = Readonly<{
+    actual: ESLint.Options;
+    cwd: string;
+    decision: readonly Decision[];
+    files: readonly string[];
+    layer: readonly Layer[];
+}>;

@@ -1,3 +1,3 @@
-export type PluginUnicornMirrorBuildSubject = {
-    readonly language: string;
-};
+export type PluginUnicornMirrorBuildSubject = Readonly<{
+    language: string;
+}>;

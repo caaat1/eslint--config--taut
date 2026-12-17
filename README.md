@@ -23,7 +23,12 @@ taken on it:
   narrowest visibility an ancestor declares), `no-readonly-widening` (a
   property keeps an ancestor's `readonly`) and `no-override-for-abstract`
   (`override` only replaces a concrete member, never implements an
-  abstract one)
+  abstract one); and in object types: `no-writable-type-member` (every
+  member of a type literal or an interface, every mapped type and every
+  `Record` is readonly) and `readonly-type-style` (one way to make an
+  object type readonly: `wrap`, the default, wraps it whole in
+  `Readonly<>`, so a member added later can't be left writable;
+  `keyword` marks each member)
 - a role for test files
 
 A later layer may decide again what an earlier one set, so the order

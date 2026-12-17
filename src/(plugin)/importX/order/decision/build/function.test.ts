@@ -38,10 +38,7 @@ const head =
   "import { ESLint } from 'eslint'\n\n"
 
 const samples: Readonly<
-  Record<
-    PluginImportXOrderVariant,
-    { readonly bad: string; readonly good: string }
-  >
+  Record<PluginImportXOrderVariant, Readonly<{ bad: string; good: string }>>
 > = {
   byName: {
     bad:

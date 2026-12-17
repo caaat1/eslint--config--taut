@@ -1,3 +1,3 @@
-export type EnvironmentNodeLayerBuildSubject = {
-  readonly engines: string
-}
+export type EnvironmentNodeLayerBuildSubject = Readonly<{
+  engines: string
+}>

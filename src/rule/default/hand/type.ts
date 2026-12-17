@@ -1,4 +1,4 @@
-export type RuleDefaultHand = {
-  readonly options: readonly unknown[]
-  readonly source: string
-}
+export type RuleDefaultHand = Readonly<{
+  options: readonly unknown[]
+  source: string
+}>

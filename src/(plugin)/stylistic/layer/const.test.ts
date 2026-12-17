@@ -92,7 +92,7 @@ const formattedSample: Readonly<Record<string, string>> = {
 }
 
 const misplaced: Readonly<
-  Record<string, { readonly code: string; readonly owner: readonly string[] }>
+  Record<string, Readonly<{ code: string; owner: readonly string[] }>>
 > = {
   'blockNote.ts': {
     code: '/* a note\n   on two lines */\nexport const value = 1\n',
@@ -148,7 +148,7 @@ const misplaced: Readonly<
 
 async function lintFormatting(
   files: Readonly<Record<string, string>>
-): Promise<Record<string, string[]>> {
+): Promise<Readonly<Record<string, string[]>>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-stylistic-'))
   await Promise.all([
     writeFile(

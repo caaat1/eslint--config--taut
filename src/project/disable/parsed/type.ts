@@ -1,4 +1,4 @@
-export type ProjectDisableParsed = {
-  readonly reason: string
-  readonly rule: readonly string[]
-}
+export type ProjectDisableParsed = Readonly<{
+  reason: string
+  rule: readonly string[]
+}>

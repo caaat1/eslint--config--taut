@@ -1,6 +1,8 @@
 import { isObject } from '../../../object/is/function.ts'
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
+function isPlainObject(
+  value: unknown
+): value is Readonly<Record<string, unknown>> {
   return isObject(value) && !Array.isArray(value)
 }
 

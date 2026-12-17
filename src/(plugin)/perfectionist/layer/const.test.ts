@@ -115,7 +115,7 @@ const sortedJs = [
 ].join('\n')
 
 const misordered: Readonly<
-  Record<string, { readonly code: string; readonly owner: readonly string[] }>
+  Record<string, Readonly<{ code: string; owner: readonly string[] }>>
 > = {
   'blankInDestructuring.ts': {
     code:

@@ -1,4 +1,4 @@
-export type EnvironmentNodeApi = {
-    readonly name: string;
-    readonly since?: number;
-};
+export type EnvironmentNodeApi = Readonly<{
+    name: string;
+    since?: number;
+}>;

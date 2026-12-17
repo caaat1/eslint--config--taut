@@ -61,7 +61,7 @@ function sorted(rules: readonly string[]): string[] {
 async function lintFiles(
   config: readonly Linter.Config[],
   files: Readonly<Record<string, string>>
-): Promise<Record<string, string[]>> {
+): Promise<Readonly<Record<string, string[]>>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-node-'))
   await Promise.all(
     Object.entries(files).map(async ([name, text]) => {

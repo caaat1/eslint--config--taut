@@ -31,7 +31,7 @@ const layer = [
 ]
 const config = buildProjectConfig({ decision: [], layer })
 
-type Sample = { readonly code: string; readonly rule: string }
+type Sample = Readonly<{ code: string; rule: string }>
 
 const misplaced: Readonly<Record<string, Sample>> = {
   'callback.js': {
@@ -60,7 +60,7 @@ const misplaced: Readonly<Record<string, Sample>> = {
 
 async function lintProject(
   files: Readonly<Record<string, string>>
-): Promise<Record<string, string[]>> {
+): Promise<Readonly<Record<string, string[]>>> {
   const cwd = await mkdtemp(path.join(tmpdir(), 'taut-n-'))
   await Promise.all(
     Object.entries(files).map(async ([name, text]) => {

@@ -48,12 +48,12 @@ async function readRuleEach({
   declared,
   files,
   rule,
-}: {
-  readonly cwd: string
-  readonly declared: ProjectBuildSubject
-  readonly files: readonly string[]
-  readonly rule: string
-}): Promise<(Linter.RuleEntry | undefined)[]> {
+}: Readonly<{
+  cwd: string
+  declared: ProjectBuildSubject
+  files: readonly string[]
+  rule: string
+}>): Promise<(Linter.RuleEntry | undefined)[]> {
   const eslint = new ESLint({
     cwd,
     overrideConfig: buildProjectConfig(declared).map((config) =>
@@ -95,12 +95,12 @@ function findUnowned({
   files,
   withIt,
   withoutIt,
-}: {
-  readonly decision: Decision
-  readonly files: readonly string[]
-  readonly withIt: readonly Rules[]
-  readonly withoutIt: readonly (RuleEntry | undefined)[]
-}): DecisionCheckUnowned[] {
+}: Readonly<{
+  decision: Decision
+  files: readonly string[]
+  withIt: readonly Rules[]
+  withoutIt: readonly (RuleEntry | undefined)[]
+}>): DecisionCheckUnowned[] {
   if (decision.kind !== 'handover') {
     return []
   }
