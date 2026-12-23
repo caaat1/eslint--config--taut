@@ -10,7 +10,7 @@ export async function checkProject(root) {
         throw new Error(`${root} has no ESLint config file`);
     }
     const project = await readProject(configFile);
-    const files = await listProjectFile(eslint, root);
+    const files = await listProjectFile(root);
     const check = await checkDecision({
         actual: { cwd: root, flags: [...projectEslintFlag] },
         cwd: root,

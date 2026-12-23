@@ -108,6 +108,24 @@ await test('a TypeScript config loads with no flag set by the caller', async () 
   assert.equal(path.basename(configFile), 'eslint.config.ts')
 })
 
+await test('an ignored folder is left unread, its own ESLint config too', async () => {
+  const root = await makeProject(
+    `${head}export default [{ ignores: ['vendor/'] }, ...taut.config]\n`
+  )
+  const vendor = path.join(root, 'vendor/tool')
+  await mkdir(vendor, { recursive: true })
+  await Promise.all([
+    writeFile(
+      path.join(vendor, 'eslint.config.mjs'),
+      "import 'taut-missing-package'\nexport default []\n"
+    ),
+    writeFile(path.join(vendor, 'c.js'), 'export const c = 1\n'),
+  ])
+  const { check, files } = await checkProject(root)
+  assert.deepEqual(check, { stale: [], undecided: [], unowned: [] })
+  assert.deepEqual(files, ['eslint.config.mjs', 'src/a.js', 'tool/b.js'])
+})
+
 await test('a config without the named export is refused', async () => {
   const root = await makeProject('export default []\n')
   await assert.rejects(checkProject(root), /exports no `taut`/v)

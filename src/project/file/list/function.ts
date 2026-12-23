@@ -1,40 +1,22 @@
-import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 
-import type { ESLint } from 'eslint'
+import { ESLint } from 'eslint'
 
-async function walk(root: string, directory: string): Promise<string[]> {
-  const skipped = new Set(['.git', 'node_modules'])
-  const entries = await readdir(path.join(root, directory), {
-    withFileTypes: true,
-  })
-  const nested = await Promise.all(
-    entries
-      .filter((entry) => !skipped.has(entry.name))
-      .map(async (entry) => {
-        const relative = path.posix.join(directory, entry.name)
-        if (entry.isDirectory()) {
-          return await walk(root, relative)
-        }
-        return [relative]
-      })
-  )
-  return nested.flat()
+import { projectEslintFlag } from '../../eslint/flag/const.ts'
+
+function toProjectPath(root: string, filePath: string): string {
+  return path.relative(root, filePath).split(path.sep).join('/')
 }
 
-export async function listProjectFile(
-  eslint: ESLint,
-  root: string
-): Promise<string[]> {
-  const files = await walk(root, '')
-  const checked = await Promise.all(
-    files.map(async (file) => ({
-      file,
-      isIgnored: await eslint.isPathIgnored(path.join(root, file)),
-    }))
-  )
-  return checked
-    .filter(({ isIgnored }) => !isIgnored)
-    .map(({ file }) => file)
+export async function listProjectFile(root: string): Promise<string[]> {
+  const eslint = new ESLint({
+    cwd: root,
+    errorOnUnmatchedPattern: false,
+    flags: [...projectEslintFlag],
+    ruleFilter: (): boolean => false,
+  })
+  const resultList = await eslint.lintFiles(['.'])
+  return resultList
+    .map(({ filePath }) => toProjectPath(root, filePath))
     .toSorted((left, right) => left.localeCompare(right))
 }
