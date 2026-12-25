@@ -26,7 +26,7 @@ Run all of these in taut's repo:
 npm run type-check
 npm run lint
 npm test
-npm run build
+npm run build:dist
 ```
 
 `dist/` is committed, because projects install taut straight from GitHub.

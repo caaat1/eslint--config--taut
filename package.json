@@ -73,7 +73,7 @@
     "url": "git+https://github.com/caaat1/eslint--config--taut.git"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node \"(tool)/prettier/config/json/write/cli.ts\"",
+    "build:dist": "tsc -p tsconfig.build.json && node \"(tool)/prettier/config/json/write/cli.ts\"",
     "lint": "eslint --flag unstable_native_nodejs_ts_config .",
     "test": "node --test --test-timeout=60000 \"src/**/*.test.ts\"",
     "type-check": "tsc -p tsconfig.json"
