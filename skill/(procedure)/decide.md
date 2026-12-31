@@ -66,8 +66,10 @@ Then run the lint script and `taut-check`.
 | ----------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `undecided` | a rule's setting comes from neither a layer nor a record  | move the setting into a record, or a rule of the project's into a layer |
 | `stale`     | the record changes no setting on any file                 | fix `files` if a rename broke it; otherwise propose dropping the record |
+| `outgrown`  | with the relaxation removed, its rule reports nothing     | propose dropping the record, or narrowing its `files`                   |
 | `unowned`   | a rule was handed over to another one, which is off there | turn the owner on, or revisit the handover with the user                |
 
-**Stale is about settings, not code.** `taut-check` passes a relaxation that
-no code needs any more. To find those, take one record out, lint the files it
-covers, and put it back: no finding means the user can drop it.
+**Stale is about settings, outgrown about code.** Only relaxations are judged
+against the code, and each as a whole: one that covers ten files and is needed
+in one passes. To narrow such a record, take it out, lint the files it covers,
+put it back, and propose the files that had findings.

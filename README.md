@@ -133,12 +133,14 @@ relaxation can loosen one option and keep the rest.
 ## The check
 
 `taut-check` runs in a project's root, reads the exported `taut` and
-lints every file the project's ESLint config covers twice: with the
-records and without each one. It fails when:
+compares the rules in force on every file the project's ESLint config
+covers, with the records and without each one. It fails when:
 
 - a file's rules differ from what the layers and records decide
   (undecided)
-- removing one of the project's records changes nothing (stale)
+- removing one of the project's records changes no file's rules (stale)
+- one of the project's relaxations is no longer needed: with it removed,
+  its rule reports nothing in the files it covers (outgrown)
 - a handover's owner is off where the rule was handed over (unowned)
 
 It also lists every inline `eslint-disable-next-line` with its reason,

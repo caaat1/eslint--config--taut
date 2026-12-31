@@ -130,3 +130,27 @@ await test('a config without the named export is refused', async () => {
   const root = await makeProject('export default []\n')
   await assert.rejects(checkProject(root), /exports no `taut`/v)
 })
+
+await test('a relaxation the code has outgrown is found', async () => {
+  const root = await makeProject(`${head}export default taut.config\n`)
+  const before = await checkProject(root)
+  assert.deepEqual(
+    before.outgrown.map(({ files }) => files),
+    [['tool/**']]
+  )
+  await writeFile(
+    path.join(root, 'tool/b.js'),
+    '/* eslint-disable no-console -- x */\nconsole.log(1)\n'
+  )
+  const after = await checkProject(root)
+  assert.deepEqual(after.outgrown, [])
+})
+
+await test('a stale record is not called outgrown too', async () => {
+  const root = await makeProject(
+    `${head.replace('tool/**', 'gone/**')}export default taut.config\n`
+  )
+  const { check, outgrown } = await checkProject(root)
+  assert.equal(check.stale.length, 1)
+  assert.deepEqual(outgrown, [])
+})

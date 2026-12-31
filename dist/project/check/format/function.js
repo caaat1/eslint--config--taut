@@ -1,12 +1,18 @@
+import { hasProjectFinding } from "../finding/has/function.js";
 function describeScope(files) {
     if (files === undefined) {
         return '';
     }
     return ` (${files.join(', ')})`;
 }
+function describeRecord({ files, kind, rule }) {
+    return `  ${kind} of ${rule}${describeScope(files)}`;
+}
 function describeStale(decision) {
-    const scope = describeScope(decision.files);
-    return `  ${decision.kind} of ${decision.rule}${scope}: changes nothing`;
+    return `${describeRecord(decision)}: changes nothing`;
+}
+function describeOutgrown(decision) {
+    return `${describeRecord(decision)}: the code no longer needs it`;
 }
 function describeUndecided({ check }) {
     const byChange = Map.groupBy(check.undecided, ({ difference }) => JSON.stringify([difference.rule, difference.expected, difference.actual]));
@@ -41,19 +47,19 @@ function describeSection(title, body) {
     }
     return [title, ...body];
 }
-function describeClean({ check }) {
-    const failures = check.undecided.length + check.stale.length + check.unowned.length;
-    if (failures > 0) {
+function describeClean(result) {
+    if (hasProjectFinding(result)) {
         return [];
     }
-    return ['every change is decided, no record is stale'];
+    return ['every change is decided, no record is stale or outgrown'];
 }
 export function formatProjectCheck(result) {
-    const { check, configFile, files } = result;
+    const { check, configFile, files, outgrown } = result;
     const lines = [
         `taut-check: ${configFile}, ${String(files.length)} file(s) checked`,
         ...describeSection('undecided:', describeUndecided(result)),
         ...describeSection('stale:', check.stale.map((stale) => describeStale(stale))),
+        ...describeSection('outgrown:', outgrown.map((decision) => describeOutgrown(decision))),
         ...describeSection('unowned:', describeUnowned(result)),
         ...describeClean(result),
     ];

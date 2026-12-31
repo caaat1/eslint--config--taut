@@ -1,4 +1,5 @@
 import type { Decision } from '../../../decision/type.ts'
+import { hasProjectFinding } from '../finding/has/function.ts'
 import type { ProjectCheck } from '../type.ts'
 
 function describeScope(files: readonly string[] | undefined): string {
@@ -8,9 +9,16 @@ function describeScope(files: readonly string[] | undefined): string {
   return ` (${files.join(', ')})`
 }
 
+function describeRecord({ files, kind, rule }: Decision): string {
+  return `  ${kind} of ${rule}${describeScope(files)}`
+}
+
 function describeStale(decision: Decision): string {
-  const scope = describeScope(decision.files)
-  return `  ${decision.kind} of ${decision.rule}${scope}: changes nothing`
+  return `${describeRecord(decision)}: changes nothing`
+}
+
+function describeOutgrown(decision: Decision): string {
+  return `${describeRecord(decision)}: the code no longer needs it`
 }
 
 function describeUndecided({ check }: ProjectCheck): string[] {
@@ -55,23 +63,25 @@ function describeSection(title: string, body: readonly string[]): string[] {
   return [title, ...body]
 }
 
-function describeClean({ check }: ProjectCheck): string[] {
-  const failures =
-    check.undecided.length + check.stale.length + check.unowned.length
-  if (failures > 0) {
+function describeClean(result: ProjectCheck): string[] {
+  if (hasProjectFinding(result)) {
     return []
   }
-  return ['every change is decided, no record is stale']
+  return ['every change is decided, no record is stale or outgrown']
 }
 
 export function formatProjectCheck(result: ProjectCheck): string {
-  const { check, configFile, files } = result
+  const { check, configFile, files, outgrown } = result
   const lines = [
     `taut-check: ${configFile}, ${String(files.length)} file(s) checked`,
     ...describeSection('undecided:', describeUndecided(result)),
     ...describeSection(
       'stale:',
       check.stale.map((stale) => describeStale(stale))
+    ),
+    ...describeSection(
+      'outgrown:',
+      outgrown.map((decision) => describeOutgrown(decision))
     ),
     ...describeSection('unowned:', describeUnowned(result)),
     ...describeClean(result),

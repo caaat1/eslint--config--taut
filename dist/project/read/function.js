@@ -18,6 +18,16 @@ function isProject(value) {
         'layer' in value &&
         Array.isArray(value.layer));
 }
+function isConfig(value) {
+    return isObject(value);
+}
+async function readConfig(loaded) {
+    if (!isObject(loaded)) {
+        return [];
+    }
+    const found = await Reflect.get(loaded, 'default');
+    return [found].flat(Infinity).filter((each) => isConfig(each));
+}
 function readExport(loaded) {
     if (!isObject(loaded)) {
         return undefined;
@@ -34,5 +44,5 @@ export async function readProject(configFile) {
     if (found === undefined) {
         throw new Error(`${configFile} exports no \`${projectExport}\` built by buildProject`);
     }
-    return found;
+    return { config: await readConfig(loaded), project: found };
 }

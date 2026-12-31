@@ -1,8 +1,12 @@
 import { pathToFileURL } from 'node:url'
 
+import type { Linter } from 'eslint'
+
 import { isObject } from '../../object/is/function.ts'
 import { projectExport } from '../export/const.ts'
 import type { Project } from '../type.ts'
+
+import type { ProjectRead } from './type.ts'
 
 function isProject(value: unknown): value is Project {
   return (
@@ -16,6 +20,18 @@ function isProject(value: unknown): value is Project {
   )
 }
 
+function isConfig(value: unknown): value is Linter.Config {
+  return isObject(value)
+}
+
+async function readConfig(loaded: unknown): Promise<Linter.Config[]> {
+  if (!isObject(loaded)) {
+    return []
+  }
+  const found: unknown = await Reflect.get(loaded, 'default')
+  return [found].flat(Infinity).filter((each) => isConfig(each))
+}
+
 function readExport(loaded: unknown): Project | undefined {
   if (!isObject(loaded)) {
     return undefined
@@ -27,7 +43,7 @@ function readExport(loaded: unknown): Project | undefined {
   return undefined
 }
 
-export async function readProject(configFile: string): Promise<Project> {
+export async function readProject(configFile: string): Promise<ProjectRead> {
   const loaded: unknown = await import(pathToFileURL(configFile).href)
   const found = readExport(loaded)
   if (found === undefined) {
@@ -35,5 +51,5 @@ export async function readProject(configFile: string): Promise<Project> {
       `${configFile} exports no \`${projectExport}\` built by buildProject`
     )
   }
-  return found
+  return { config: await readConfig(loaded), project: found }
 }

@@ -11,9 +11,10 @@ await test('a clean check says so', () => {
       check: { stale: [], undecided: [], unowned: [] },
       configFile: 'eslint.config.mjs',
       files: ['a.js'],
+      outgrown: [],
     }),
     'taut-check: eslint.config.mjs, 1 file(s) checked\n' +
-      'every change is decided, no record is stale\n'
+      'every change is decided, no record is stale or outgrown\n'
   )
 })
 
@@ -45,6 +46,7 @@ await test('undecided changes group by rule and change, stale records follow', (
       },
       configFile: 'eslint.config.mjs',
       files: ['a.js', 'b.js'],
+      outgrown: [],
     }),
     'taut-check: eslint.config.mjs, 2 file(s) checked\n' +
       'undecided:\n' +
@@ -74,10 +76,35 @@ await test('an unowned hand-over names its owner and the files', () => {
       },
       configFile: 'eslint.config.mjs',
       files: ['a.js', 'b.js'],
+      outgrown: [],
     }),
     'taut-check: eslint.config.mjs, 2 file(s) checked\n' +
       'unowned:\n' +
       '  no-console is handed over to no-alert, which is off in 2 file(s): ' +
       'a.js, b.js\n'
+  )
+})
+
+await test('an outgrown relaxation is named with its files', () => {
+  assert.equal(
+    formatProjectCheck({
+      check: { stale: [], undecided: [], unowned: [] },
+      configFile: 'eslint.config.mjs',
+      files: ['a.js'],
+      outgrown: [
+        {
+          decided: '2026-12-31',
+          entry: 'off',
+          files: ['a.js'],
+          kind: 'relaxation',
+          lesson: 'x',
+          reason: 'y',
+          rule: 'no-alert',
+        },
+      ],
+    }),
+    'taut-check: eslint.config.mjs, 1 file(s) checked\n' +
+      'outgrown:\n' +
+      '  relaxation of no-alert (a.js): the code no longer needs it\n'
   )
 })
