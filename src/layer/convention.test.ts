@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import type { DecisionConvention, Layer } from 'eslint-decision'
 import { builtinRules } from 'eslint/use-at-your-own-risk'
 
-import type { DecisionConvention } from '../(decision)/convention/type.ts'
 import { judgeDecisionConvention } from '../(decision)/convention/judge/function.ts'
 import type { DecisionConventionJudge } from '../(decision)/convention/judge/type.ts'
 import { buildPluginImportXLayer } from '../(plugin)/importX/layer/build/function.ts'
@@ -11,7 +11,6 @@ import { isObject } from '../object/is/function.ts'
 import { ruleDefaultHand } from '../rule/default/hand/const.ts'
 
 import { buildLayerList } from './list/build/function.ts'
-import type { Layer } from './type.ts'
 
 const layers: readonly Layer[] = [
   ...buildLayerList({ engines: '>=0.0.0' }),

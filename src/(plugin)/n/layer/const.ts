@@ -1,4 +1,5 @@
-import type { Layer } from '../../../layer/type.ts'
+import type { Layer } from 'eslint-decision'
+
 import { pluginNBaseline } from '../baseline/const.ts'
 import { pluginNDecision } from '../decision/const.ts'
 

@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { fileCodeJs } from "../../../(file)/(code)/js/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginJsdocBaseline } from "../baseline/const.js";
 import { pluginJsdocNamespace } from "../namespace/const.js";

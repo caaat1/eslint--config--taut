@@ -1,4 +1,4 @@
-import type { Layer } from '../../../layer/type.ts'
+import type { Layer } from 'eslint-decision'
 
 import { buildPluginImportXLayer } from './build/function.ts'
 

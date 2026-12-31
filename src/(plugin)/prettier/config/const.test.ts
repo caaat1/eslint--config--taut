@@ -4,13 +4,13 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
+import { readRules } from 'eslint-decision'
 import { ESLint } from 'eslint'
 import { resolveConfig } from 'prettier'
 
 import packageJson from '../../../../package.json' with { type: 'json' }
 import { buildLayerList } from '../../../layer/list/build/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
-import { readRules } from '../../../rules/read/function.ts'
 
 import { pluginPrettierConfig } from './const.ts'
 

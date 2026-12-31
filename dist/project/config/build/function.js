@@ -1,8 +1,4 @@
-import { buildDecisionConfig } from "../../../decision/config/build/function.js";
-import { buildLayer } from "../../../layer/build/function.js";
-export function buildProjectConfig({ decision, layer, }) {
-    return [
-        ...layer.flatMap((each) => buildLayer(each)),
-        ...decision.map((record) => buildDecisionConfig(record)),
-    ];
+import { buildProject } from 'eslint-decision';
+export function buildProjectConfig(subject) {
+    return [...buildProject(subject).config];
 }

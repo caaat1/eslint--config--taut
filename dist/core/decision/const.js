@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonMixed, decisionConventionReasonStrictest, decisionConventionReasonStyle, } from "../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../(file)/code/const.js";
-import { extendRuleEntry } from "../../rule/entry/extend/function.js";
 import { coreBaseline } from "../baseline/const.js";
 const decided = '2026-11-15';
 function readBaselineEntry(rule) {

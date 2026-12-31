@@ -1,4 +1,4 @@
-import type { DecisionDate } from '../../../decision/date/type.ts'
+import type { DecisionDate } from 'eslint-decision'
 
 export type DecisionConventionReason = Readonly<{
   decided: DecisionDate

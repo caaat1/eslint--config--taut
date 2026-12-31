@@ -1,16 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { type Layer, checkDecision } from 'eslint-decision'
 import { meta, parseForESLint } from '@typescript-eslint/parser'
 import { ESLint, type Linter } from 'eslint'
 import importX from 'eslint-plugin-import-x'
 
 import { fileCode } from '../../../../../(file)/code/const.ts'
 import { coreLayer } from '../../../../../core/layer/const.ts'
-import { checkDecision } from '../../../../../decision/check/function.ts'
 import { decisionCheckSample } from '../../../../../decision/check/sample/const.ts'
 import { ensureEslintPlugin } from '../../../../../eslint/plugin/ensure/function.ts'
-import type { Layer } from '../../../../../layer/type.ts'
 import { buildProjectConfig } from '../../../../../project/config/build/function.ts'
 import { pluginImportXNamespace } from '../../../namespace/const.ts'
 import type { PluginImportXOrderVariant } from '../../variant/type.ts'

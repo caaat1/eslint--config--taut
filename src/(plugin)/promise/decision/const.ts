@@ -1,6 +1,7 @@
+import type { Decision } from 'eslint-decision'
+
 import { decisionConventionReasonStrictest } from '../../../(decision)/convention/(reason)/index.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
 import { pluginPromiseNamespace } from '../namespace/const.ts'
 
 const prefix = `${pluginPromiseNamespace}/`

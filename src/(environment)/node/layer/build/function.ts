@@ -1,6 +1,6 @@
+import type { Layer } from 'eslint-decision'
 import { SemVer, minVersion } from 'semver'
 
-import type { Layer } from '../../../../layer/type.ts'
 import { buildEnvironmentNodeApiDecision } from '../../api/decision/build/function.ts'
 import { environmentNodeBaseline } from '../../baseline/const.ts'
 import { environmentNodeDecision } from '../../decision/const.ts'

@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
+import { checkDecision } from 'eslint-decision'
 import { ESLint } from 'eslint'
 import plugin from 'eslint-plugin-promise'
 
 import { coreLayer } from '../../../core/layer/const.ts'
-import { checkDecision } from '../../../decision/check/function.ts'
 import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'

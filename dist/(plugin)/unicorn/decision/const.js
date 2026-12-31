@@ -1,8 +1,8 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { fileCodeConfigEslint } from "../../../(file)/(code)/(config)/eslint/const.js";
 import { fileCodeConst } from "../../../(file)/(code)/const/const.js";
 import { fileCodeIndex } from "../../../(file)/(code)/index/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginUnicornBaseline } from "../baseline/const.js";
 import { pluginUnicornNamespace } from "../namespace/const.js";

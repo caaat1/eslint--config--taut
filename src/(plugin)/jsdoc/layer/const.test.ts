@@ -4,18 +4,20 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
+import {
+  type RuleEntry,
+  checkDecision,
+  readRules,
+  splitRuleEntry,
+} from 'eslint-decision'
 import { ESLint, type Linter } from 'eslint'
 import plugin from 'eslint-plugin-jsdoc'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { isObject } from '../../../object/is/function.ts'
-import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
-import type { RuleEntry } from '../../../rule/entry/type.ts'
-import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
-import { readRules } from '../../../rules/read/function.ts'
 import { pluginDeMorganLayer } from '../../deMorgan/layer/const.ts'
 import { pluginImportXLayer } from '../../importX/layer/const.ts'
 import { pluginPromiseLayer } from '../../promise/layer/const.ts'

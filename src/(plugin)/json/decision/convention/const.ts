@@ -1,5 +1,6 @@
+import type { DecisionConvention } from 'eslint-decision'
+
 import { decisionConventionReasonStyle } from '../../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../../(decision)/convention/type.ts'
 import { pluginPrettierOption } from '../../../prettier/option/const.ts'
 import { pluginJsonFile } from '../../file/const.ts'
 import { pluginJsonPrettierOverride } from '../../prettier/override/const.ts'

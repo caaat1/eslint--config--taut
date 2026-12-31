@@ -1,7 +1,6 @@
+import { type Layer, extendRuleEntry } from 'eslint-decision'
 import type { Linter } from 'eslint'
 
-import type { Layer } from '../../../../layer/type.ts'
-import { extendRuleEntry } from '../../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintNamespace } from '../../namespace/const.ts'
 import { pluginTypescriptEslintReplacement } from '../const.ts'
 

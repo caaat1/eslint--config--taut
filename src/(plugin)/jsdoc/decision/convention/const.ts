@@ -1,9 +1,10 @@
+import type { DecisionConvention } from 'eslint-decision'
+
 import {
   decisionConventionReasonMixed,
   decisionConventionReasonStrictest,
   decisionConventionReasonStyle,
 } from '../../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../../(decision)/convention/type.ts'
 import { pluginJsdocNamespace } from '../../namespace/const.ts'
 
 const prefix = `${pluginJsdocNamespace}/`

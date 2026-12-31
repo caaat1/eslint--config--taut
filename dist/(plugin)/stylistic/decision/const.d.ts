@@ -1,2 +1,2 @@
-import type { Decision } from '../../../decision/type.ts';
+import { type Decision } from 'eslint-decision';
 export declare const pluginStylisticDecision: readonly Decision[];

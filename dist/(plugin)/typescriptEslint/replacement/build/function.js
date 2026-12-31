@@ -1,4 +1,4 @@
-import { extendRuleEntry } from "../../../../rule/entry/extend/function.js";
+import { extendRuleEntry } from 'eslint-decision';
 import { pluginTypescriptEslintNamespace } from "../../namespace/const.js";
 import { pluginTypescriptEslintReplacement } from "../const.js";
 const prefix = `${pluginTypescriptEslintNamespace}/`;

@@ -1,8 +1,8 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCodeJs } from "../../../(file)/(code)/js/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
 import { patternNever } from "../../../(pattern)/never/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginPerfectionistBaseline } from "../baseline/const.js";
 import { pluginPerfectionistNamespace } from "../namespace/const.js";

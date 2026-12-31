@@ -9,10 +9,10 @@ under its own license.
 | `@eslint-community/eslint-plugin-eslint-comments` | 4.8.1   | MIT          |
 | `@eslint/json`                                    | 2.1.1   | Apache-2.0   |
 | `@eslint/markdown`                                | 9.0.0   | MIT          |
-| `@eslint/plugin-kit`                              | 0.7.3   | Apache-2.0   |
 | `@stylistic/eslint-plugin`                        | 6.0.1   | MIT          |
 | `@typescript-eslint/eslint-plugin`                | 8.72.2  | MIT          |
 | `@typescript-eslint/parser`                       | 8.72.2  | MIT          |
+| `eslint-decision`                                 | 0.2.0   | Apache-2.0   |
 | `eslint-import-resolver-typescript`               | 4.4.5   | ISC          |
 | `eslint-plugin-de-morgan`                         | 2.3.0   | MIT          |
 | `eslint-plugin-import-x`                          | 4.18.1  | MIT          |

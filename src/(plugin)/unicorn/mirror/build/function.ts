@@ -1,8 +1,8 @@
+import { readDecisionEntry } from 'eslint-decision'
 import type { Linter } from 'eslint'
 import plugin from 'eslint-plugin-unicorn'
 
 import { fileCodeJs } from '../../../../(file)/(code)/js/const.ts'
-import { readDecisionEntry } from '../../../../decision/entry/read/function.ts'
 import { pluginUnicornLayer } from '../../layer/const.ts'
 import { pluginUnicornNamespace } from '../../namespace/const.ts'
 

@@ -138,15 +138,6 @@ const taut: Project = buildProject({
       reason: 'Len is ESLint’s, from the max-len rule these names point at',
       rule: 'unicorn/name-replacements',
     },
-    {
-      decided: '2026-11-24',
-      entry: 'off',
-      files: ['src/project/read/function.ts'],
-      kind: 'relaxation',
-      lesson: 'a module whose job is to load by path cannot name it ahead',
-      reason: 'taut-check loads the project’s config from the path it is given',
-      rule: 'import-x/no-dynamic-require',
-    },
   ],
   layer: buildLayerList({ engines: packageJson.engines.node }),
 })
