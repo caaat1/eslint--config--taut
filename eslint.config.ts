@@ -147,18 +147,6 @@ const taut: Project = buildProject({
       reason: 'taut-check loads the project’s config from the path it is given',
       rule: 'import-x/no-dynamic-require',
     },
-    {
-      decided: '2026-11-24',
-      entry: 'off',
-      files: ['src/project/file/list/function.ts'],
-      kind: 'relaxation',
-      lesson:
-        'a path from outside is a risk only where outside input reaches it',
-      reason:
-        'the file lister walks the project taut-check was started in, by the ' +
-        'paths that project’s own tree gives',
-      rule: 'security/detect-non-literal-fs-filename',
-    },
   ],
   layer: buildLayerList({ engines: packageJson.engines.node }),
 })
