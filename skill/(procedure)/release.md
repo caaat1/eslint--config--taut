@@ -8,6 +8,11 @@ every project that upgrades, so **agree on it with the user first**.
 Only if its reason holds for every project. Write the reason first: if it
 names one project or one kind of code, it is that project's record.
 
+The records, the check and `taut-check`'s output live in `eslint-decision`
+(`caaat1/npm--eslint-decision`, folder `eslint/decision`). Change them there,
+publish it, then raise its version in taut's `package.json` and
+`THIRD_PARTY_NOTICES.md`.
+
 ## Change
 
 - A rule's setting is a record in the `decision` list of its plugin's layer,

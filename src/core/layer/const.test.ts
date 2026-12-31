@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { checkDecision } from 'eslint-decision'
 import { ESLint } from 'eslint'
 import { builtinRules } from 'eslint/use-at-your-own-risk'
 
-import { checkDecision } from '../../decision/check/function.ts'
-import { buildLayer } from '../../layer/build/function.ts'
+import { buildProjectConfig } from '../../project/config/build/function.ts'
 import { listLayerRule } from '../../layer/rule/list/function.ts'
 import { coreBaseline } from '../baseline/const.ts'
 
 import { coreLayer } from './const.ts'
 
-const config = buildLayer(coreLayer)
+const config = buildProjectConfig({ decision: [], layer: [coreLayer] })
 
 await test('the layer holds every live core rule, and no other', () => {
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- no replacement

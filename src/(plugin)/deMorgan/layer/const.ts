@@ -1,4 +1,5 @@
-import type { Layer } from '../../../layer/type.ts'
+import type { Layer } from 'eslint-decision'
+
 import { pluginDeMorganBaseline } from '../baseline/const.ts'
 
 export const pluginDeMorganLayer: Layer = {

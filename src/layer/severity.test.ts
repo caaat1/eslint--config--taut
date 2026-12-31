@@ -4,6 +4,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 
+import { type Layer, splitRuleEntry } from 'eslint-decision'
 import type { Linter } from 'eslint'
 
 import { buildEnvironmentNodeLayer } from '../(environment)/node/layer/build/function.ts'
@@ -13,9 +14,6 @@ import { roleTestLayer } from '../(role)/test/layer/const.ts'
 import { coreLayer } from '../core/layer/const.ts'
 import { isObject } from '../object/is/function.ts'
 import { buildProjectConfig } from '../project/config/build/function.ts'
-import { splitRuleEntry } from '../rule/entry/split/function.ts'
-
-import type { Layer } from './type.ts'
 
 const pluginRoot = path.join(import.meta.dirname, '..', '(plugin)')
 const severityAllowed = new Set<unknown>([0, 2, 'error', 'off'])

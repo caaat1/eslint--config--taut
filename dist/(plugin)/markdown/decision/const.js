@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileMarkdown } from "../../../(file)/markdown/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginPrettierOption } from "../../prettier/option/const.js";
 import { pluginMarkdownBaseline } from "../baseline/const.js";
 import { pluginMarkdownNamespace } from "../namespace/const.js";

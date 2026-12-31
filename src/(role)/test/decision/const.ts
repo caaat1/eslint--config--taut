@@ -1,3 +1,4 @@
+import { type Decision, extendRuleEntry } from 'eslint-decision'
 import type { Linter } from 'eslint'
 
 import { fileCodeJs } from '../../../(file)/(code)/js/const.ts'
@@ -9,8 +10,6 @@ import { pluginStylisticBaseline } from '../../../(plugin)/stylistic/baseline/co
 import { pluginStylisticMaxLenIgnorePattern } from '../../../(plugin)/stylistic/max/len/ignore/pattern/const.ts'
 import { pluginTypescriptEslintBaseline } from '../../../(plugin)/typescriptEslint/baseline/const.ts'
 import { pluginTypescriptEslintFile } from '../../../(plugin)/typescriptEslint/file/const.ts'
-import type { Decision } from '../../../decision/type.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 
 const decided = '2026-11-23'
 const ruleCondition = '@typescript-eslint/no-unnecessary-condition'

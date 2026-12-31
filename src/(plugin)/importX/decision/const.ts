@@ -1,3 +1,10 @@
+import {
+  type Decision,
+  type DecisionConvention,
+  type DecisionMeasure,
+  type DecisionPolicy,
+  extendRuleEntry,
+} from 'eslint-decision'
 import type { Linter } from 'eslint'
 
 import {
@@ -5,15 +12,10 @@ import {
   decisionConventionReasonStrictest,
   decisionConventionReasonStyle,
 } from '../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
-import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
-import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCodeConfigEslint } from '../../../(file)/(code)/(config)/eslint/const.ts'
 import { fileCodeJsCommonJs } from '../../../(file)/(code)/(js)/commonJs/const.ts'
 import { fileCodeIndex } from '../../../(file)/(code)/index/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginImportXBaseline } from '../baseline/const.ts'
 import { pluginImportXNamespace } from '../namespace/const.ts'

@@ -1,5 +1,6 @@
+import type { Decision } from 'eslint-decision'
+
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
 
 export const environmentNodeDecision: readonly Decision[] = [
   {

@@ -96,6 +96,11 @@ code in the project, and so no lint exception.
 
 ## Decisions
 
+The records, the layers' shape and the check come from
+[eslint-decision](https://github.com/caaat1/npm--eslint-decision), which
+works with any flat config. taut brings the rules and the decisions on them,
+and re-exports what a project needs, so nothing is imported from there.
+
 A project's `decision` list holds its records. Each names a rule, may
 scope itself to `files`, and is one of six kinds:
 

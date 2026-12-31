@@ -1,10 +1,12 @@
+import {
+  type Decision,
+  type DecisionHandover,
+  extendRuleEntry,
+} from 'eslint-decision'
 import type { Linter } from 'eslint'
 
-import type { DecisionHandover } from '../../../(decision)/handover/type.ts'
 import { fileJsonPackage } from '../../../(file)/(json)/package/const.ts'
 import { fileJsoncTool } from '../../../(file)/(jsonc)/tool/const.ts'
-import type { Decision } from '../../../decision/type.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginUnicornNamespace } from '../../unicorn/namespace/const.ts'
 import { pluginJsonBaseline } from '../baseline/const.ts'
 import { pluginJsonFile } from '../file/const.ts'

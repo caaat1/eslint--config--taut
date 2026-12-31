@@ -1,13 +1,15 @@
+import {
+  type Decision,
+  type DecisionMeasure,
+  type DecisionPolicy,
+  extendRuleEntry,
+} from 'eslint-decision'
 import type { Linter } from 'eslint'
 
-import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
-import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCodeConfigEslint } from '../../../(file)/(code)/(config)/eslint/const.ts'
 import { fileCodeConst } from '../../../(file)/(code)/const/const.ts'
 import { fileCodeIndex } from '../../../(file)/(code)/index/const.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginTypescriptEslintFile } from '../../typescriptEslint/file/const.ts'
 import { pluginUnicornBaseline } from '../baseline/const.ts'
 import { pluginUnicornNamespace } from '../namespace/const.ts'

@@ -1,18 +1,20 @@
+import {
+  type Decision,
+  type DecisionConvention,
+  type DecisionRelaxation,
+  type RuleEntry,
+  extendRuleEntry,
+  splitRuleEntry,
+} from 'eslint-decision'
 import type { Linter } from 'eslint'
 
 import {
   decisionConventionReasonMixed,
   decisionConventionReasonStyle,
 } from '../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
-import type { DecisionRelaxation } from '../../../(decision)/relaxation/type.ts'
 import { booleanNamePrefix } from '../../../boolean/name/prefix/const.ts'
 import { coreDecision } from '../../../core/decision/const.ts'
-import type { Decision } from '../../../decision/type.ts'
 import { isObject } from '../../../object/is/function.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
-import { splitRuleEntry } from '../../../rule/entry/split/function.ts'
-import type { RuleEntry } from '../../../rule/entry/type.ts'
 import { pluginTypescriptEslintBaseline } from '../baseline/const.ts'
 import { pluginTypescriptEslintFile } from '../file/const.ts'
 import { pluginTypescriptEslintMemberOrder } from '../member/order/const.ts'

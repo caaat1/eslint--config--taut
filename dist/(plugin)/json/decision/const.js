@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { fileJsonPackage } from "../../../(file)/(json)/package/const.js";
 import { fileJsoncTool } from "../../../(file)/(jsonc)/tool/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginUnicornNamespace } from "../../unicorn/namespace/const.js";
 import { pluginJsonBaseline } from "../baseline/const.js";
 import { pluginJsonFile } from "../file/const.js";

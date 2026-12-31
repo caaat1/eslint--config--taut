@@ -1,9 +1,8 @@
+import { extendRuleEntry, splitRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonMixed, decisionConventionReasonStyle, } from "../../../(decision)/convention/(reason)/index.js";
 import { booleanNamePrefix } from "../../../boolean/name/prefix/const.js";
 import { coreDecision } from "../../../core/decision/const.js";
 import { isObject } from "../../../object/is/function.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
-import { splitRuleEntry } from "../../../rule/entry/split/function.js";
 import { pluginTypescriptEslintBaseline } from "../baseline/const.js";
 import { pluginTypescriptEslintFile } from "../file/const.js";
 import { pluginTypescriptEslintMemberOrder } from "../member/order/const.js";

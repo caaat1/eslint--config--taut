@@ -1,18 +1,21 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { checkDecision } from 'eslint-decision'
 import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 import { ESLint } from 'eslint'
 
-import { checkDecision } from '../../../decision/check/function.ts'
-import { buildLayer } from '../../../layer/build/function.ts'
+import { buildProjectConfig } from '../../../project/config/build/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { pluginEslintCommentsNamespace } from '../namespace/const.ts'
 
 import { pluginEslintCommentsLayer } from './const.ts'
 
 const prefix = `${pluginEslintCommentsNamespace}/`
-const config = buildLayer(pluginEslintCommentsLayer)
+const config = buildProjectConfig({
+  decision: [],
+  layer: [pluginEslintCommentsLayer],
+})
 
 await test('the layer holds every rule the plugin has, and no other', () => {
   const live = Object.entries(plugin.rules)

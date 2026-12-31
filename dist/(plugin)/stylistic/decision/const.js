@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonStrictest } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginStylisticBaseline } from "../baseline/const.js";
 import { pluginStylisticMaxLenIgnorePattern } from "../max/len/ignore/pattern/const.js";
 import { pluginStylisticNamespace } from "../namespace/const.js";

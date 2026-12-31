@@ -1,6 +1,6 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonStyle } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCode } from "../../../(file)/code/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginNBaseline } from "../baseline/const.js";
 import { pluginNNamespace } from "../namespace/const.js";
 const decided = '2026-11-23';

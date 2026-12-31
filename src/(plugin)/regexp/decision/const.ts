@@ -1,11 +1,14 @@
+import type {
+  Decision,
+  DecisionConvention,
+  DecisionMeasure,
+} from 'eslint-decision'
+
 import {
   decisionConventionReasonStrictest,
   decisionConventionReasonStyle,
 } from '../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
-import type { DecisionMeasure } from '../../../(decision)/measure/type.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
 import { pluginRegexpNamespace } from '../namespace/const.ts'
 
 const decided = '2026-11-18'

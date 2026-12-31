@@ -1,3 +1,4 @@
+import { extendRuleEntry } from 'eslint-decision';
 import { fileCodeJs } from "../../../(file)/(code)/js/const.js";
 import { buildFileCodeTest } from "../../../(file)/(code)/test/build/function.js";
 import { fileCodeTest } from "../../../(file)/(code)/test/const.js";
@@ -7,7 +8,6 @@ import { pluginStylisticBaseline } from "../../../(plugin)/stylistic/baseline/co
 import { pluginStylisticMaxLenIgnorePattern } from "../../../(plugin)/stylistic/max/len/ignore/pattern/const.js";
 import { pluginTypescriptEslintBaseline } from "../../../(plugin)/typescriptEslint/baseline/const.js";
 import { pluginTypescriptEslintFile } from "../../../(plugin)/typescriptEslint/file/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 const decided = '2026-11-23';
 const ruleCondition = '@typescript-eslint/no-unnecessary-condition';
 const ruleExtraneous = 'import-x/no-extraneous-dependencies';

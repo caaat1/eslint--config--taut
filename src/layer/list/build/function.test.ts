@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { checkDecision } from 'eslint-decision'
+
 import { pluginImportXLayer } from '../../../(plugin)/importX/layer/const.ts'
 import { roleTestLayer } from '../../../(role)/test/layer/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
-import { checkDecision } from '../../../decision/check/function.ts'
 import { decisionCheckSample } from '../../../decision/check/sample/const.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
 

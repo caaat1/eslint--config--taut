@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
+import { type Layer, checkDecision } from 'eslint-decision'
 import { ESLint, type Linter } from 'eslint'
 import { major } from 'semver'
 
@@ -13,9 +14,7 @@ import { pluginTypescriptEslintLayer } from '../../../../(plugin)/typescriptEsli
 import { pluginUnicornLayer } from '../../../../(plugin)/unicorn/layer/const.ts'
 import { pluginUnicornNamespace } from '../../../../(plugin)/unicorn/namespace/const.ts'
 import { coreLayer } from '../../../../core/layer/const.ts'
-import { checkDecision } from '../../../../decision/check/function.ts'
 import { decisionCheckSample } from '../../../../decision/check/sample/const.ts'
-import type { Layer } from '../../../../layer/type.ts'
 import { buildProjectConfig } from '../../../../project/config/build/function.ts'
 import { environmentNodeApi } from '../../api/const.ts'
 

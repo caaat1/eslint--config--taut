@@ -1,4 +1,5 @@
-import type { Layer } from '../../../layer/type.ts'
+import type { Layer } from 'eslint-decision'
+
 import { roleTestDecision } from '../decision/const.ts'
 
 export const roleTestLayer: Layer = {

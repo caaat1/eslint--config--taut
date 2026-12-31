@@ -1,4 +1,5 @@
-import type { Layer } from '../../../layer/type.ts'
+import type { Layer } from 'eslint-decision'
+
 import { pluginEslintCommentsBaseline } from '../baseline/const.ts'
 import { pluginEslintCommentsDecision } from '../decision/const.ts'
 

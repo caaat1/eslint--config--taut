@@ -5,16 +5,14 @@ import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { test } from 'node:test'
 
+import { type RuleEntry, checkDecision, readRules } from 'eslint-decision'
 import plugin from '@typescript-eslint/eslint-plugin'
 import { ESLint, type Linter } from 'eslint'
 
 import { coreLayer } from '../../../core/layer/const.ts'
 import { isObject } from '../../../object/is/function.ts'
-import type { RuleEntry } from '../../../rule/entry/type.ts'
-import { checkDecision } from '../../../decision/check/function.ts'
 import { listLayerRule } from '../../../layer/rule/list/function.ts'
 import { buildProjectConfig } from '../../../project/config/build/function.ts'
-import { readRules } from '../../../rules/read/function.ts'
 import { pluginTypescriptEslintNamespace } from '../namespace/const.ts'
 import { pluginTypescriptEslintReplacement } from '../replacement/const.ts'
 

@@ -1,4 +1,4 @@
-import type { Layer } from '../../type.ts'
+import type { Layer } from 'eslint-decision'
 
 export function listLayerRule({ baseline, decision }: Layer): string[] {
   const setting = new Set(['convention', 'measure', 'policy'])

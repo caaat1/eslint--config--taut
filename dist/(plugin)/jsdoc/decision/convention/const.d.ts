@@ -1,2 +1,2 @@
-import type { DecisionConvention } from '../../../../(decision)/convention/type.ts';
+import type { DecisionConvention } from 'eslint-decision';
 export declare const pluginJsdocDecisionConvention: readonly DecisionConvention[];

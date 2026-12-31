@@ -1,11 +1,13 @@
+import {
+  type Decision,
+  type DecisionConvention,
+  type DecisionPolicy,
+  extendRuleEntry,
+} from 'eslint-decision'
 import type { Linter } from 'eslint'
 
 import { decisionConventionReasonStyle } from '../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../(decision)/convention/type.ts'
-import type { DecisionPolicy } from '../../../(decision)/policy/type.ts'
 import { fileCode } from '../../../(file)/code/const.ts'
-import type { Decision } from '../../../decision/type.ts'
-import { extendRuleEntry } from '../../../rule/entry/extend/function.ts'
 import { pluginNBaseline } from '../baseline/const.ts'
 import { pluginNNamespace } from '../namespace/const.ts'
 

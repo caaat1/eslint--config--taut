@@ -1,3 +1,5 @@
+import type { Layer } from 'eslint-decision'
+
 import { buildEnvironmentNodeLayer } from '../../../(environment)/node/layer/build/function.ts'
 import {
   buildPluginImportXLayer,
@@ -19,7 +21,6 @@ import {
 } from '../../../(plugin)/index.ts'
 import { roleTestLayer } from '../../../(role)/test/layer/const.ts'
 import { coreLayer } from '../../../core/layer/const.ts'
-import type { Layer } from '../../type.ts'
 
 import type { LayerListBuildSubject } from './subject/type.ts'
 

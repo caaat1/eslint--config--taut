@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { compareRules, readRules } from 'eslint-decision'
 import json from '@eslint/json'
 import markdown from '@eslint/markdown'
 import { ESLint, type Linter } from 'eslint'
@@ -8,8 +9,6 @@ import unicorn from 'eslint-plugin-unicorn'
 
 import { ensureEslintPlugin } from '../../../../eslint/plugin/ensure/function.ts'
 import { buildProjectConfig } from '../../../../project/config/build/function.ts'
-import { compareRules } from '../../../../rules/compare/function.ts'
-import { readRules } from '../../../../rules/read/function.ts'
 import { pluginJsonNamespace } from '../../../json/namespace/const.ts'
 import { pluginMarkdownNamespace } from '../../../markdown/namespace/const.ts'
 import { pluginUnicornLayer } from '../../layer/const.ts'

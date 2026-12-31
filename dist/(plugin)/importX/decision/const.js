@@ -1,9 +1,9 @@
+import { extendRuleEntry, } from 'eslint-decision';
 import { decisionConventionReasonMixed, decisionConventionReasonStrictest, decisionConventionReasonStyle, } from "../../../(decision)/convention/(reason)/index.js";
 import { fileCodeConfigEslint } from "../../../(file)/(code)/(config)/eslint/const.js";
 import { fileCodeJsCommonJs } from "../../../(file)/(code)/(js)/commonJs/const.js";
 import { fileCodeIndex } from "../../../(file)/(code)/index/const.js";
 import { fileCode } from "../../../(file)/code/const.js";
-import { extendRuleEntry } from "../../../rule/entry/extend/function.js";
 import { pluginTypescriptEslintFile } from "../../typescriptEslint/file/const.js";
 import { pluginImportXBaseline } from "../baseline/const.js";
 import { pluginImportXNamespace } from "../namespace/const.js";

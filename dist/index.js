@@ -53,6 +53,5 @@ export { pluginUnicornNamespace } from "./(plugin)/unicorn/namespace/const.js";
 export { roleTestLayer } from "./(role)/test/layer/const.js";
 export { coreLayer } from "./core/layer/const.js";
 export { buildLayerList } from "./layer/list/build/function.js";
-export { buildProject } from "./project/build/function.js";
 export { checkProject } from "./project/check/function.js";
-export { extendRuleEntry } from "./rule/entry/extend/function.js";
+export { buildProject, extendRuleEntry, } from 'eslint-decision';

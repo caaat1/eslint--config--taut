@@ -1,8 +1,11 @@
+import type {
+  Decision,
+  DecisionConvention,
+  DecisionHandover,
+} from 'eslint-decision'
+
 import { decisionConventionReasonStyle } from '../../../../../(decision)/convention/(reason)/index.ts'
-import type { DecisionConvention } from '../../../../../(decision)/convention/type.ts'
-import type { DecisionHandover } from '../../../../../(decision)/handover/type.ts'
 import { fileCode } from '../../../../../(file)/code/const.ts'
-import type { Decision } from '../../../../../decision/type.ts'
 import type { PluginImportXOrderVariant } from '../../variant/type.ts'
 
 const order = 'import-x/order'
